@@ -1,0 +1,16 @@
+cache/
+raw/
+vendor/
+tmp/
+*.pyc
+__pycache__/
+.ruff_cache/
+*.npy
+*.npz
+*.pt
+*.onnx
+*.so
+*.dll
+*.env
+.env
+.venv/
