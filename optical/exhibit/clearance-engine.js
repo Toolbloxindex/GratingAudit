@@ -279,6 +279,36 @@ function optimize(cells,turns,incumbent){
  assert(best.gap2<=cap,'invariant');
  return {...best,cap,probes};
 }
+// Independent upper-bound checks before invoking the full cyclic decision.
+// For an edge only, the outermost allowed x shifts maximize every pairwise
+// horizontal separation. Enumerate the legal RELATIVE y shifts modulo pitch.
+function upper(cells,turns,t){
+ const sets=cells.map(c=>possibilities(c,turns));
+ const cap=Math.min(...sets.map(b=>b.cap));
+ const basic={turns,next_squared:t+1,self_only_upper_squared:cap};
+ if(cap<=t)return {...basic,kind:'self',cell:sets.findIndex(z=>z.cap===cap)};
+ for(let i=0;i<N;i++){
+   const j=(i+1)%N,A=sets[i],B=sets[j],spans=edgeSpans(A,B);
+   let best=0,pairs=0,passed=false;
+   for(let a=0;a<A.variants.length&&!passed;a++)for(let b=0;b<B.variants.length&&!passed;b++){
+     const l=A.variants[a].h,r=B.variants[b].h;
+     if(Math.min(l.vert.d2,r.vert.d2)<=t)continue;
+     pairs++;
+     const h=P+r.hx-l.lx,lo=r.ly-l.hy,hi=Math.min(r.hy-l.ly,lo+P-1);
+     for(let shift=lo;shift<=hi;shift++){
+       let near=INF;
+       for(let d=0;d<P;d++){
+         const offset=(d-shift+2*P)%P;
+         near=Math.min(near,squared(h-spans[a][b][d],Math.min(offset,P-offset)));
+       }
+       if(near>best)best=near;
+       if(best>t){passed=true;break;}
+     }
+   }
+   if(!passed)return {...basic,kind:'edge',first:i,second:j,pairs,surviving_pair_upper_squared:best};
+ }
+ return {...basic,kind:'cycle'};
+}
 function solve(cells){
  const stored=applyPlan(cells,range(0,N-1).map(()=>[0,0,0]));
  const turned=applyPlan(cells,range(0,N-1).map(()=>[1,0,0]));
@@ -288,7 +318,9 @@ function solve(cells){
  const free=optimize(cells,[0,1,2,3],tied);
  assert(free.gap2>=tied.gap2,'invariant');
  return {stored,turned,tied,free,limits:[original.cap,common.cap,free.cap],
-         checks:original.probes+common.probes+free.probes};
+         checks:original.probes+common.probes+free.probes,
+         upper:{tied:[upper(cells,[0,2],tied.gap2),upper(cells,[1,3],tied.gap2)],
+                free:[upper(cells,[0,1,2,3],free.gap2)]}};
 }
 return {solve,measure,parse,record,orient,moves,example,place,rotate,shadow};
 })();

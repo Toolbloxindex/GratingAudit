@@ -14,7 +14,9 @@ A library has eight fixed 400 nm square cells in a row. The row repeats in both 
 
 The 33 held binary layouts include 13 declaring more than the guaranteed 60 nm spacing. Only row 21 meets the corresponding direct spacing in the supplied arrangement. Keeping the same order, a common turn or centering does not increase that count. Integer shifts and half-turns additionally recover rows 15, 31 and 36 in the supplied orientation class. Nine cannot meet the extra rule even allowing all independent quarter-turns. Eight are blocked by a periodic self-copy. Row 26 needs a neighboring pair to certify the remaining obstruction. Counting joint width and spacing by periodic imageruler instead gives 1/13 for the stored masks, 3/13 for either common orientation and 4/13 on the chosen maximum-gap witnesses. These are exploratory counts. The earlier prespecified 14-mask subgroup used a different cutoff, a measured local minimum of at least 70 nm.
 
-The preceding recovery counts start from index zero, the order and orientation supplied in each file. The optical evaluator can select a different initial orientation index. An [index](https://github.com/invrs-io/gym/blob/e4f4f9c9ce9de287fbe54618c8e6cce7681bc87e/src/invrs_gym/challenges/library/challenge.py#L199-L265) encodes which of the first seven cells turn by 90°, starting with the least significant bit. The final cell sets the reference. The calculator accepts these indices. The optional [source mirror parameters](https://github.com/invrs-io/totypes/blob/main/src/totypes/symmetry.py#L48-L55) define a centered symmetry of the seed. A shift or quarter-turn can change that symmetry. Here the primary constraints on movement are geometry, pitch, cell order and the empty margin.
+The preceding recovery counts start from index zero, the order and orientation supplied in each file. The optical evaluator can select a different initial orientation index. An [index](https://github.com/invrs-io/gym/blob/e4f4f9c9ce9de287fbe54618c8e6cce7681bc87e/src/invrs_gym/challenges/library/challenge.py#L199-L265) encodes which of the first seven cells turn by 90°, starting with the least significant bit. The final cell sets the reference. The calculator accepts these indices. The optional [source mirror parameters](https://github.com/invrs-io/totypes/blob/main/src/totypes/symmetry.py#L48-L55) define a centered symmetry of the seed. The first O3f precondition failed because the stored binary masks have different actual reflection axes across their elements. This is compatible with a [per-element rotation](https://github.com/invrs-io/gym/blob/e4f4f9c9ce9de287fbe54618c8e6cce7681bc87e/src/invrs_gym/challenges/library/challenge.py#L235-L267) following optimization. The follow-up separates the observed centered mirrors from the literal seed axes. Here the primary constraints on movement are geometry, pitch, cell order and the empty margin.
+
+A direct distance proof cannot rule out every different metric. The independent reviewer supplied two placements of row 26 whose direct optimum is exactly the same. In the first, shift zero-based cells 6 and 7 by +12 and −4 pixels along y, respectively. In the second, also shift cell 5 by +4 pixels in x and +5 in y. Both attain the same 70.711 nm clearance. Periodic imageruler gives 85 nm width in both but 80 nm spacing in the first and 75 nm in the second. [Recomputed geometry](../runs/Optics/O3_counterexample.json).
 
 ## The optimization
 
@@ -53,6 +55,23 @@ The right side depends on the discrete orientations and vertical offsets alone. 
 To test a target, reject orientations with \(V_i^2<t\). Anchor a cell with fewest legal placements and try each complete start. In the next cell retain the smallest reachable \(x\) for each pair of orientation and vertical offset. No discarded larger \(x\) can improve a later constraint, since the incoming restriction on the following cell is a lower bound increasing in its predecessor's \(x\). Carry one predecessor per surviving state and check the final adjacency against the fixed start. Every feasible cycle has a tried start, and the dominance argument preserves a feasible closing edge. This decides feasibility without enumerating the full product of eight pose sets. Integer binary search over the squared gap returns the maximum. Backtrack for a concrete witness.
 
 The returned witness is one maximizing arrangement. Minimizing displacement among all exact maxima would be a different problem. The JavaScript version makes a secondary local pass to reduce movement while preserving the optimum.
+
+## Reading and checking a saved placement
+
+The local calculator reports the limiting corner pair for the selected layout and the attained squared distance \(t\) in pixel units. For an optimized layout it also tests why \(t+1\) cannot be attained. The common-turn model has two allowed orientation classes. Both must be ruled out. The independent-turn model uses a single class containing all four orientations at every cell.
+
+- A **self** bound gives a cell whose next periodic copy lies within the reported distance for every allowed orientation, including all translations.
+- An **edge** bound excludes an adjacent pair. First discard orientations that cannot improve the self-copy bound. Move the left member to the far left and the right member to the far right. These displacements maximize every horizontal separation for this pair in isolation. If no legal difference in their vertical positions and no surviving orientation allows a greater gap, the entire row cannot improve.
+- A **cycle** check applies when neither simpler argument resolves the target. It examines an entire sequence of legal placements around the periodic boundary.
+
+The original and common-turn buttons are direct measurements. Their reports establish the chosen gap without an optimality claim. The other two buttons export a witness and the relevant upper-bound checks. Positions refer to rotations and displacements of the original file. Exported cell numbers in movement instructions start at one. Witness and proof indices start at zero. If the browser supports the standard integrity digest, the report also identifies the original binary array by SHA-256.
+
+To check a saved plan without network access, run one of these commands from the study directory. The Python verifier uses the standard library only.
+
+    python -m optics.plan_verify placement-tied.json --source original.json
+    python -m optics.plan_verify placement-free.json --example 1
+
+Use example 0 for the synthetic movable case and 1 for the fixed limit. Supply the actual matching source. The tool checks the integer raster, orientation class, empty frame, cell order, claimed nearest corners and relevant upper bounds independently. A large arbitrary cycle may exceed the explicit work guard. In that case the verifier stops without certifying a maximum. The proof covers only integer 5 nm displacements.
 
 ## Independent checks
 

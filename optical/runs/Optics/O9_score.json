@@ -1,0 +1,1060 @@
+{
+  "when": "2026-12-20T23:27:27.303019+00:00",
+  "layout": "28cb260b44538caf94fbea600483c9c052cb4d328ebbdee4ebc373d4cf909f4a",
+  "orders": 5040,
+  "representatives": 128,
+  "count": {
+    "original": 1,
+    "uncapped": 5040,
+    "feasible": 896,
+    "simple": 2,
+    "unshifted": 704,
+    "common_only": 896,
+    "simple_unshifted": 2
+  },
+  "worst_vs_simple": {
+    "minimum": 0.0,
+    "average": 0.0,
+    "absolute": 0.0
+  },
+  "feasible_vs_original": {
+    "minimum": -0.14247051260384969,
+    "average": -0.10950559307429941,
+    "absolute": -0.08838985099630892
+  },
+  "alternative_vs_original": {
+    "minimum": -0.14247051260384969,
+    "average": -0.10950559307429941,
+    "absolute": -0.08838985099630892
+  },
+  "recovered": false,
+  "advantage": false,
+  "within_tolerance": true,
+  "controls": [
+    [
+      0,
+      0,
+      200
+    ],
+    [
+      279,
+      107,
+      144
+    ],
+    [
+      559,
+      91,
+      144
+    ],
+    [
+      839,
+      103,
+      200
+    ],
+    [
+      1119,
+      107,
+      144
+    ],
+    [
+      1399,
+      91,
+      144
+    ],
+    [
+      1679,
+      101,
+      200
+    ],
+    [
+      1959,
+      105,
+      144
+    ],
+    [
+      2239,
+      42,
+      144
+    ],
+    [
+      2519,
+      37,
+      200
+    ],
+    [
+      2799,
+      105,
+      144
+    ],
+    [
+      3079,
+      85,
+      144
+    ],
+    [
+      3359,
+      33,
+      200
+    ],
+    [
+      3639,
+      125,
+      144
+    ],
+    [
+      3919,
+      77,
+      144
+    ],
+    [
+      4199,
+      49,
+      410
+    ],
+    [
+      4479,
+      2,
+      144
+    ],
+    [
+      4759,
+      83,
+      500
+    ],
+    [
+      5039,
+      102,
+      200
+    ]
+  ],
+  "fft_error": 4.440892098500626e-16,
+  "winners": {
+    "original": {
+      "case": "original",
+      "order_idx": 0,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "swap": null,
+      "index": 0,
+      "selected_index": 0,
+      "selector_matched": true,
+      "selector_gap": 0.007382385850150608,
+      "selector_sensitive": false,
+      "runner": 127,
+      "runner_minimum": 0.8756896774241346,
+      "runner_feasible": false,
+      "minimum": 0.8724454649766612,
+      "average": 0.9217730302316448,
+      "absolute": 0.7303146776363456,
+      "feasible": false,
+      "gap_maximum_nm": 70.71067811865476,
+      "chosen": {
+        "mode": "representative",
+        "common": 0,
+        "plan": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "layout_sha256": "28cb260b44538caf94fbea600483c9c052cb4d328ebbdee4ebc373d4cf909f4a",
+        "witness": {
+          "gap_nm": 70.0,
+          "cell": 6,
+          "other": 7,
+          "offset": [
+            1,
+            0
+          ],
+          "corner_a": [
+            74,
+            51
+          ],
+          "corner_b": [
+            88,
+            51
+          ]
+        },
+        "local_nm": [
+          85,
+          105
+        ],
+        "periodic_nm": [
+          85,
+          75
+        ]
+      }
+    },
+    "uncapped": {
+      "case": "uncapped",
+      "order_idx": 0,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "swap": null,
+      "index": 0,
+      "selected_index": 0,
+      "selector_matched": true,
+      "selector_gap": 0.007382385850150608,
+      "selector_sensitive": false,
+      "runner": 127,
+      "runner_minimum": 0.8756896774241346,
+      "runner_feasible": false,
+      "minimum": 0.8724454649766612,
+      "average": 0.9217730302316448,
+      "absolute": 0.7303146776363456,
+      "feasible": false,
+      "gap_maximum_nm": 70.71067811865476,
+      "chosen": {
+        "mode": "representative",
+        "common": 0,
+        "plan": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "layout_sha256": "28cb260b44538caf94fbea600483c9c052cb4d328ebbdee4ebc373d4cf909f4a",
+        "witness": {
+          "gap_nm": 70.0,
+          "cell": 6,
+          "other": 7,
+          "offset": [
+            1,
+            0
+          ],
+          "corner_a": [
+            74,
+            51
+          ],
+          "corner_b": [
+            88,
+            51
+          ]
+        },
+        "local_nm": [
+          85,
+          105
+        ],
+        "periodic_nm": [
+          85,
+          75
+        ]
+      }
+    },
+    "feasible": {
+      "case": "feasible",
+      "order_idx": 2,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        5,
+        7
+      ],
+      "swap": [
+        5,
+        6
+      ],
+      "index": 0,
+      "selected_index": 0,
+      "selector_matched": true,
+      "selector_gap": 0.00587288930755403,
+      "selector_sensitive": false,
+      "runner": 32,
+      "runner_minimum": 0.7271936898808471,
+      "runner_feasible": false,
+      "minimum": 0.7299749523728115,
+      "average": 0.8122674371573454,
+      "absolute": 0.6419248266400367,
+      "feasible": true,
+      "gap_maximum_nm": 101.24228365658294,
+      "chosen": {
+        "mode": "representative",
+        "common": 0,
+        "plan": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "layout_sha256": "d3dd8ad9b61c4b8b09f40a34ae4620f6c7e299af9573b9390a9d08b8d78313bb",
+        "witness": {
+          "gap_nm": 95.0,
+          "cell": 5,
+          "other": 6,
+          "offset": [
+            1,
+            0
+          ],
+          "corner_a": [
+            74,
+            52
+          ],
+          "corner_b": [
+            93,
+            52
+          ]
+        },
+        "local_nm": [
+          85,
+          105
+        ],
+        "periodic_nm": [
+          85,
+          95
+        ]
+      }
+    },
+    "simple": {
+      "case": "simple",
+      "order_idx": 2,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        5,
+        7
+      ],
+      "swap": [
+        5,
+        6
+      ],
+      "index": 0,
+      "selected_index": 0,
+      "selector_matched": true,
+      "selector_gap": 0.00587288930755403,
+      "selector_sensitive": false,
+      "runner": 32,
+      "runner_minimum": 0.7271936898808471,
+      "runner_feasible": false,
+      "minimum": 0.7299749523728115,
+      "average": 0.8122674371573454,
+      "absolute": 0.6419248266400367,
+      "feasible": true,
+      "gap_maximum_nm": 101.24228365658294,
+      "chosen": {
+        "mode": "representative",
+        "common": 0,
+        "plan": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "layout_sha256": "d3dd8ad9b61c4b8b09f40a34ae4620f6c7e299af9573b9390a9d08b8d78313bb",
+        "witness": {
+          "gap_nm": 95.0,
+          "cell": 5,
+          "other": 6,
+          "offset": [
+            1,
+            0
+          ],
+          "corner_a": [
+            74,
+            52
+          ],
+          "corner_b": [
+            93,
+            52
+          ]
+        },
+        "local_nm": [
+          85,
+          105
+        ],
+        "periodic_nm": [
+          85,
+          95
+        ]
+      }
+    },
+    "unshifted": {
+      "case": "unshifted",
+      "order_idx": 2,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        5,
+        7
+      ],
+      "swap": [
+        5,
+        6
+      ],
+      "index": 0,
+      "selected_index": 0,
+      "selector_matched": true,
+      "selector_gap": 0.00587288930755403,
+      "selector_sensitive": false,
+      "runner": 32,
+      "runner_minimum": 0.7271936898808471,
+      "runner_feasible": false,
+      "minimum": 0.7299749523728115,
+      "average": 0.8122674371573454,
+      "absolute": 0.6419248266400367,
+      "feasible": true,
+      "gap_maximum_nm": 101.24228365658294,
+      "chosen": {
+        "mode": "representative",
+        "common": 0,
+        "plan": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "layout_sha256": "d3dd8ad9b61c4b8b09f40a34ae4620f6c7e299af9573b9390a9d08b8d78313bb",
+        "witness": {
+          "gap_nm": 95.0,
+          "cell": 5,
+          "other": 6,
+          "offset": [
+            1,
+            0
+          ],
+          "corner_a": [
+            74,
+            52
+          ],
+          "corner_b": [
+            93,
+            52
+          ]
+        },
+        "local_nm": [
+          85,
+          105
+        ],
+        "periodic_nm": [
+          85,
+          95
+        ]
+      }
+    },
+    "common_only": {
+      "case": "common_only",
+      "order_idx": 2,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        5,
+        7
+      ],
+      "swap": [
+        5,
+        6
+      ],
+      "index": 0,
+      "selected_index": 0,
+      "selector_matched": true,
+      "selector_gap": 0.00587288930755403,
+      "selector_sensitive": false,
+      "runner": 32,
+      "runner_minimum": 0.7271936898808471,
+      "runner_feasible": false,
+      "minimum": 0.7299749523728115,
+      "average": 0.8122674371573454,
+      "absolute": 0.6419248266400367,
+      "feasible": true,
+      "gap_maximum_nm": 101.24228365658294,
+      "chosen": {
+        "mode": "representative",
+        "common": 0,
+        "plan": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "layout_sha256": "d3dd8ad9b61c4b8b09f40a34ae4620f6c7e299af9573b9390a9d08b8d78313bb",
+        "witness": {
+          "gap_nm": 95.0,
+          "cell": 5,
+          "other": 6,
+          "offset": [
+            1,
+            0
+          ],
+          "corner_a": [
+            74,
+            52
+          ],
+          "corner_b": [
+            93,
+            52
+          ]
+        },
+        "local_nm": [
+          85,
+          105
+        ],
+        "periodic_nm": [
+          85,
+          95
+        ]
+      }
+    },
+    "simple_unshifted": {
+      "case": "simple_unshifted",
+      "order_idx": 2,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        5,
+        7
+      ],
+      "swap": [
+        5,
+        6
+      ],
+      "index": 0,
+      "selected_index": 0,
+      "selector_matched": true,
+      "selector_gap": 0.00587288930755403,
+      "selector_sensitive": false,
+      "runner": 32,
+      "runner_minimum": 0.7271936898808471,
+      "runner_feasible": false,
+      "minimum": 0.7299749523728115,
+      "average": 0.8122674371573454,
+      "absolute": 0.6419248266400367,
+      "feasible": true,
+      "gap_maximum_nm": 101.24228365658294,
+      "chosen": {
+        "mode": "representative",
+        "common": 0,
+        "plan": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "layout_sha256": "d3dd8ad9b61c4b8b09f40a34ae4620f6c7e299af9573b9390a9d08b8d78313bb",
+        "witness": {
+          "gap_nm": 95.0,
+          "cell": 5,
+          "other": 6,
+          "offset": [
+            1,
+            0
+          ],
+          "corner_a": [
+            74,
+            52
+          ],
+          "corner_b": [
+            93,
+            52
+          ]
+        },
+        "local_nm": [
+          85,
+          105
+        ],
+        "periodic_nm": [
+          85,
+          95
+        ]
+      }
+    },
+    "alternative_simple": {
+      "case": "alternative_simple",
+      "order_idx": 2,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        5,
+        7
+      ],
+      "swap": [
+        5,
+        6
+      ],
+      "index": 0,
+      "selected_index": 0,
+      "selector_matched": true,
+      "selector_gap": 0.00587288930755403,
+      "selector_sensitive": false,
+      "runner": 32,
+      "runner_minimum": 0.7271936898808471,
+      "runner_feasible": false,
+      "minimum": 0.7299749523728115,
+      "average": 0.8122674371573454,
+      "absolute": 0.6419248266400367,
+      "feasible": true,
+      "gap_maximum_nm": 101.24228365658294,
+      "chosen": {
+        "mode": "representative",
+        "common": 0,
+        "plan": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "layout_sha256": "d3dd8ad9b61c4b8b09f40a34ae4620f6c7e299af9573b9390a9d08b8d78313bb",
+        "witness": {
+          "gap_nm": 95.0,
+          "cell": 5,
+          "other": 6,
+          "offset": [
+            1,
+            0
+          ],
+          "corner_a": [
+            74,
+            52
+          ],
+          "corner_b": [
+            93,
+            52
+          ]
+        },
+        "local_nm": [
+          85,
+          105
+        ],
+        "periodic_nm": [
+          85,
+          95
+        ]
+      },
+      "ranked_attempts": 179
+    },
+    "alternative": {
+      "case": "alternative",
+      "order_idx": 2,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        5,
+        7
+      ],
+      "swap": [
+        5,
+        6
+      ],
+      "index": 0,
+      "selected_index": 0,
+      "selector_matched": true,
+      "selector_gap": 0.00587288930755403,
+      "selector_sensitive": false,
+      "runner": 32,
+      "runner_minimum": 0.7271936898808471,
+      "runner_feasible": false,
+      "minimum": 0.7299749523728115,
+      "average": 0.8122674371573454,
+      "absolute": 0.6419248266400367,
+      "feasible": true,
+      "gap_maximum_nm": 101.24228365658294,
+      "chosen": {
+        "mode": "representative",
+        "common": 0,
+        "plan": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "layout_sha256": "d3dd8ad9b61c4b8b09f40a34ae4620f6c7e299af9573b9390a9d08b8d78313bb",
+        "witness": {
+          "gap_nm": 95.0,
+          "cell": 5,
+          "other": 6,
+          "offset": [
+            1,
+            0
+          ],
+          "corner_a": [
+            74,
+            52
+          ],
+          "corner_b": [
+            93,
+            52
+          ]
+        },
+        "local_nm": [
+          85,
+          105
+        ],
+        "periodic_nm": [
+          85,
+          95
+        ]
+      },
+      "ranked_attempts": 307
+    }
+  },
+  "decisions": 7134,
+  "orbits": 3910,
+  "cpu": 51.53125,
+  "memory": 110997504
+}

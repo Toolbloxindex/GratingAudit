@@ -4,10 +4,10 @@ Two practical checks for a periodic optical library. How far apart can the suppl
 
 ## Try the offline tools
 
-- Open [Grating.html](demo/Grating.html) in a browser to turn the eight elements of a public design, change polarization and inspect the diffracted power. This numerical example is selected from development layouts.
-- Open [Clearance.html](demo/Clearance.html) for the exact spacing calculator. Try a synthetic input or choose a compatible binary library JSON file on your device. It stays in the browser. The downloadable placement report contains shifts, turns and a shortest-gap witness.
+- Open [Grating.html](demo/Grating.html) in a browser to turn the eight elements of a public design, choose the wavelength and polarization, and inspect the diffracted power. This numerical example is selected from development layouts.
+- Open [Clearance.html](demo/Clearance.html) for the exact spacing calculator. Try a synthetic input or choose a compatible binary library JSON file on your device. It stays in the browser. The downloadable placement report includes moves, closest corners and the applicable geometric upper bounds. An independent [standard-library verifier](notes/CLEARANCE.md#reading-and-checking-a-saved-placement) checks it against your input.
 
-The interfaces work in English and Spanish. Both are self-contained and use no external runtime. They do not measure fabricated performance.
+The interfaces work in English and Spanish. Each opens directly in a modern browser. They do not measure fabricated performance.
 
 ## The spacing result
 
@@ -15,7 +15,7 @@ The interfaces work in English and Spanish. Both are self-contained and use no e
 
 The [pinned collection](https://github.com/invrs-io/leaderboard/blob/ed27c5c872940658e637ef37b6554e01785bd04c/challenges/meta_atom_library/leaderboard.txt) has 42 records by Martin F. Schubert. Three were used for development. Six of the remaining 39 had fractional pixels and were excluded without rounding. Individual-cell recomputation matched the public dimensions on all 33 held binary masks. All met their own local targets.
 
-**Thirteen held files ask for 80–120 nm locally.** In an exploratory audit of that subset, 1/13 also achieved that direct clearance between cells as supplied. A common turn or centering left the count at 1/13. Integer shifts and half-turns, allowing either common orientation, raised it to 4/13. Nine could not reach those distances with the order and pitch fixed, even with independent quarter-turns. Eight fail because each cell faces its own periodic copy. In the ninth, neighboring elements impose the limit. Counts start from the supplied orientation, which can differ from the optical evaluator's choice. [Source targets and measured dimensions](runs/Optics/O3e_rows.csv).
+**Thirteen held files ask for 80–120 nm locally.** In an exploratory audit of that subset, 1/13 also achieved that direct clearance between cells as supplied. A common turn or centering left the count at 1/13. Integer shifts and half-turns, allowing either common orientation, raised it to 4/13. Nine could not reach those distances with the order and pitch fixed, even with independent quarter-turns. Eight fail because each cell faces its own periodic copy. In the ninth, neighboring elements impose the limit. The reviewed check of all 128 possible initial indices confirms the same direct 1/13 and 4/13 outcomes for every optical selection. The original source axis check stopped when centered reflections differed across elements. The [follow-up](runs/Optics/O3f_review.md) uses actual reflection axes in a separate optional comparison. [Source targets and measured dimensions](runs/Optics/O3e_rows.csv).
 
 The prespecified subgroup used a different criterion. Fourteen held masks had a measured local minimum of at least 70 nm.
 
@@ -27,6 +27,14 @@ The prespecified subgroup used a different criterion. Fourteen held masks had a 
 | Largest physically attainable intercell gap, even with independent quarter-turns | 9 |
 
 The latter two rows concern direct distances between closed pixels. They are a different measurement from imageruler. The first proposed one-axis placement algorithm failed to raise the periodic imageruler minimum by at least 10 nm beyond the stronger of switching and centering in any of the 33 masks. A later exact two-axis solver answers the intercell distance question. It does not repair every design. [Proof and assumptions](notes/CLEARANCE.md) · [Measured and optimized gaps](runs/Optics/O3c_rows.csv) · [Source digests](runs/Optics/Public-artifacts.csv).
+
+## What it costs to restore clearance on row 26
+
+The only obstruction involving two neighboring shapes can be removed by swapping elements 5 and 6, numbered from zero. The direct gap grows from 70 to 95 nm, clearing the extra 80 nm requirement. The local optical cost is substantial. Worst relative steering falls from 87.24% to 73.00%. No order on this fixed library does better while meeting that direct gap.
+
+The full local search evaluated 5,040 cyclic orders with 128 orientation choices each. The two widest elements must be separated and have the same orientation parity. This simple rule identifies 230,400 feasible choices, of which 896 match the highest-mean orientation selected for their order. A separate direct Fourier calculation reproduced all 645,120 local evaluations. Even allowing any index, the best feasible local score is the same as the best simple swap. This one selected row gives a cost estimate under the isolated approximation. Its coupled performance requires a separate check.
+
+[Order calculation](notes/ORDER.md) · [Selected arrangements](runs/Optics/O9_score.json) · [Independent verification](runs/Optics/O9_verify.json).
 
 ## The optical result
 
@@ -44,7 +52,7 @@ The three-color mean changed by +0.16 points. A larger minimum relative efficien
 
 A separate 10 nm time-domain grid gave a red-light change of -6.64 points. The 20 nm grid gave -5.54. The initial short-pulse energy check failed. The longer, tapered follow-up met the stated numerical tests. [Time-domain record](runs/Optics/O2b_score.json).
 
-
+Across the eleven sampled colors at 1,207 modes, the turn changes the worst relative efficiency by +5.50 points and the mean absolute efficiency by +0.76 points. The worst single-channel absolute change is -6.89 points. For unpolarized input the change at 630 nm is +14.43 points, against -6.86 points at 650 nm. The prespecified broadband gain criterion failed. [All eleven colors](runs/Optics/O5_score.json).
 
 [Physical derivation](notes/PHYSICS.md) · [Convergence results](runs/Optics/O1_score.json) · [Reproduction steps](notes/OPTICS-REPRODUCTION.md) · [Source acknowledgments](notes/SOURCES.md).
 

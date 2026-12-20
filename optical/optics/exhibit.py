@@ -58,6 +58,22 @@ def trace():
             official=dict(minimum=[a['min_rel'],b['min_rel']],reference=a['reference'][0],terms=a['terms'],
                 delta=load('O4b_score.json')['rotation_error'],mask=a['mask'],waves=a['waves'],
                 absolute=[a['absolute'][j] for j in (0,5,10)],relative=[a['relative'][j] for j in (0,5,10)])
+    band=None
+    if (REPORT/'O5_score.json').exists():
+        assert official is not None
+        raw=load('O5_score.json')
+        series=[]
+        names=[key for key in fields if key!='precision']
+        for k,r in enumerate(raw['pairs']['nominal']):
+            for q,v in enumerate(r):
+                base=pairs[k][q]
+                assert base['terms']==v['terms'] and base['layout_sha256']==v['layout_sha256']
+                assert v['wavelengths']==list(range(450,651,20))
+                for attr in ('absolute','relative'):
+                    assert [v[attr][j] for j in (0,5,10)]==base[attr]
+            series.append([{key:v[key] for key in names} for v in r])
+        band=dict(pairs=series,local={key:a[key] for key in ('relative','absolute')},
+            waves=raw['pairs']['nominal'][0][0]['wavelengths'],verdict=raw['verdict'])
     with (REPORT/'O3_rows.csv').open() as f:
         values={int(v['idx']):v for v in csv.DictReader(f)}
     with (REPORT/'O3c_rows.csv').open() as f:
@@ -90,7 +106,7 @@ def trace():
     yee=None
     if (REPORT/'O2b_score.json').exists():yee=load('O2b_score.json')
     src='https://github.com/invrs-io/leaderboard/blob/'+SOURCE.split('/')[-2]+'/'+source['rec']['path']
-    return dict(pair=pairs,diagram=diagram,anchor=anchor,official=official,yee=yee,high=high,targets=target_rows,
+    return dict(pair=pairs,band=band,diagram=diagram,anchor=anchor,official=official,yee=yee,high=high,targets=target_rows,
         summary=manifest['summary'],source=src,source_blob=source['sha'],height=1000*source['thickness'])
 def build():
     values=trace()

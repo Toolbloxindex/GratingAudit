@@ -4,13 +4,14 @@
 
 ## Quick checks
 
-Open demo/Grating.html in a modern browser. It contains only simplified contours, measured powers and selected metadata. Its links lead to original public sources. It makes no requests during rendering. Node is optional for checking its 216 interface states.
+Open demo/Grating.html in a modern browser. It contains only simplified contours, measured powers and selected metadata. Its links lead to original public sources. It makes no requests during rendering. Node is optional for checking the interface states and energy accounting.
 
 Open demo/Clearance.html for the second offline tool. It starts with two synthetic examples. Optionally select a compatible local file and its initial optical rotation index. The displayed moves and exported report include that starting index, so apply them directly to the original input. The program runs entirely in the browser.
 
     python -m optics.validate
     node exhibit/check.cjs
     node exhibit/check_clearance.cjs --synthetic
+    node exhibit/check_exports.cjs --synthetic | python -m optics.check_exports --synthetic
     python demo/calibrate.py
 
 The final command is an inspection only. With NumPy, CPU PyTorch and spectra-rcwa 1.7.4 installed, the following verifies the lowest-resolution red-field pair from the pinned 282 kB source file.
@@ -31,7 +32,7 @@ The latter uses the already installed headless OpenCV implementation and avoids 
 
 Set OMP_NUM_THREADS, OPENBLAS_NUM_THREADS, MKL_NUM_THREADS, NUMBA_NUM_THREADS and NUMEXPR_NUM_THREADS to 1 before running. Allow at least 2 GB free RAM for the larger field checks. A different BLAS, compiler or machine can change floating-point results and CPU times. The wall-clock and in-process memory thresholds are resource guards for this host and can stop a replay on different hardware. Do not remove a physical validity guard to obtain a result.
 
-For a fresh replication, preserve the archived receipts and create a separate empty working folder. Copy optics, exhibit, portable and notes, plus the markdown plans, Public-artifacts.csv, O8_split.json and *_lock.json files under runs/Optics. Keep original bytes and line endings for hash checks. Do not copy cached measurements to a fresh replication. Re-executing a command in the original receipt folder often reuses a saved numerical case.
+For a fresh replication, preserve the archived receipts and create a separate empty working folder. Copy optics, exhibit, portable and notes, plus the markdown plans, Public-artifacts.csv, O8_split.json and *_lock.json files under runs/Optics. Keep original bytes and line endings for hash checks. Do not copy cached measurements to a fresh replication. Re-executing a command in the original receipt folder often reuses a saved numerical case. Run optics.validate against the original archived evidence. A fresh O1 report includes new timestamps, timing and memory readings, so it cannot reproduce the original receipt hash in O5_lock.json. In the new working folder, compare numerical quantities, input digests and control results directly. Keep separate folders for the original archive and the rerun.
 
 ## Assembly audit
 
@@ -48,12 +49,17 @@ For a fresh replication, preserve the archived receipts and create a separate em
     python -m optics.target_dev
     python -m optics.target_audit
     node exhibit/check_clearance.cjs
+    node exhibit/check_exports.cjs | python -m optics.check_exports
+    python -m optics.metric_example
+    python -m optics.o3f_review
+    python -m optics.selector O3g
+    python -m optics.o3g
 
 The source [snapshot](https://github.com/invrs-io/leaderboard/blob/ed27c5c872940658e637ef37b6554e01785bd04c/challenges/meta_atom_library/leaderboard.txt) lists 42 records. The three development layouts are rows 0, 27 and 24, numbering from zero. The first six held layouts are nonbinary. O3 fetch stops after three consecutive unsupported layouts. Inspect the records, then repeat the same fetch command on the untouched remainder, as done in the study. A total of three invocations was needed. It never retries a recorded failure or rounds a mask. Stop if a new failure is a transport or source-integrity problem. Only the six recorded fractional masks were excluded here.
 
 O3 periodic measurements use imageruler with both axes periodic and a direct closed-pixel calculation. O3b bounds what is possible by comparing each element to its own next orthogonal copy. O3c solves the integer placement exactly for a 30 nm guard, admitting independent x and y shifts and either a common quarter turn plus individual half-turns, or all quarter turns independently. The latter is a sensitivity test and can change the local score. O3d probes upper bounds by an independent pairwise relaxation. The initial geometric repair criterion concerns periodic imageruler values. Better direct clearances in later analyses do not change its outcome.
 
-The target audit verifies the per-file width, spacing, guard and periodicity metadata against the original SHA-256 manifest. It omits fractional geometries from the exact layout comparison. The Node test compares both browser optima to all 36 Python results in the local cache. O3f separately enumerates orientation classes and optional mirrors on the four higher-target designs with any remaining feasibility. O9 concerns a new ordering question on row 26. Check the experiment log before treating either as completed.
+The target audit verifies the per-file width, spacing, guard and periodicity metadata against the original SHA-256 manifest. It omits fractional geometries from the exact layout comparison. The Node test compares both browser optima to all 36 Python results in the local cache. The initial optics.o3f call stopped when an actual centered reflection disagreed with the declared seed axis. The retained follow-up optics.o3f_review enumerates orientation classes and optional mirrors on the four higher-target designs with any remaining feasibility. O3g checks local optical selectors for three of those four. The fourth remains reserved. The nine known geometric failures cannot depend on the selected index. Check the experiment log before treating planned experiments as completed.
 
 ## Field controls
 
@@ -75,6 +81,7 @@ The first time-domain pulse failed the energy guard at 20 nm. That stop is expec
 
     python -m optics.o5
     python -m optics.o5 stress
+    python -m optics.stress_geometry
     python -m optics.symmetry
     python -m optics.o6 coarse
     python -m optics.o6 high
@@ -83,6 +90,19 @@ The first time-domain pulse failed the energy guard at 20 nm. That stop is expec
     python -m optics.o7 high
 
 O5 adds the eight other evaluation wavelengths. Its process examples are finite perturbations with no distribution attached. O6 checks the mirror symmetry and rank of a pairwise response model against full coarse enumeration. O7 compares a single field derivative to physical translations, finite differences and a rigid-phase baseline. Follow their own protocols and stops. A listed follow-up command alone is not evidence that the earlier gates passed. See runs/log.md for the actual state.
+
+## Further exploratory questions
+
+    python -m optics.o9 controls
+    python -m optics.selector O9
+    python -m optics.o9
+    python -m optics.o9a
+    python -m optics.order_verify
+    python -m optics.o10 grids
+    python -m optics.o10 low
+    python -m optics.o10 high
+
+O9 tests all cyclic orders and their relative orientation classes for a single geometry-nominated exception. One set of complex isolated coefficients supplies the local scores. O10 independently checks whether sampling either side of opening channels finds off-grid deficits. The latter requires the completed O5 receipt before the fine-grid check. Each comparison has a separate protocol and numerical test.
 
 ## Regenerating the exhibit and calibration
 

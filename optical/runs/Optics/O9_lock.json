@@ -1,0 +1,32 @@
+{
+  "when": "2026-12-20T23:03:35.440783+00:00",
+  "files": {
+    "optics/o3f.py": "4c882f37ad1babb68b16ab48afd04b47d212726d30804269219022329ccc24c1",
+    "optics/o3g.py": "2edc43bb701b6bc2f700b204c16e0fe3bfb7ecf77ad80bf089eb7bc647373bcb",
+    "optics/selector.py": "ac9f1db05bbf41a524b0f8f1db3dcbdda7539f667e7c55a676e566ab7dabcb29",
+    "optics/o9.py": "2b08b063031279d147fba1a60e1a806ca5627a36abcac68909bba9b15425f83e",
+    "optics/o9_lock.py": "dc1bffac12564e68b05655b26e8447adc414cbae6ad061b26dcd135412d85199",
+    "optics/official11.py": "f0c2e448f8d42744bf878ee4ef91f8e24e6f0765518910c6c8e69424d622ea57",
+    "optics/data.py": "cb5304be0a83af249d3a86ee1a353f4c1180a08936016bf081d71a4fa070dbc7",
+    "optics/o0.py": "09c0fecc7bc6b570be980e1ae229d8f0e606d07dfc5a373c5ad48a1310d467e8",
+    "optics/o3.py": "119dc3317c4aca17c7e608c97dce21fbc90b1f7bd740cb1a9e2e92df55f185d0",
+    "optics/placement2d.py": "0c26f3311787ee1741a49172f5ec5dfe26c0fb42bab5b60f5b56e27e92ddefdc",
+    "runs/Optics/O3f.md": "1e0566b4b58e11bf6bf6270112aa516ba8e0c26087cb59a7394aff06471917ce",
+    "runs/Optics/O3g.md": "3af536a599abfd6f50f61e97e92b1aa4df752d1af947eaefba767a9e56251d91",
+    "runs/Optics/O9.md": "e0d7faeddc32b2c68a7a5aff51d661eb3c2263b93e02e2c6d5696b5685c4d503",
+    "runs/Optics/O8_split.json": "673991e1449572c269b26f0121069e0c3830b9a771ddc36d2f889fb3bd3ecdb8",
+    "runs/Optics/O3e_rows.csv": "1abf42d5d264b6d216b4b77790053083ae93bc8a1f0594536dd78009c7f0a57e",
+    "runs/Optics/O3c_rows.csv": "3a86fea391cb8311616449eabc55f4c9efd2f1f77630437799247f134ec3d782",
+    "runs/Optics/Public-artifacts.csv": "2890b5ee2c030fa946eadda1dc1703452afab9f0961dc63aeef76f21c1560274"
+  },
+  "o8_reserve_exclusions": [
+    26,
+    11,
+    32
+  ],
+  "local_selector_only": [
+    15,
+    31,
+    36
+  ]
+}

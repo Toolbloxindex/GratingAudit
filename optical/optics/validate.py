@@ -20,7 +20,7 @@ def power(m,n):
 def check():
     if not __debug__:raise RuntimeError('do not use Python -O for receipt checks')
     locked=0
-    for name in ['O3_lock.json','O5_lock.json','O6_lock.json','O7_lock.json','O8_split.json']:
+    for name in ['O3_lock.json','O5_lock.json','O6_lock.json','O7_lock.json','O8_split.json','O9_lock.json','O9a_lock.json','O3f_review_lock.json','O10_lock.json']:
         if not (BASE/name).exists():continue
         d=load(name)
         for k in ('plan','assignment'):
@@ -113,7 +113,70 @@ def check():
         v=load('O3d_score.json')['summary']
         assert v['n']==v['global_certified']==v['all_rotations_certified']==33
         reports.append('O3d')
-    for f in ['O3f_score.json','O5b_score.json','O6_score.json','O6_high.json','O7_score.json','O7_high.json']:
+    if (BASE/'O3_counterexample.json').exists():
+        u,v=load('O3_counterexample.json')['rows']
+        close(u['direct']['gap_nm'],v['direct']['gap_nm'])
+        assert u['periodic_nm']==[85,80] and v['periodic_nm']==[85,75]
+    if (BASE/'O3f_score.json').exists():
+        bank=load('O3f_score.json')['rows']
+        assert len(bank)==13 and sum(d['proof']=='O3c upper bound' for d in bank)==9
+        for r in bank:
+            if r['proof']!='128 classes':continue
+            entries=load(f"O3f/{r['idx']}.json")
+            assert entries['protocol']=='O3f_review'
+            assert r['counts']['representative']==(128 if r['idx']==21 else 0)
+            assert r['counts']['x']==r['counts']['xy']==128
+            assert r['counts']['turn_mirror']==(64 if r['idx']==15 else 128)
+            for k,values in entries['solutions'].items():
+                assert len(values)==r['counts'][k] and all(0<=int(x)<128 for x in values)
+                for index,key in values.items():
+                    assert entries['witnesses'][key['layout_sha256']]['gap_nm']>=r['space']
+                    for j,(q,x,y) in enumerate(key['plan']):
+                        assert (q-key['extra']-((int(index)>>j)&1))%2==0
+        reports.append('O3f')
+    if (BASE/'O3g_score.json').exists():
+        score=load('O3g_score.json')
+        assert [r['idx'] for r in score['rows']]==[15,31,36]
+        assert score['summary']['sealed_index']==21
+        for r in score['rows']:
+            v=load(f"O3g_local_{r['idx']}.json")
+            power(v,11)
+            assert v['mask']==r['index']
+        reports.append('O3g')
+    if (BASE/'O9_score.json').exists():
+        r=load('O9_score.json')
+        power(load('O9_local_26.json'),11)
+        audit=csv_rows('O9_orders.csv')
+        assert len(audit)==r['orders']==5040 and r['fft_error']<1e-11
+        assert len({q['order_0_based'] for q in audit})==5040
+        assert sum(int(x['simple']) for x in audit)==28
+        assert sum(int(x['feasible']) for x in audit)==r['count']['feasible']
+        for k,w in r['winners'].items():
+            if w is None:continue
+            if w['feasible']:assert w['chosen']['witness']['gap_nm']>=80
+            if k.startswith('alternative'):continue
+            row=audit[w['order_idx']]
+            assert int(row['rotation'])==w['index']
+            close(float(row['minimum']),w['minimum']);close(float(row['mean_rel']),w['average'])
+        reports.append('O9')
+    if (BASE/'O9_verify.json').exists():
+        d=load('O9_verify.json')
+        assert d['nonadjacent']==3600 and d['classes']==230400 and d['eligible']==896 and d['max_error']<1e-10
+        assert d['geometry']['pair_squared']==[[200,145,145,200]]*2
+        for k,(v,i,t) in d['checked_optima'].items():
+            w=load('O9_score.json')['winners'][k]
+            assert i==w['order_idx'] and t==w['index']
+            close(v,w['minimum'])
+        reports.append('O9_verify')
+    if (BASE/'O9a_score.json').exists():
+        r=load('O9a_score.json')
+        assert len(r['rows'])==8 and r['max_identity_error']<1.e-10
+        assert r['n_pass']==sum(d['passes'] for d in r['rows'])
+        for d in r['rows']:
+            assert (d['limit_nm']>=80)==d['feasible']
+            close(d['mean_converted'],r['rows'][0]['mean_converted'])
+        reports.append('O9a')
+    for f in ['O10_low.json','O10_high.json','O5b_score.json','O6_score.json','O6_high.json','O7_score.json','O7_high.json']:
         if (BASE/f).exists():load(f);reports.append(Path(f).stem)
     return dict(locked_references=locked,reports=reports,layout_count=len(all_rows),held_count=len(rows),
         red_incident_change=o1['summary']['red_gain'][-1])

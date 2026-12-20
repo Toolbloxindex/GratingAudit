@@ -101,3 +101,8 @@ footer pre{max-width:760px}
 @media (max-width:540px){.wave .wname{font-size:11px;gap:4px}.range{margin-right:108px}.bars{margin-right:44px}.val{left:calc(100% + 4px)}.swatch{width:7px;height:7px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .track{display:block}
+.allwaves .wave{margin-top:3px;padding-top:5px;padding-bottom:5px}
+.allwaves .bars{gap:4px}
+.allwaves .track{height:11px}
+.allwaves .val{top:-3px}
+@media(min-width:841px){.allwaves .split{position:sticky;top:10px}}

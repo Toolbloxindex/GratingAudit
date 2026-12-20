@@ -1,0 +1,9 @@
+{
+  "when": "2026-12-20T23:18:15.120059+00:00",
+  "files": {
+    "optics/o9a.py": "d9aa76bf78c7adec920cd84f0e672bc54fcee1afb506a6e2fefee372f188aa9c",
+    "runs/Optics/O9a.md": "75920c43b10fa23d2d7c4dd74d1a19cb39939abd327c8d617dfbf7b49e306110",
+    "runs/Optics/O9_lock.json": "d7d9f8e8c8ebebdf4995b9677613f805abba95ebedd94f4eecca1ef2c49da21f"
+  },
+  "synthetic_max_error": 2.6645352591003757e-15
+}

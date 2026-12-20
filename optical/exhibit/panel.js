@@ -1,7 +1,11 @@
 'use strict';
 const data=JSON.parse(document.getElementById('data').textContent);
-const state={lang:0,q:1,w:2,unit:0,p:0,m:2};
+const state={lang:0,q:1,w:2,unit:0,p:0,m:2,full:0};
 const waves=[450,550,650], inks=['#3c69bb','#349062','#b9503e'];
+const activeWaves=()=>state.full?data.band.waves:waves;
+const localModel=()=>state.full?data.band.local:(data.official||data.anchor);
+const coupledPair=()=>state.full?data.band.pairs[state.m]:data.pair[state.m];
+const tint=(w,i)=>state.full?'hsl('+Math.max(1,222*(650-w)/200)+' 47% 45%)':inks[i];
 const T=(en,es)=>state.lang?es:en;
 const fmt=(x,k=2)=>Number(x).toFixed(k).replace('.',T('.',','));
 const pct=(x,k=2)=>fmt(100*x,k)+'%';
@@ -60,9 +64,9 @@ function bar(v,cls){
 function plot(pair){
   return `<div>
    <div class="legend"><span><i class="mark start"></i>${T('As supplied','Original')}</span><span><i class="mark rot"></i>${T('Turned','Girada')}</span><span><i class="mark eq"></i>${T('Local model','Modelo local')}</span></div>
-   ${waves.map((wave,i)=>{
-     const v=pair.map(r=>ev(r,i).value), delta=v[1]-v[0], local=ev(data.official||data.anchor,i).value;
-     return `<button type="button" class="wave" data-op="w" data-id="${i}" aria-pressed="${state.w===i}" aria-label="${wave} nm · ${pct(v[0])} → ${pct(v[1])} · ${T('local','local')} ${pct(local)}"><span class="wname"><i style="background:${inks[i]}" class="swatch"></i>${wave} nm</span>
+   ${activeWaves().map((wave,i)=>{
+     const v=pair.map(r=>ev(r,i).value), delta=v[1]-v[0], local=ev(localModel(),i).value;
+     return `<button type="button" class="wave" data-op="w" data-id="${i}" aria-pressed="${state.w===i}" aria-label="${wave} nm · ${pct(v[0])} → ${pct(v[1])} · ${T('local','local')} ${pct(local)}"><span class="wname"><i style="background:${tint(wave,i)}" class="swatch"></i>${wave} nm</span>
       <span class="bars">${bar(v[0],'start')}${bar(v[1],'rot')}<i class="local" style="left:${100*local}%"></i></span>
       <span class="delta ${delta>=0?'up':'down'}">${points(delta)}</span></button>`;
    }).join('')}
@@ -75,10 +79,10 @@ function energy(pair){
   const a=[v.power,v.throughput-v.power,1-v.throughput];
   const hues=[state.q?'#086f62':'#233f55','#8ea8aa','#ced7d5'];
   const labels=[T('Steered to order +1','Desviada al orden +1'),T('Other transmitted orders','Otros órdenes transmitidos'),T('Reflected','Reflejada')];
-  const angle=Math.asin(waves[i]/3200)*180/Math.PI;
-  const model=data.official||data.anchor;
+  const wave=activeWaves()[i],angle=Math.asin(wave/3200)*180/Math.PI;
+  const model=localModel();
   return `<div class="split">
-   <div class="mono">${waves[i]} nm · ${state.q?T('Turned','Girada'):T('As supplied','Original')}</div>
+   <div class="mono">${wave} nm · ${state.q?T('Turned','Girada'):T('As supplied','Original')}</div>
    <div class="number">${pct(v.value)}</div>
    <div class="small">${state.unit?T('of transmitted power in order +1','de la potencia transmitida en el orden +1'):T('of incident power in order +1','de la potencia incidente en el orden +1')} · ${fmt(angle,1)}°</div>
    <div class="energy" aria-hidden="true">${a.map((y,j)=>`<span style="flex:${y};background:${hues[j]}"></span>`).join('')}</div>
@@ -88,7 +92,7 @@ function energy(pair){
   </div>`;
 }
 function optics(){
-  const pair=data.pair[state.m],last=data.pair.at(-1),delta=mean(last[1])-mean(last[0]);
+  const pair=coupledPair(),last=data.pair.at(-1),delta=mean(last[1])-mean(last[0]);
   return `<section class="card">
    <div class="head"><div><span class="eyebrow">02 / ${T('Diffraction','Difracción')}</span>
    <h2>${T('Power in the target beam','Potencia en el haz objetivo')}</h2></div>
@@ -96,12 +100,20 @@ function optics(){
    <div class="toolbar"><div class="controls">
    ${select('p',[T('Unpolarized','Sin polarizar'),T('Right circular','Circular derecha'),T('Left circular','Circular izquierda')],T('Input','Entrada'))}
    ${select('m',data.pair.map(x=>String(x[0].terms)+' '+T('modes','modos')),T('Fourier resolution','Resolución de Fourier'))}
-   </div><span class="tag">${T('Simulation','Simulación')} · +1</span></div>
-   <div class="grid">${plot(pair)}${energy(pair)}</div>
+   </div>${data.band?choose('full',[T('3 anchors','3 referencias'),T('All 11 colors','11 colores')],T('Wavelengths','Longitudes de onda')):''}
+   <span class="tag">${T('Simulation','Simulación')} · +1</span></div>
+   <div class="grid${state.full?' allwaves':''}">${plot(pair)}${energy(pair)}</div>
    <div class="tip">${T('At the finest resolution with unpolarized input, the turn steers more blue and green power but less red. The three-color average changes by just ','Con la resolución más alta y luz sin polarizar, el giro desvía más potencia azul y verde, pero menos roja. La media de los tres colores cambia solo ')}<b>${points(delta)}</b>${T(' of incident power. That tradeoff matters when choosing a design for a specific color.',' de la potencia incidente. Ese equilibrio importa al elegir un diseño para un color concreto.')}</div>
    <p class="help">${T('A relative efficiency of 90% can still produce a dim beam if most of the incident light reflects. The energy split always uses incoming power.','Una eficiencia relativa del 90% puede dejar un haz débil si se refleja la mayor parte de la luz. El reparto de energía siempre se refiere a la potencia incidente.')}</p>
-   ${validation()}
+   ${spectrumNote()}${validation()}
   </section>`;
+}
+function spectrumNote(){
+  if(!data.band)return '';
+  const best=data.band.pairs.at(-1),delta=data.band.waves.map((w,i)=>unpol(best[1],i)-unpol(best[0],i));
+  const avg=delta.reduce((x,y)=>x+y,0)/delta.length,lower=relMin(best[1])-relMin(best[0]);
+  return `<p class="compare">${T('At 1,207 modes the unpolarized change in incident power sent to +1 is ','Con 1207 modos y luz sin polarizar, el cambio de potencia incidente desviada al orden +1 es de ')}<b>${points(delta[9])}</b> ${T('at 630 nm and ','a 630 nm y de ')}<b>${points(delta[10])}</b> ${T('at 650 nm.','a 650 nm.')}</p>
+  <p class="help">${T('Over the eleven sampled colors the mean incident-power change is ','En los once colores simulados, la variación media de potencia incidente es de ')}${points(avg)}. ${T('The minimum relative efficiency over all 22 circular inputs changes by ','La eficiencia relativa mínima de las 22 entradas circulares cambia en ')}${points(lower)}. ${T('These samples alone cannot establish performance between them.','Estas muestras por sí solas no determinan el rendimiento entre ellas.')}</p>`;
 }
 function validation(){
   const head=[T('Modes','Modos'),'450 nm','550 nm','650 nm',T('Worst relative','Mínima relativa')];
@@ -192,7 +204,11 @@ function render(){
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('button[data-op]');
-  if(b){state[b.dataset.op]=Number(b.dataset.id);render();}
+  if(b){
+    const value=Number(b.dataset.id);
+    if(b.dataset.op==='full'&&state.full!==value)state.w=value?state.w*5:Math.round(state.w/5);
+    state[b.dataset.op]=value;render();
+  }
 });
 document.addEventListener('change',e=>{
   const op=e.target.dataset.option;

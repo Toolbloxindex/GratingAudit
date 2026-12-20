@@ -58,6 +58,29 @@ function diagnosis(){
  else action=T('No allowed placement reaches this target. A change to the shape, pitch, guard or lattice is needed.','Ninguna colocación permitida alcanza el objetivo. Para lograrlo hay que modificar la forma, el paso, el margen o la retícula.');
  status.innerHTML=`<b>${ok?T('Target met · ','Objetivo alcanzado · '):T('Short by ','Faltan ')}${num(Math.abs(gap(choice)-target))} nm${ok?T(' spare',' de margen'):''}</b>${action}`;
 }
+function explain(r){
+ const rules=result.upper[keys[app.mode]];
+ if(!rules)return '';
+ const why=rule=>{
+   const name=rule.turns.length===4?T('Independent turns','Giros independientes'):
+      rule.turns[0]===0?T('No common turn','Sin giro común'):T('Common quarter-turn','Giro común de 90°');
+   let note;
+   if(rule.kind==='self'){
+     const d=num(5*Math.sqrt(rule.self_only_upper_squared))+' nm';
+     note=T('Cell ','La celda ')+(rule.cell+1)+T(' faces its own copy. No legal shift can raise that limit above ',' se enfrenta a su réplica. Ningún desplazamiento permitido supera el límite de ')+d+'.';
+   }else if(rule.kind==='edge'){
+     note=T('Cells ','Las celdas ')+(rule.first+1)+T(' and ',' y ')+(rule.second+1)+T(' block any improvement, even at their farthest horizontal positions. All legal relative heights were checked.',' impiden aumentar el mínimo, incluso en los extremos horizontales. Se comprobaron todas las alturas relativas permitidas.');
+   }else{
+     note=T('The full periodic row has no closed sequence of placements at the next squared distance.','La fila periódica no admite una secuencia cerrada de posiciones con el siguiente cuadrado de distancia.');
+   }
+   return `<li><b>${name}</b>. ${note}</li>`;
+ };
+ return `<details id="limit"><summary>${T('Why can’t the gap increase?','¿Por qué no puede aumentar la distancia?')}</summary>
+  <p>${T('On a 5 nm lattice the squared distance in pixel units is an integer. The displayed placement reaches ','En una retícula de 5 nm el cuadrado de la distancia en píxeles es entero. La colocación alcanza ')}D² = ${r.gap2}. ${T('The next possible value is ','El siguiente valor posible es ')}${r.gap2+1}.</p>
+  <ul>${rules.map(why).join('')}</ul>
+  <p class="help">${T('These bounds concern integer-pixel placements only. The saved plan includes the numbers needed to check the stated limits.','Estas cotas corresponden a desplazamientos de píxeles enteros. El archivo guardado incluye los datos para comprobar los límites indicados.')}</p>
+ </details>`;
+}
 function results(){
  if(app.busy)return `<div id="busy"><span>${T('Checking legal placements…','Comprobando posiciones posibles…')}</span><button class="light" data-op="cancel">${T('Cancel','Cancelar')}</button></div>`;
  const r=result[keys[app.mode]],v=r.witness,details=drawing(r);
@@ -78,6 +101,7 @@ function results(){
   </div></div>
   <div><label class="min">${T('Required gap','Separación requerida')}<input id="minimum" type="number" step=".1" min=".1" max="400" value="${Number(app.goal)}"> nm</label><div id="goal" class="proof" aria-live="polite"></div></div>
  </div>
+ ${explain(r)}
  <div class="toolbar"><h3>${T('Placement instructions','Instrucciones de colocación')}</h3><button data-op="download" class="light">${T('Save moves as JSON','Guardar movimientos en JSON')}</button></div>
  <div class="moves">${GapEngine.moves(r.plan,app.index).map(([q,x,y],k)=>`<div class="move"><span>${T('CELL','CELDA')} ${k+1}</span><strong>${q*90}°</strong><div>x ${signed(5*x)}</div><div>y ${signed(5*y)}</div></div>`).join('')}</div>
  <p class="help">${T('Start from the original file or example. Rotate each cell counterclockwise about its center, then move by the listed nanometers. Positive x points right and positive y points up.','Parte del archivo o ejemplo original. Gira cada celda en sentido antihorario alrededor de su centro. Después aplica los desplazamientos indicados en nanómetros. El eje x apunta a la derecha y el eje y hacia arriba.')}</p>`;
@@ -167,15 +191,24 @@ function run(original,id,index=0,target=null,keepGoal=false){
    worker.postMessage(a);
  }catch(e){stop();app.error='solve';render();}
 }
-function download(){
+async function download(){
  const r=result[keys[app.mode]];
- const report={pitch_nm:400,pixel_nm:5,frame_nm:30,choice:keys[app.mode],example:app.example,
+ const report={format_version:1,pitch_nm:400,pixel_nm:5,frame_nm:30,choice:keys[app.mode],example:app.example,
+   check_scope:'fixed sequence, integer 5 nm shifts, quarter-turns, 30 nm edge guard',
+   upper_bounds_zero_based_cells_in_initial_rotation_class:result.upper[keys[app.mode]]||[],
    rotation_index:app.index,local_file_spacing_target_nm:app.target,required_gap_nm:app.goal>0&&app.goal<=400?app.goal:null,
    gap_nm:gap(r),squared_gap_pixels:r.gap2,
    instructions_from_original_input:GapEngine.moves(r.plan,app.index).map(([q,x,y],i)=>({cell:i+1,ccw_degrees:90*q,x_nm:5*x,y_nm:5*y})),
    witness_zero_based_cells_in_first_cell_pixel_frame:r.witness};
+ if(globalThis.crypto?.subtle){
+   try{
+     const bytes=new Uint8Array(8*6400);source.forEach((v,i)=>bytes.set(v,i*6400));
+     const digest=await globalThis.crypto.subtle.digest('SHA-256',bytes);
+     report.original_binary_sha256=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('');
+   }catch{}
+ }
  const u=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));
- const a=document.createElement('a');a.href=u;a.download='placement-'+keys[app.mode]+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);
+ const a=document.createElement('a');a.href=u;a.download='placement-'+report.choice+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('button[data-op]');if(!b)return;

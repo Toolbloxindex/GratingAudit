@@ -1,0 +1,1439 @@
+{
+  "when": "2026-12-20T23:28:25.422578+00:00",
+  "protocol": "O3f_review",
+  "initial": "Stopped on mirror precondition for row 11",
+  "symmetry": [
+    {
+      "idx": 0,
+      "declared": [
+        0,
+        1
+      ],
+      "axes": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "all_declared": true
+    },
+    {
+      "idx": 7,
+      "declared": [
+        0
+      ],
+      "axes": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "all_declared": false
+    },
+    {
+      "idx": 8,
+      "declared": [
+        0
+      ],
+      "axes": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "all_declared": false
+    },
+    {
+      "idx": 9,
+      "declared": [
+        0
+      ],
+      "axes": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "all_declared": false
+    },
+    {
+      "idx": 10,
+      "declared": [
+        0
+      ],
+      "axes": [
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "all_declared": false
+    },
+    {
+      "idx": 11,
+      "declared": [
+        0
+      ],
+      "axes": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "all_declared": false
+    },
+    {
+      "idx": 12,
+      "declared": [
+        0
+      ],
+      "axes": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "all_declared": false
+    },
+    {
+      "idx": 13,
+      "declared": [
+        0
+      ],
+      "axes": [
+        [
+          0,
+          1
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "all_declared": false
+    },
+    {
+      "idx": 14,
+      "declared": [
+        0
+      ],
+      "axes": [
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "all_declared": false
+    },
+    {
+      "idx": 15,
+      "declared": [
+        0
+      ],
+      "axes": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "all_declared": false
+    },
+    {
+      "idx": 16,
+      "declared": [
+        0
+      ],
+      "axes": [
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "all_declared": false
+    },
+    {
+      "idx": 17,
+      "declared": [
+        0
+      ],
+      "axes": [
+        [
+          0,
+          1
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "all_declared": false
+    },
+    {
+      "idx": 18,
+      "declared": [
+        0
+      ],
+      "axes": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "all_declared": false
+    },
+    {
+      "idx": 19,
+      "declared": [
+        0
+      ],
+      "axes": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "all_declared": false
+    },
+    {
+      "idx": 20,
+      "declared": [
+        0
+      ],
+      "axes": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "all_declared": false
+    },
+    {
+      "idx": 21,
+      "declared": [
+        0
+      ],
+      "axes": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "all_declared": false
+    },
+    {
+      "idx": 22,
+      "declared": [
+        0
+      ],
+      "axes": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "all_declared": false
+    },
+    {
+      "idx": 23,
+      "declared": [
+        0
+      ],
+      "axes": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "all_declared": false
+    },
+    {
+      "idx": 24,
+      "declared": [
+        0
+      ],
+      "axes": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "all_declared": false
+    },
+    {
+      "idx": 25,
+      "declared": [
+        0
+      ],
+      "axes": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "all_declared": false
+    },
+    {
+      "idx": 26,
+      "declared": [
+        0
+      ],
+      "axes": [
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "all_declared": false
+    },
+    {
+      "idx": 27,
+      "declared": [
+        0
+      ],
+      "axes": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "all_declared": false
+    },
+    {
+      "idx": 28,
+      "declared": [
+        0
+      ],
+      "axes": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "all_declared": false
+    },
+    {
+      "idx": 29,
+      "declared": [
+        0
+      ],
+      "axes": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "all_declared": false
+    },
+    {
+      "idx": 30,
+      "declared": [
+        0
+      ],
+      "axes": [
+        [
+          0,
+          1
+        ],
+        [
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "all_declared": false
+    },
+    {
+      "idx": 31,
+      "declared": [
+        0
+      ],
+      "axes": [
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "all_declared": false
+    },
+    {
+      "idx": 32,
+      "declared": [
+        0
+      ],
+      "axes": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "all_declared": false
+    },
+    {
+      "idx": 33,
+      "declared": [
+        0
+      ],
+      "axes": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "all_declared": false
+    },
+    {
+      "idx": 34,
+      "declared": [
+        0
+      ],
+      "axes": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "all_declared": false
+    },
+    {
+      "idx": 35,
+      "declared": [
+        0
+      ],
+      "axes": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "all_declared": false
+    },
+    {
+      "idx": 36,
+      "declared": [
+        0
+      ],
+      "axes": [
+        [
+          0,
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "all_declared": false
+    },
+    {
+      "idx": 37,
+      "declared": [
+        0
+      ],
+      "axes": [
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "all_declared": false
+    },
+    {
+      "idx": 38,
+      "declared": [
+        0
+      ],
+      "axes": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "all_declared": false
+    },
+    {
+      "idx": 39,
+      "declared": [
+        0
+      ],
+      "axes": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "all_declared": false
+    },
+    {
+      "idx": 40,
+      "declared": [
+        0
+      ],
+      "axes": [
+        [
+          0,
+          1
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "all_declared": false
+    },
+    {
+      "idx": 41,
+      "declared": [
+        0
+      ],
+      "axes": [
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "all_declared": false
+    }
+  ],
+  "rows": [
+    {
+      "idx": 11,
+      "space": 120,
+      "proof": "O3c upper bound",
+      "counts": {
+        "representative": 0,
+        "either": 0,
+        "half": 0,
+        "x": 0,
+        "xy": 0,
+        "turn_mirror": 0,
+        "fixed_mirror": 0
+      }
+    },
+    {
+      "idx": 13,
+      "space": 80,
+      "proof": "O3c upper bound",
+      "counts": {
+        "representative": 0,
+        "either": 0,
+        "half": 0,
+        "x": 0,
+        "xy": 0,
+        "turn_mirror": 0,
+        "fixed_mirror": 0
+      }
+    },
+    {
+      "idx": 14,
+      "space": 120,
+      "proof": "O3c upper bound",
+      "counts": {
+        "representative": 0,
+        "either": 0,
+        "half": 0,
+        "x": 0,
+        "xy": 0,
+        "turn_mirror": 0,
+        "fixed_mirror": 0
+      }
+    },
+    {
+      "idx": 15,
+      "space": 80,
+      "proof": "128 classes",
+      "counts": {
+        "representative": 0,
+        "either": 0,
+        "half": 64,
+        "x": 128,
+        "xy": 128,
+        "turn_mirror": 64,
+        "fixed_mirror": 0
+      },
+      "index0": {
+        "representative": false,
+        "either": false,
+        "half": true,
+        "x": true,
+        "xy": true,
+        "turn_mirror": true,
+        "fixed_mirror": false
+      }
+    },
+    {
+      "idx": 16,
+      "space": 100,
+      "proof": "O3c upper bound",
+      "counts": {
+        "representative": 0,
+        "either": 0,
+        "half": 0,
+        "x": 0,
+        "xy": 0,
+        "turn_mirror": 0,
+        "fixed_mirror": 0
+      }
+    },
+    {
+      "idx": 17,
+      "space": 100,
+      "proof": "O3c upper bound",
+      "counts": {
+        "representative": 0,
+        "either": 0,
+        "half": 0,
+        "x": 0,
+        "xy": 0,
+        "turn_mirror": 0,
+        "fixed_mirror": 0
+      }
+    },
+    {
+      "idx": 21,
+      "space": 80,
+      "proof": "128 classes",
+      "counts": {
+        "representative": 128,
+        "either": 128,
+        "half": 128,
+        "x": 128,
+        "xy": 128,
+        "turn_mirror": 128,
+        "fixed_mirror": 1
+      },
+      "index0": {
+        "representative": true,
+        "either": true,
+        "half": true,
+        "x": true,
+        "xy": true,
+        "turn_mirror": true,
+        "fixed_mirror": false
+      }
+    },
+    {
+      "idx": 25,
+      "space": 100,
+      "proof": "O3c upper bound",
+      "counts": {
+        "representative": 0,
+        "either": 0,
+        "half": 0,
+        "x": 0,
+        "xy": 0,
+        "turn_mirror": 0,
+        "fixed_mirror": 0
+      }
+    },
+    {
+      "idx": 26,
+      "space": 80,
+      "proof": "O3c upper bound",
+      "counts": {
+        "representative": 0,
+        "either": 0,
+        "half": 0,
+        "x": 0,
+        "xy": 0,
+        "turn_mirror": 0,
+        "fixed_mirror": 0
+      }
+    },
+    {
+      "idx": 31,
+      "space": 80,
+      "proof": "128 classes",
+      "counts": {
+        "representative": 0,
+        "either": 64,
+        "half": 128,
+        "x": 128,
+        "xy": 128,
+        "turn_mirror": 128,
+        "fixed_mirror": 0
+      },
+      "index0": {
+        "representative": false,
+        "either": false,
+        "half": true,
+        "x": true,
+        "xy": true,
+        "turn_mirror": true,
+        "fixed_mirror": false
+      }
+    },
+    {
+      "idx": 32,
+      "space": 100,
+      "proof": "O3c upper bound",
+      "counts": {
+        "representative": 0,
+        "either": 0,
+        "half": 0,
+        "x": 0,
+        "xy": 0,
+        "turn_mirror": 0,
+        "fixed_mirror": 0
+      }
+    },
+    {
+      "idx": 36,
+      "space": 80,
+      "proof": "128 classes",
+      "counts": {
+        "representative": 0,
+        "either": 0,
+        "half": 0,
+        "x": 128,
+        "xy": 128,
+        "turn_mirror": 128,
+        "fixed_mirror": 2
+      },
+      "index0": {
+        "representative": false,
+        "either": false,
+        "half": false,
+        "x": true,
+        "xy": true,
+        "turn_mirror": true,
+        "fixed_mirror": false
+      }
+    },
+    {
+      "idx": 40,
+      "space": 100,
+      "proof": "O3c upper bound",
+      "counts": {
+        "representative": 0,
+        "either": 0,
+        "half": 0,
+        "x": 0,
+        "xy": 0,
+        "turn_mirror": 0,
+        "fixed_mirror": 0
+      }
+    }
+  ],
+  "cpu": 38.28125
+}
