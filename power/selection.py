@@ -43,9 +43,9 @@ class SmallRepair:
             self.edges.append(
                 {
                     (a, b): int(
-                        edge(k[a], c.profiles[(i + 1) % 8][b], 80, p, ceil_rise(g, p))[
-                            0
-                        ]
+                        edge(
+                            k[a], c.profiles[(i + 1) % 8][b], 80, p, ceil_rise(g * g, p)
+                        )[0]
                     )
                     for a in range(4)
                     for b in range(4)
@@ -116,6 +116,10 @@ def choose(i, js):
     table = score_all(js)
     ctrl = SmallRepair(ms, p, g)
     repaired = {(mask, c): ctrl.best(mask, c) for mask in range(128) for c in (0, 1)}
+    for key, moves in repaired.items():
+        if moves:
+            sq, _ = validate(ms, moves, p, "free")
+            assert sq >= g * g, (key, moves, sq)
     for r in table:
         r["feasible"] = [k for k in (0, 1) if repaired[r["mask"], k] is not None]
     nominal = max(table, key=lambda z: z["mean_rel"])
@@ -200,18 +204,34 @@ def main():
             assert json.loads(json.dumps(out)) == d["decision"]
         else:
             ms, h, _ = get(i)
-            js = solver.response(ms, h)
-            save(
-                OUT / "cache" / f"checkpoint-{i}.json",
-                {
-                    "real": js.real.tolist(),
-                    "imag": js.imag.tolist(),
-                    "cpu_s": time.process_time() - cpu,
-                    "started": started,
-                    "elapsed": time.perf_counter() - t,
-                    "peak": solver.peak(),
-                },
-            )
+            cached = OUT / "cache" / f"checkpoint-{i}.json"
+            if (
+                i == 11
+                and cached.exists()
+                and data.sha(cached.read_bytes())
+                == "6696d5299a70664d6c6d58667da9f8c4daab0f69513c39bb43bca45e1c10bea4"
+            ):
+                saved = json.loads(cached.read_bytes())
+                js = np.array(saved["real"]) + 1j * np.array(saved["imag"])
+                started = saved["started"]
+                cpu -= saved["cpu_s"]
+                t -= saved["elapsed"]
+                peak = saved["peak"]
+            else:
+                js = solver.response(ms, h)
+                peak = solver.peak()
+                if not cached.exists():
+                    save(
+                        cached,
+                        {
+                            "real": js.real.tolist(),
+                            "imag": js.imag.tolist(),
+                            "cpu_s": time.process_time() - cpu,
+                            "started": started,
+                            "elapsed": time.perf_counter() - t,
+                            "peak": peak,
+                        },
+                    )
             out = choose(i, js)
             assert solver.grade(js)["mask"] == out["targets"]["original0"]["mask"]
             save(
@@ -222,7 +242,7 @@ def main():
                     "wall_s": time.perf_counter() - t,
                     "real": js.real.tolist(),
                     "imag": js.imag.tolist(),
-                    "peak_bytes": solver.peak(),
+                    "peak_bytes": max(peak, solver.peak()),
                     "terms": solver.n,
                     "jax": solver.jax.__version__,
                     "fmmax": solver.fm.__version__,
