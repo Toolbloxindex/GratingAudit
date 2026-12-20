@@ -1,0 +1,1085 @@
+{
+  "when": "2026-12-20T21:27:57.577191+00:00",
+  "cases": {
+    "0": [
+      {
+        "idx": 0,
+        "mask": 30,
+        "all90": 0,
+        "half": 0,
+        "sha256": "9807a3f397d5a982576e5ad9a6261f978aa6b3a044eacbc5305d6784680c1c10",
+        "height_nm": 683.3676099777222,
+        "occupied_pixels": [
+          3332,
+          3632,
+          3680,
+          4320,
+          2260,
+          2540,
+          2744,
+          2656
+        ],
+        "unchanged180": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "source_width_space_nm": [
+          60.0,
+          60.0
+        ],
+        "local_min_nm": [
+          60,
+          60
+        ],
+        "periodic_nm": [
+          60,
+          60
+        ],
+        "intercell_gap_nm": 60.0,
+        "neighbors": [
+          {
+            "cell": 0,
+            "other": 0,
+            "offset": [
+              0,
+              1
+            ],
+            "gap_nm": 60.0,
+            "point_a": [
+              10,
+              73
+            ],
+            "point_b": [
+              10,
+              86
+            ]
+          },
+          {
+            "cell": 1,
+            "other": 1,
+            "offset": [
+              0,
+              1
+            ],
+            "gap_nm": 60.0,
+            "point_a": [
+              10,
+              73
+            ],
+            "point_b": [
+              10,
+              86
+            ]
+          },
+          {
+            "cell": 2,
+            "other": 2,
+            "offset": [
+              0,
+              1
+            ],
+            "gap_nm": 60.0,
+            "point_a": [
+              14,
+              73
+            ],
+            "point_b": [
+              14,
+              86
+            ]
+          },
+          {
+            "cell": 3,
+            "other": 3,
+            "offset": [
+              0,
+              1
+            ],
+            "gap_nm": 60.0,
+            "point_a": [
+              10,
+              73
+            ],
+            "point_b": [
+              10,
+              86
+            ]
+          },
+          {
+            "cell": 4,
+            "other": 4,
+            "offset": [
+              0,
+              1
+            ],
+            "gap_nm": 60.0,
+            "point_a": [
+              10,
+              73
+            ],
+            "point_b": [
+              10,
+              86
+            ]
+          },
+          {
+            "cell": 5,
+            "other": 5,
+            "offset": [
+              0,
+              1
+            ],
+            "gap_nm": 60.0,
+            "point_a": [
+              10,
+              73
+            ],
+            "point_b": [
+              10,
+              86
+            ]
+          },
+          {
+            "cell": 6,
+            "other": 6,
+            "offset": [
+              0,
+              1
+            ],
+            "gap_nm": 60.0,
+            "point_a": [
+              10,
+              73
+            ],
+            "point_b": [
+              10,
+              86
+            ]
+          },
+          {
+            "cell": 7,
+            "other": 0,
+            "offset": [
+              1,
+              0
+            ],
+            "gap_nm": 60.0,
+            "point_a": [
+              73,
+              11
+            ],
+            "point_b": [
+              86,
+              10
+            ]
+          }
+        ]
+      },
+      {
+        "idx": 0,
+        "mask": 30,
+        "all90": 1,
+        "half": 0,
+        "sha256": "c3a039e5661bcafd1d89232d5e42731e4681544207d2d776296de00252ce41c9",
+        "height_nm": 683.3676099777222,
+        "occupied_pixels": [
+          3332,
+          3632,
+          3680,
+          4320,
+          2260,
+          2540,
+          2744,
+          2656
+        ],
+        "unchanged180": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "source_width_space_nm": [
+          60.0,
+          60.0
+        ],
+        "local_min_nm": [
+          60,
+          60
+        ],
+        "periodic_nm": [
+          60,
+          60
+        ],
+        "intercell_gap_nm": 60.0,
+        "neighbors": [
+          {
+            "cell": 0,
+            "other": 0,
+            "offset": [
+              0,
+              1
+            ],
+            "gap_nm": 60.0,
+            "point_a": [
+              10,
+              73
+            ],
+            "point_b": [
+              10,
+              86
+            ]
+          },
+          {
+            "cell": 1,
+            "other": 1,
+            "offset": [
+              0,
+              1
+            ],
+            "gap_nm": 60.0,
+            "point_a": [
+              10,
+              73
+            ],
+            "point_b": [
+              10,
+              86
+            ]
+          },
+          {
+            "cell": 2,
+            "other": 2,
+            "offset": [
+              0,
+              1
+            ],
+            "gap_nm": 60.0,
+            "point_a": [
+              13,
+              73
+            ],
+            "point_b": [
+              13,
+              86
+            ]
+          },
+          {
+            "cell": 3,
+            "other": 3,
+            "offset": [
+              0,
+              1
+            ],
+            "gap_nm": 60.0,
+            "point_a": [
+              10,
+              73
+            ],
+            "point_b": [
+              10,
+              86
+            ]
+          },
+          {
+            "cell": 4,
+            "other": 4,
+            "offset": [
+              0,
+              1
+            ],
+            "gap_nm": 60.0,
+            "point_a": [
+              10,
+              73
+            ],
+            "point_b": [
+              10,
+              86
+            ]
+          },
+          {
+            "cell": 5,
+            "other": 5,
+            "offset": [
+              0,
+              1
+            ],
+            "gap_nm": 60.0,
+            "point_a": [
+              10,
+              73
+            ],
+            "point_b": [
+              10,
+              86
+            ]
+          },
+          {
+            "cell": 6,
+            "other": 6,
+            "offset": [
+              0,
+              1
+            ],
+            "gap_nm": 60.0,
+            "point_a": [
+              10,
+              73
+            ],
+            "point_b": [
+              10,
+              86
+            ]
+          },
+          {
+            "cell": 7,
+            "other": 7,
+            "offset": [
+              0,
+              1
+            ],
+            "gap_nm": 60.0,
+            "point_a": [
+              11,
+              73
+            ],
+            "point_b": [
+              11,
+              86
+            ]
+          }
+        ]
+      }
+    ],
+    "27": [
+      {
+        "idx": 27,
+        "mask": 2,
+        "all90": 0,
+        "half": 0,
+        "sha256": "37195761eea13478f475c3bdab1600db1ff47594d770614233ffa5819df292fb",
+        "height_nm": 624.9898812779331,
+        "occupied_pixels": [
+          764,
+          948,
+          1230,
+          1604,
+          2058,
+          2180,
+          2830,
+          3614
+        ],
+        "unchanged180": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "source_width_space_nm": [
+          50.0,
+          55.0
+        ],
+        "local_min_nm": [
+          50,
+          55
+        ],
+        "periodic_nm": [
+          50,
+          55
+        ],
+        "intercell_gap_nm": 70.0,
+        "neighbors": [
+          {
+            "cell": 0,
+            "other": 1,
+            "offset": [
+              1,
+              0
+            ],
+            "gap_nm": 200.0,
+            "point_a": [
+              55,
+              37
+            ],
+            "point_b": [
+              96,
+              37
+            ]
+          },
+          {
+            "cell": 1,
+            "other": 2,
+            "offset": [
+              1,
+              0
+            ],
+            "gap_nm": 165.0,
+            "point_a": [
+              58,
+              36
+            ],
+            "point_b": [
+              92,
+              37
+            ]
+          },
+          {
+            "cell": 2,
+            "other": 3,
+            "offset": [
+              1,
+              0
+            ],
+            "gap_nm": 80.0,
+            "point_a": [
+              69,
+              37
+            ],
+            "point_b": [
+              86,
+              36
+            ]
+          },
+          {
+            "cell": 3,
+            "other": 3,
+            "offset": [
+              0,
+              1
+            ],
+            "gap_nm": 110.0,
+            "point_a": [
+              34,
+              68
+            ],
+            "point_b": [
+              34,
+              91
+            ]
+          },
+          {
+            "cell": 4,
+            "other": 4,
+            "offset": [
+              0,
+              1
+            ],
+            "gap_nm": 110.0,
+            "point_a": [
+              56,
+              68
+            ],
+            "point_b": [
+              56,
+              91
+            ]
+          },
+          {
+            "cell": 5,
+            "other": 5,
+            "offset": [
+              0,
+              1
+            ],
+            "gap_nm": 100.0,
+            "point_a": [
+              13,
+              69
+            ],
+            "point_b": [
+              13,
+              90
+            ]
+          },
+          {
+            "cell": 6,
+            "other": 6,
+            "offset": [
+              0,
+              1
+            ],
+            "gap_nm": 80.0,
+            "point_a": [
+              13,
+              71
+            ],
+            "point_b": [
+              13,
+              88
+            ]
+          },
+          {
+            "cell": 7,
+            "other": 7,
+            "offset": [
+              0,
+              1
+            ],
+            "gap_nm": 70.0,
+            "point_a": [
+              22,
+              73
+            ],
+            "point_b": [
+              21,
+              88
+            ]
+          }
+        ]
+      },
+      {
+        "idx": 27,
+        "mask": 2,
+        "all90": 1,
+        "half": 0,
+        "sha256": "ad568f005170f66dc1a6e9b1e47fa5bf30cfc9e76d04f24a2fc801da0f662a74",
+        "height_nm": 624.9898812779331,
+        "occupied_pixels": [
+          764,
+          948,
+          1230,
+          1604,
+          2058,
+          2180,
+          2830,
+          3614
+        ],
+        "unchanged180": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "source_width_space_nm": [
+          50.0,
+          55.0
+        ],
+        "local_min_nm": [
+          50,
+          55
+        ],
+        "periodic_nm": [
+          50,
+          55
+        ],
+        "intercell_gap_nm": 70.0,
+        "neighbors": [
+          {
+            "cell": 0,
+            "other": 1,
+            "offset": [
+              1,
+              0
+            ],
+            "gap_nm": 215.0,
+            "point_a": [
+              54,
+              39
+            ],
+            "point_b": [
+              98,
+              40
+            ]
+          },
+          {
+            "cell": 1,
+            "other": 2,
+            "offset": [
+              1,
+              0
+            ],
+            "gap_nm": 140.0,
+            "point_a": [
+              61,
+              40
+            ],
+            "point_b": [
+              90,
+              39
+            ]
+          },
+          {
+            "cell": 2,
+            "other": 3,
+            "offset": [
+              1,
+              0
+            ],
+            "gap_nm": 105.0,
+            "point_a": [
+              69,
+              37
+            ],
+            "point_b": [
+              91,
+              36
+            ]
+          },
+          {
+            "cell": 3,
+            "other": 3,
+            "offset": [
+              0,
+              1
+            ],
+            "gap_nm": 120.0,
+            "point_a": [
+              37,
+              61
+            ],
+            "point_b": [
+              36,
+              86
+            ]
+          },
+          {
+            "cell": 4,
+            "other": 5,
+            "offset": [
+              1,
+              0
+            ],
+            "gap_nm": 110.0,
+            "point_a": [
+              67,
+              15
+            ],
+            "point_b": [
+              90,
+              14
+            ]
+          },
+          {
+            "cell": 5,
+            "other": 6,
+            "offset": [
+              1,
+              0
+            ],
+            "gap_nm": 90.0,
+            "point_a": [
+              69,
+              13
+            ],
+            "point_b": [
+              88,
+              13
+            ]
+          },
+          {
+            "cell": 6,
+            "other": 7,
+            "offset": [
+              1,
+              0
+            ],
+            "gap_nm": 71.58910531638176,
+            "point_a": [
+              71,
+              18
+            ],
+            "point_b": [
+              86,
+              22
+            ]
+          },
+          {
+            "cell": 7,
+            "other": 7,
+            "offset": [
+              0,
+              1
+            ],
+            "gap_nm": 70.0,
+            "point_a": [
+              57,
+              72
+            ],
+            "point_b": [
+              57,
+              87
+            ]
+          }
+        ]
+      }
+    ],
+    "24": [
+      {
+        "idx": 24,
+        "mask": 0,
+        "all90": 0,
+        "half": 0,
+        "sha256": "0fd9d5be91a9ec88c331ce02049b51fbd77230e37cdfd006ce3dd3ce64e80278",
+        "height_nm": 528.0741796285056,
+        "occupied_pixels": [
+          702,
+          868,
+          1050,
+          1386,
+          1870,
+          2500,
+          2990,
+          4100
+        ],
+        "unchanged180": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "source_width_space_nm": [
+          120.0,
+          400.0
+        ],
+        "local_min_nm": [
+          120,
+          400
+        ],
+        "periodic_nm": [
+          120,
+          65
+        ],
+        "intercell_gap_nm": 65.0,
+        "neighbors": [
+          {
+            "cell": 0,
+            "other": 1,
+            "offset": [
+              1,
+              0
+            ],
+            "gap_nm": 240.0,
+            "point_a": [
+              54,
+              38
+            ],
+            "point_b": [
+              103,
+              37
+            ]
+          },
+          {
+            "cell": 1,
+            "other": 2,
+            "offset": [
+              1,
+              0
+            ],
+            "gap_nm": 220.0,
+            "point_a": [
+              56,
+              36
+            ],
+            "point_b": [
+              101,
+              36
+            ]
+          },
+          {
+            "cell": 2,
+            "other": 3,
+            "offset": [
+              1,
+              0
+            ],
+            "gap_nm": 195.0,
+            "point_a": [
+              58,
+              36
+            ],
+            "point_b": [
+              98,
+              35
+            ]
+          },
+          {
+            "cell": 3,
+            "other": 4,
+            "offset": [
+              1,
+              0
+            ],
+            "gap_nm": 170.0,
+            "point_a": [
+              61,
+              35
+            ],
+            "point_b": [
+              96,
+              34
+            ]
+          },
+          {
+            "cell": 4,
+            "other": 5,
+            "offset": [
+              1,
+              0
+            ],
+            "gap_nm": 140.0,
+            "point_a": [
+              63,
+              30
+            ],
+            "point_b": [
+              92,
+              31
+            ]
+          },
+          {
+            "cell": 5,
+            "other": 6,
+            "offset": [
+              1,
+              0
+            ],
+            "gap_nm": 125.0,
+            "point_a": [
+              65,
+              51
+            ],
+            "point_b": [
+              91,
+              50
+            ]
+          },
+          {
+            "cell": 6,
+            "other": 7,
+            "offset": [
+              1,
+              0
+            ],
+            "gap_nm": 85.0,
+            "point_a": [
+              68,
+              49
+            ],
+            "point_b": [
+              86,
+              48
+            ]
+          },
+          {
+            "cell": 7,
+            "other": 7,
+            "offset": [
+              0,
+              1
+            ],
+            "gap_nm": 65.0,
+            "point_a": [
+              35,
+              73
+            ],
+            "point_b": [
+              34,
+              87
+            ]
+          }
+        ]
+      },
+      {
+        "idx": 24,
+        "mask": 0,
+        "all90": 1,
+        "half": 0,
+        "sha256": "1e152b011d8a207c0c0e62f09e72b33efedbbc38b9bda5a7477a0cf9398cff48",
+        "height_nm": 528.0741796285056,
+        "occupied_pixels": [
+          702,
+          868,
+          1050,
+          1386,
+          1870,
+          2500,
+          2990,
+          4100
+        ],
+        "unchanged180": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "source_width_space_nm": [
+          120.0,
+          400.0
+        ],
+        "local_min_nm": [
+          120,
+          400
+        ],
+        "periodic_nm": [
+          120,
+          60
+        ],
+        "intercell_gap_nm": 60.0,
+        "neighbors": [
+          {
+            "cell": 0,
+            "other": 0,
+            "offset": [
+              0,
+              1
+            ],
+            "gap_nm": 250.0,
+            "point_a": [
+              33,
+              54
+            ],
+            "point_b": [
+              33,
+              105
+            ]
+          },
+          {
+            "cell": 1,
+            "other": 1,
+            "offset": [
+              0,
+              1
+            ],
+            "gap_nm": 230.0,
+            "point_a": [
+              36,
+              56
+            ],
+            "point_b": [
+              36,
+              103
+            ]
+          },
+          {
+            "cell": 2,
+            "other": 2,
+            "offset": [
+              0,
+              1
+            ],
+            "gap_nm": 210.0,
+            "point_a": [
+              37,
+              58
+            ],
+            "point_b": [
+              37,
+              101
+            ]
+          },
+          {
+            "cell": 3,
+            "other": 3,
+            "offset": [
+              0,
+              1
+            ],
+            "gap_nm": 180.0,
+            "point_a": [
+              34,
+              61
+            ],
+            "point_b": [
+              34,
+              98
+            ]
+          },
+          {
+            "cell": 4,
+            "other": 4,
+            "offset": [
+              0,
+              1
+            ],
+            "gap_nm": 160.0,
+            "point_a": [
+              28,
+              63
+            ],
+            "point_b": [
+              28,
+              96
+            ]
+          },
+          {
+            "cell": 5,
+            "other": 6,
+            "offset": [
+              1,
+              0
+            ],
+            "gap_nm": 125.0,
+            "point_a": [
+              65,
+              49
+            ],
+            "point_b": [
+              91,
+              50
+            ]
+          },
+          {
+            "cell": 6,
+            "other": 7,
+            "offset": [
+              1,
+              0
+            ],
+            "gap_nm": 90.0,
+            "point_a": [
+              67,
+              34
+            ],
+            "point_b": [
+              86,
+              35
+            ]
+          },
+          {
+            "cell": 7,
+            "other": 7,
+            "offset": [
+              0,
+              1
+            ],
+            "gap_nm": 60.0,
+            "point_a": [
+              27,
+              73
+            ],
+            "point_b": [
+              27,
+              86
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+Rejected too-large optimum
+Rejected too-small optimum
+Rejected guard breach
+Rejected mixed parity
+Rejected uncovered cycle
+Rejected phantom pixel
+Rejected missing interval endpoint
+Rejected wrong image copy
+PASS 8 corruptions rejected

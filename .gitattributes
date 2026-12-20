@@ -4,3 +4,5 @@
 *.csv -text
 *.ipynb -text
 *.html -text
+optical/** -text whitespace=cr-at-eol
+continuous/** -text whitespace=cr-at-eol

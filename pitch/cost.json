@@ -1,0 +1,12 @@
+{
+  "colab_cu": 0,
+  "cpu_seconds": 35.421875,
+  "measured": "fixed-pitch checks and complete sweep after input loading",
+  "numpy": "2.5.5",
+  "peak_process_bytes": 78970880,
+  "psutil": "7.2.2",
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "scipy": "1.18.1",
+  "started_utc": "2026-12-20T23:00:47.481359+00:00",
+  "wall_seconds": 36.10270590009168
+}

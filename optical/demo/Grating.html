@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>A quarter-turn changes the beam</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#172e3b;--muted:#526773;--teal:#086f62;--red:#aa412f;--blue:#233f55;--wash:#eaf4ef;--border:#d8dfdf;--paper:#fff;--soft:#f4f6f5;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+body{margin:0;color:var(--ink);background:#f5f6f3;font:16px/1.48 'Segoe UI',Inter,Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums}
+button,select{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--teal);text-underline-offset:3px}
+a:hover{color:var(--ink)}
+button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #d39233;outline-offset:3px}
+button{border:none;background:none;padding:0}
+#frame{max-width:1180px;padding:0 40px;margin:auto}
+header,footer,.head,.toolbar,.seg,.legend,.brand,.controls,.source,.chartkey,.choices,.auditline,.facts{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.head,.toolbar,.source{justify-content:space-between}
+header{height:74px;border-bottom:1px solid var(--border)}
+.brand{font:600 12px var(--mono);letter-spacing:.105em;text-transform:uppercase}
+.language button{min-width:36px}
+.hero{padding:32px 0 27px;max-width:930px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(34px,4.7vw,59px);line-height:1.04;letter-spacing:-.045em;font-weight:650;text-wrap:balance}
+.hero p{margin-top:13px;font-size:clamp(16px,1.9vw,19px);color:var(--muted);max-width:870px;line-height:1.48}
+h2{font-size:clamp(20px,2.4vw,25px);font-weight:640;line-height:1.15;letter-spacing:-.027em}
+h3{font-size:19px;line-height:1.22;font-weight:600;letter-spacing:-.02em}
+.small,.help,small,footer,summary{font-size:13px;color:var(--muted);line-height:1.45}
+.help{margin-top:8px;max-width:900px}
+.eyebrow,.tag,.mono,.vlabel,.delta,.range,th{font:600 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.eyebrow{display:block;color:var(--teal);margin-bottom:7px}
+.tag{color:var(--teal);background:var(--wash);padding:4px 8px;border-radius:4px}
+.card{background:var(--paper);border:1px solid var(--border);border-radius:16px;margin-bottom:16px;padding:24px 28px}
+.seg{gap:2px;background:#edf0ef;border-radius:9px;padding:3px;width:fit-content}
+.seg button{font-weight:600;font-size:13px;line-height:1.4;padding:8px 13px;border-radius:6px;color:#425962;transition:background .12s}
+.seg button:hover,.chip:hover{background:#e2e8e7}
+.seg button[aria-pressed=true]{color:white;background:var(--ink)}
+.seg.rotate button[data-id="1"][aria-pressed=true]{background:var(--teal)}
+.seg.language button{padding:5px 8px;font-size:12px}
+.fig{margin:15px 0 10px;border-radius:10px;overflow:hidden;background:var(--soft)}
+.fig svg{display:block;width:100%;height:auto}
+.fig .shape{fill:currentColor;fill-rule:evenodd}
+.facts{justify-content:space-between;align-items:flex-start;margin:15px 0 4px;gap:16px}
+.fact{min-width:115px;flex:1}
+.fact b{display:block;letter-spacing:-.02em;font-size:23px;font-weight:620;line-height:1.2}
+.fact span{font-size:13px;color:var(--muted)}
+.fact .focus{color:var(--red)}
+.toolbar{margin-top:16px;padding:12px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);gap:10px}
+.controls{gap:16px;flex:1}
+label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+select{font-size:13px;font-weight:600;color:var(--ink);border:1px solid var(--border);border-radius:7px;background:white;padding:7px 8px}
+.grid{display:grid;grid-template-columns:1.27fr 1fr;gap:26px;margin-top:18px;align-items:start}
+.legend,.chartkey{font-size:12px;color:var(--muted);gap:18px}
+.legend span,.chartkey span{display:inline-flex;align-items:center;gap:6px}
+.mark{display:inline-block;width:11px;height:11px;border-radius:2px}
+.mark.start,.fill.start{background:var(--blue)}
+.mark.rot,.fill.rot{background:var(--teal)}
+.mark.eq{width:3px;height:13px;background:#99690b;border-radius:0}
+.wave{display:grid;grid-template-columns:74px minmax(94px,1fr) 64px;gap:9px;align-items:center;width:100%;margin-top:8px;padding:12px 8px;border-radius:9px;border:1px solid transparent;text-align:left;background:#fff}
+.wave:hover{background:#f5f7f6}
+.wave[aria-pressed=true]{background:#f5f8f6;border:1px solid #c6dad0}
+.wave label{font-size:13px;justify-content:flex-start;pointer-events:none;color:var(--ink);font-weight:600}
+.swatch{width:10px;height:10px;border-radius:50%;display:inline-block;flex-shrink:0}
+.bars{display:grid;gap:9px;position:relative}
+.track{height:14px;border-radius:3px;background:#e6ebeb;position:relative}
+.fill{display:block;height:100%;border-radius:3px}
+.val{position:absolute;top:-2px;right:4px;color:#fff;font:600 12px/18px var(--mono);text-shadow:0 0 2px #122d30}
+.local{position:absolute;width:2px;top:-3px;bottom:-3px;background:#b98922;box-shadow:0 0 0 1px #fff}
+.delta{font-size:13px;letter-spacing:0;text-align:right;text-transform:none}
+.up{color:var(--teal)}
+.down{color:var(--red)}
+.range{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin:6px 81px 0 91px}
+.split{padding:19px 21px;border-radius:11px;background:#f1f5f3;min-height:250px}
+.split .number{font-size:clamp(34px,3.8vw,48px);font-weight:650;line-height:1.16;letter-spacing:-.045em;margin-top:5px}
+.energy{display:flex;height:23px;border-radius:5px;overflow:hidden;margin:16px 0 12px;gap:1px}
+.pair{display:flex;justify-content:space-between;font-size:13px;margin:8px 0;gap:10px}
+.pair b{font:600 13px/1.55 var(--mono)}
+.pair span{display:flex;align-items:center;gap:8px}
+.tip{font-size:14px;line-height:1.48;color:var(--ink);padding:12px 14px;background:#f7f5eb;border-left:3px solid #d0ad5d;margin-top:16px}
+.compare{margin-top:16px;padding-top:14px;border-top:1px solid var(--border);font-size:14px}
+details{margin-top:16px;border-top:1px solid var(--border);padding-top:13px}
+summary{cursor:pointer;color:var(--ink);font-size:14px;font-weight:600}
+details p{font-size:14px;line-height:1.55;margin-top:11px}
+.table{max-width:100%;overflow:auto}
+table{width:100%;border-spacing:0;border-collapse:collapse;margin:12px 0;font-size:13px;white-space:nowrap}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid #e7ecec;vertical-align:bottom}
+th:first-child,td:first-child{text-align:left}
+th{font-size:10px;color:var(--muted)}
+tbody tr:hover{background:#f6faf8}
+.auditline{margin:16px 0 12px;gap:8px}
+.auditline .cell{flex:1;border-radius:5px;font:600 12px/34px var(--mono);text-align:center;min-width:31px}
+.warn{background:#f8e6e2;color:#933620}
+.neutral{background:#e6edeb;color:#40575d}
+.source{margin:16px 0 0;justify-content:flex-start;font-size:13px;gap:16px}
+code,pre{font:12px/1.45 var(--mono);overflow-wrap:anywhere;white-space:pre-wrap}
+footer{align-items:flex-start;border-top:1px solid var(--border);padding:15px 0 30px}
+footer>span{max-width:720px}
+footer details{margin:0;padding:0;border:0;max-width:100%}
+footer summary{font-weight:500;font-size:13px}
+footer pre{max-width:760px}
+@media (max-width:840px){#frame{padding:0 20px}.card{padding:20px}.grid{grid-template-columns:1fr;gap:16px}.split{min-height:0}.toolbar{align-items:flex-start}.controls{flex-basis:100%}.auditline{display:grid;grid-template-columns:repeat(7,1fr)}}
+@media (max-width:540px){#frame{padding:0 12px}header{height:60px}.brand{font-size:10px;gap:8px;letter-spacing:.05em}.brand svg{width:29px}.hero{padding:22px 4px}.card{padding:16px 13px;border-radius:12px}.seg button{font-size:12px;padding:8px}.fact{min-width:40%}.fact b{font-size:20px}.wave{grid-template-columns:63px 1fr 54px;gap:6px;padding:10px 4px}.wave label,.delta{font-size:11px}.range{margin-left:73px;margin-right:64px}.val{font-size:10px}.legend{gap:10px}.controls{gap:8px}.controls label{flex:1;align-items:flex-start;flex-direction:column}.controls select{width:100%}.fig{margin:12px -4px 8px}.source{gap:8px 14px}.split{padding:16px}.small,.help{font-size:12px}}
+@media print{body{background:white}#frame{padding:0 8px}.card{break-inside:avoid}.language{display:none}.seg,button,.energy,.track,.mark,.cell{-webkit-print-color-adjust:exact;print-color-adjust:exact}a{text-decoration:none}footer{padding-bottom:0}}
+.wave .wname{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:600;font-size:13px}
+.bars{margin-right:51px}
+.val{left:calc(100% + 6px);right:auto;color:var(--ink);text-shadow:none}
+.range{margin-right:132px}
+@media (max-width:540px){.wave .wname{font-size:11px;gap:4px}.range{margin-right:108px}.bars{margin-right:44px}.val{left:calc(100% + 4px)}.swatch{width:7px;height:7px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.track{display:block}
+</style>
+</head>
+<body>
+<div id="frame">
+<header><div class="brand"><svg viewBox="0 0 42 32" width="42" height="32" aria-hidden="true"><path d="M2 28V4m8 24V4m8 24V4m8 24V4" stroke="currentColor" stroke-width="4"/><path d="M34 28V4" stroke="#087e73" stroke-width="8"/></svg><span id="brand"></span></div><div class="seg language" role="group" aria-label="Language · Idioma"><button data-op="lang" data-id="0">EN</button><button data-op="lang" data-id="1">ES</button></div></header>
+<noscript>Open this file with JavaScript enabled to compare the simulations. Todo el cálculo se ha realizado previamente.</noscript>
+<main id="panel"></main>
+<footer><span id="footer"></span><details id="license"><summary>MIT license · Licencia MIT</summary><pre>MIT License
+
+Copyright (c) 2025 invrs.io LLC
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></details></footer>
+</div>
+<script id="data" type="application/json">{"pair":[[{"terms":615,"relative":[[0.7190705026141774,0.7211809812896868],[0.8765711315089154,0.8759134979947064],[0.9356722978592675,0.9363041474414128]],"absolute":[[0.4049791353363286,0.4070415116334295],[0.6604042903151631,0.6612577280156229],[0.8184704965180515,0.8207579126425547]],"balance":1.0658141036401503e-14,"precision":"f64","cpu":48.125,"layout_sha256":"0fd9d5be91a9ec88c331ce02049b51fbd77230e37cdfd006ce3dd3ce64e80278"},{"terms":615,"relative":[[0.7768138993143946,0.7792806088898871],[0.8892984607435096,0.889106579584193],[0.9151835393250524,0.9148160878952051]],"absolute":[[0.45096112227711427,0.4505965782598582],[0.6971621960133008,0.6969866561125145],[0.7482151401093454,0.7509771097975019]],"balance":1.554312234475219e-14,"precision":"f64","cpu":47.390625,"layout_sha256":"1e152b011d8a207c0c0e62f09e72b33efedbbc38b9bda5a7477a0cf9398cff48"}],[{"terms":885,"relative":[[0.7150270115028378,0.7164027758104425],[0.8794169657327645,0.8787623198298554],[0.9345242522137613,0.9351662484172969]],"absolute":[[0.4092414709250283,0.410561421820641],[0.6626932279219367,0.663630279894896],[0.8173465165580973,0.8195796878686591]],"balance":7.127631818093505e-14,"precision":"f64","cpu":144.40625,"layout_sha256":"0fd9d5be91a9ec88c331ce02049b51fbd77230e37cdfd006ce3dd3ce64e80278"},{"terms":885,"relative":[[0.7707214535318408,0.7728629554828728],[0.8913495119259385,0.8912172574256817],[0.9156101830690617,0.9152447903779458]],"absolute":[[0.4491467901164362,0.4478740193729711],[0.6987687068538581,0.6987141877714169],[0.7490514943892518,0.7517856450325129]],"balance":7.616129948928574e-14,"precision":"f64","cpu":143.609375,"layout_sha256":"1e152b011d8a207c0c0e62f09e72b33efedbbc38b9bda5a7477a0cf9398cff48"}],[{"terms":1207,"relative":[[0.7149067776794304,0.7159928412155638],[0.8780853926833911,0.8774605339666717],[0.9349898193938075,0.9356476103031177]],"absolute":[[0.41029375406736557,0.41133695462632364],[0.6619879946457567,0.6630620467177336],[0.8180507957195853,0.820317722493183]],"balance":5.251566654873585e-06,"precision":"f32","cpu":178.375,"layout_sha256":"0fd9d5be91a9ec88c331ce02049b51fbd77230e37cdfd006ce3dd3ce64e80278"},{"terms":1207,"relative":[[0.7698593616879156,0.7714937110801507],[0.890245247581863,0.8901240210543256],[0.9157269271122417,0.9153665337424037]],"absolute":[[0.44916766811334513,0.4472533057537602],[0.6984502563171076,0.6984894704279712],[0.7491890176578506,0.7519165057703847]],"balance":1.8045304156499853e-06,"precision":"f32","cpu":182.734375,"layout_sha256":"1e152b011d8a207c0c0e62f09e72b33efedbbc38b9bda5a7477a0cf9398cff48"}]],"diagram":[{"cells":[{"path":"M31.1 49.9 L26.1 44.9 L26.1 42.1 L25.1 41.9 L26.1 30.1 L32.1 24.1 L34.9 24.1 L35.1 23.1 L44.9 23.1 L45.1 24.1 L47.9 24.1 L53.9 30.1 L53.9 32.9 L54.9 33.1 L53.9 44.9 L48.9 49.9 L46.1 49.9 L45.9 50.9 L43.1 50.9 L42.9 51.9 L37.1 51.9 L36.9 50.9Z","width":150,"height":145,"area":17550},{"path":"M36.1 55.9 L35.9 54.9 L31.1 53.9 L24.1 46.9 L23.1 36.1 L24.1 35.9 L25.1 31.1 L30.1 26.1 L31.9 26.1 L34.1 24.1 L36.9 24.1 L37.1 23.1 L42.9 23.1 L43.1 24.1 L45.9 24.1 L46.1 25.1 L49.9 26.1 L54.9 31.1 L55.9 35.9 L56.9 36.1 L56.9 43.9 L55.9 44.1 L55.9 46.9 L48.9 53.9 L44.1 54.9 L43.9 55.9Z","width":170,"height":165,"area":21700},{"path":"M37.1 58.9 L36.9 57.9 L34.1 57.9 L33.9 56.9 L30.1 55.9 L23.1 48.9 L22.1 44.1 L21.1 43.9 L21.1 37.1 L22.1 36.9 L23.1 32.1 L30.1 25.1 L31.9 25.1 L34.1 23.1 L36.9 23.1 L37.1 22.1 L42.9 22.1 L43.1 23.1 L45.9 23.1 L46.1 24.1 L49.9 25.1 L56.9 32.1 L57.9 36.9 L58.9 37.1 L58.9 43.9 L57.9 44.1 L56.9 48.9 L49.9 55.9 L48.1 55.9 L45.9 57.9 L43.1 57.9 L42.9 58.9Z","width":190,"height":185,"area":26250},{"path":"M20.1 49.9 L19.1 45.1 L18.1 44.9 L18.1 34.1 L19.1 33.9 L20.1 29.1 L25.1 24.1 L26.9 24.1 L29.1 22.1 L31.9 22.1 L32.1 21.1 L47.9 21.1 L48.1 22.1 L50.9 22.1 L51.1 23.1 L54.9 24.1 L60.9 31.1 L60.9 33.9 L61.9 34.1 L61.9 44.9 L60.9 45.1 L59.9 49.9 L52.9 56.9 L46.1 57.9 L45.9 58.9 L34.1 58.9 L33.9 57.9 L27.1 56.9Z","width":220,"height":190,"area":34650},{"path":"M17.1 54.9 L17.1 52.1 L16.1 51.9 L16.1 28.1 L17.1 27.9 L17.1 25.1 L22.1 20.1 L24.9 20.1 L25.1 19.1 L30.9 19.1 L31.1 20.1 L54.9 19.1 L55.1 20.1 L57.9 20.1 L62.9 25.1 L62.9 27.9 L63.9 28.1 L63.9 51.9 L62.9 52.1 L62.9 54.9 L57.9 59.9 L55.1 59.9 L54.9 60.9 L25.1 60.9 L24.9 59.9 L22.1 59.9Z","width":240,"height":210,"area":46750},{"path":"M59.9 64.9 L49.1 65.9 L48.9 64.9 L41.1 63.9 L40.9 62.9 L33.1 62.9 L32.9 63.9 L28.1 63.9 L27.9 64.9 L22.1 64.9 L21.9 63.9 L19.1 63.9 L14.1 58.9 L13.1 49.1 L12.1 48.9 L12.1 31.1 L13.1 30.9 L14.1 21.1 L19.1 16.1 L27.9 15.1 L28.1 16.1 L32.9 16.1 L33.1 17.1 L40.9 17.1 L41.1 16.1 L45.9 16.1 L46.1 15.1 L48.9 15.1 L49.1 14.1 L56.9 14.1 L57.1 15.1 L59.9 15.1 L64.9 20.1 L64.9 22.9 L65.9 23.1 L65.9 28.9 L64.9 29.1 L64.9 50.9 L65.9 51.1 L65.9 56.9 L64.9 57.1 L64.9 59.9Z","width":270,"height":260,"area":62500},{"path":"M20.1 66.9 L15.1 61.9 L15.1 59.1 L14.1 58.9 L13.1 38.1 L12.1 37.9 L12.1 31.1 L11.1 30.9 L11.1 20.1 L12.1 19.9 L12.1 17.1 L17.1 12.1 L19.9 12.1 L20.1 11.1 L29.9 11.1 L30.1 12.1 L59.9 11.1 L60.1 12.1 L62.9 12.1 L67.9 17.1 L67.9 19.9 L68.9 20.1 L68.9 30.9 L67.9 31.1 L67.9 37.9 L66.9 38.1 L66.9 50.9 L65.9 51.1 L64.9 61.9 L59.9 66.9 L57.1 66.9 L56.9 67.9 L23.1 67.9 L22.9 66.9Z","width":290,"height":285,"area":74750},{"path":"M16.1 70.9 L9.1 63.9 L8.1 59.1 L7.1 58.9 L7.1 55.1 L6.1 54.9 L6.1 27.1 L7.1 26.9 L7.1 23.1 L8.1 22.9 L9.1 17.1 L11.1 15.9 L11.1 14.1 L16.1 9.1 L22.9 8.1 L23.1 7.1 L44.9 6.1 L45.1 7.1 L56.9 7.1 L57.1 8.1 L63.9 9.1 L70.9 17.1 L70.9 19.9 L71.9 20.1 L71.9 22.9 L72.9 23.1 L72.9 26.9 L73.9 27.1 L73.9 54.9 L72.9 55.1 L72.9 58.9 L71.9 59.1 L70.9 63.9 L63.9 70.9 L56.1 71.9 L55.9 72.9 L24.1 72.9 L23.9 71.9Z","width":340,"height":335,"area":102500}],"witness":{"nm":65.0,"corner_a":[35,74],"corner_b":[35,87],"cell":7,"quarter":0},"dist":[255.0,235.0,215.0,210.0,190.0,140.0,115.0,65.0],"spacing":65,"width":120},{"cells":[{"path":"M30.1 53.9 L24.1 47.9 L24.1 45.1 L23.1 44.9 L23.1 35.1 L24.1 34.9 L24.1 32.1 L30.1 26.1 L32.9 26.1 L33.1 25.1 L44.9 26.1 L49.9 31.1 L49.9 33.9 L50.9 34.1 L50.9 36.9 L51.9 37.1 L51.9 42.9 L50.9 43.1 L49.9 48.9 L44.9 53.9 L42.1 53.9 L41.9 54.9Z","width":145,"height":150,"area":17550},{"path":"M36.1 56.9 L35.9 55.9 L31.1 54.9 L26.1 49.9 L26.1 48.1 L24.1 45.9 L24.1 43.1 L23.1 42.9 L23.1 37.1 L24.1 36.9 L24.1 34.1 L25.1 33.9 L26.1 30.1 L31.1 25.1 L35.9 24.1 L36.1 23.1 L43.9 23.1 L44.1 24.1 L46.9 24.1 L53.9 31.1 L54.9 35.9 L55.9 36.1 L55.9 43.9 L54.9 44.1 L53.9 48.9 L46.9 55.9Z","width":165,"height":170,"area":21700},{"path":"M37.1 58.9 L36.9 57.9 L32.1 56.9 L25.1 49.9 L25.1 48.1 L23.1 45.9 L23.1 43.1 L22.1 42.9 L22.1 37.1 L23.1 36.9 L23.1 34.1 L24.1 33.9 L25.1 30.1 L32.1 23.1 L36.9 22.1 L37.1 21.1 L43.9 21.1 L44.1 22.1 L48.9 23.1 L55.9 30.1 L55.9 31.9 L57.9 34.1 L57.9 36.9 L58.9 37.1 L58.9 42.9 L57.9 43.1 L57.9 45.9 L56.9 46.1 L55.9 49.9 L48.9 56.9 L44.1 57.9 L43.9 58.9Z","width":185,"height":190,"area":26250},{"path":"M34.1 61.9 L33.9 60.9 L29.1 59.9 L24.1 54.9 L24.1 53.1 L22.1 50.9 L22.1 48.1 L21.1 47.9 L21.1 32.1 L22.1 31.9 L22.1 29.1 L23.1 28.9 L24.1 25.1 L29.1 20.1 L33.9 19.1 L34.1 18.1 L44.9 18.1 L45.1 19.1 L49.9 20.1 L56.9 27.1 L57.9 33.9 L58.9 34.1 L58.9 45.9 L57.9 46.1 L56.9 52.9 L49.9 59.9 L45.1 60.9 L44.9 61.9Z","width":190,"height":220,"area":34650},{"path":"M25.1 62.9 L20.1 57.9 L20.1 55.1 L19.1 54.9 L19.1 49.1 L20.1 48.9 L19.1 25.1 L20.1 24.9 L20.1 22.1 L25.1 17.1 L27.9 17.1 L28.1 16.1 L51.9 16.1 L52.1 17.1 L54.9 17.1 L59.9 22.1 L59.9 24.9 L60.9 25.1 L60.9 54.9 L59.9 55.1 L59.9 57.9 L54.9 62.9 L52.1 62.9 L51.9 63.9 L28.1 63.9 L27.9 62.9Z","width":210,"height":240,"area":46750},{"path":"M21.1 65.9 L16.1 60.9 L16.1 58.1 L15.1 57.9 L15.1 52.1 L16.1 51.9 L16.1 47.1 L17.1 46.9 L17.1 39.1 L16.1 38.9 L16.1 34.1 L15.1 33.9 L15.1 31.1 L14.1 30.9 L15.1 20.1 L20.1 15.1 L22.9 15.1 L23.1 14.1 L28.9 14.1 L29.1 15.1 L50.9 15.1 L51.1 14.1 L56.9 14.1 L57.1 15.1 L59.9 15.1 L64.9 20.1 L64.9 22.9 L65.9 23.1 L65.9 30.9 L64.9 31.1 L63.9 38.9 L62.9 39.1 L62.9 46.9 L63.9 47.1 L63.9 51.9 L64.9 52.1 L63.9 60.9 L58.9 65.9 L49.1 66.9 L48.9 67.9 L31.1 67.9 L30.9 66.9Z","width":260,"height":270,"area":62500},{"path":"M17.1 67.9 L12.1 62.9 L12.1 60.1 L11.1 59.9 L11.1 50.1 L12.1 49.9 L11.1 20.1 L12.1 19.9 L12.1 17.1 L17.1 12.1 L19.9 12.1 L20.1 11.1 L30.9 11.1 L31.1 12.1 L37.9 12.1 L38.1 13.1 L50.9 13.1 L51.1 14.1 L61.9 15.1 L66.9 20.1 L66.9 22.9 L67.9 23.1 L67.9 56.9 L66.9 57.1 L66.9 59.9 L61.9 64.9 L59.1 64.9 L58.9 65.9 L38.1 66.9 L37.9 67.9 L31.1 67.9 L30.9 68.9 L20.1 68.9 L19.9 67.9Z","width":285,"height":290,"area":74750},{"path":"M14.1 68.9 L9.1 63.9 L8.1 57.1 L7.1 56.9 L6.1 35.1 L7.1 34.9 L7.1 23.1 L8.1 22.9 L9.1 16.1 L17.1 9.1 L19.9 9.1 L20.1 8.1 L22.9 8.1 L23.1 7.1 L26.9 7.1 L27.1 6.1 L54.9 6.1 L55.1 7.1 L58.9 7.1 L59.1 8.1 L63.9 9.1 L70.9 16.1 L71.9 23.9 L72.9 24.1 L72.9 55.9 L71.9 56.1 L70.9 63.9 L63.9 70.9 L59.1 71.9 L58.9 72.9 L55.1 72.9 L54.9 73.9 L27.1 73.9 L26.9 72.9 L23.1 72.9 L22.9 71.9 L17.1 70.9 L15.9 68.9Z","width":335,"height":340,"area":102500}],"witness":{"nm":60.0,"corner_a":[27,74],"corner_b":[27,86],"cell":7,"quarter":1},"dist":[250.0,230.0,210.0,180.0,160.0,130.384048104053,110.0,60.0],"spacing":60,"width":120}],"anchor":{"relative":[[0.8650551170022927,0.8650551170023181],[0.8855373806056633,0.88553738060567],[0.9227717316655665,0.9227717316655412]],"absolute":[[0.47783204497598675,0.47783204497598813],[0.7295480258787017,0.7295480258787121],[0.8808253791226746,0.8808253791226509]],"min_rel":0.8650551170022927,"tie_error":0.0,"term_count":197},"official":{"minimum":[0.8686589476446562,0.8686677186931776],"reference":0.8686807974875214,"terms":293,"delta":8.771048521372116e-06,"mask":0,"waves":[0.45,0.47000000000000003,0.49000000000000005,0.51,0.53,0.55,0.5700000000000001,0.5900000000000001,0.6100000000000001,0.6300000000000001,0.6500000000000001],"absolute":[[0.4859296799951975,0.4854275442862409],[0.7310037276101109,0.7305454590349824],[0.860516160014745,0.8602825507414072]],"relative":[[0.8688175396577645,0.8686589476446562],[0.8883054867937148,0.8881332635262458],[0.9118756437507493,0.91178819181902]]},"yee":{"when":"2026-12-20T22:46:23.044914+00:00","data":[{"mesh":20,"baseline":0.8224662466008539,"turn":0.7670998099646551,"effect":-0.05536643663619878,"cpu":151.859375,"max_drift":0.003508920597584786,"energy":0.006152646736499845,"unexpected":4.410638363272072e-07,"peak":214573056},{"mesh":10,"baseline":0.8210170523776446,"turn":0.754660671692846,"effect":-0.06635638068479854,"cpu":1990.640625,"max_drift":0.0011154677076224973,"energy":0.01228762864871591,"unexpected":5.932901653426419e-07,"peak":564621312}],"reference":-0.06863149739226648,"mesh_sensitive":false,"passed":true},"high":[[11,120,80,80,80.0,1,80.0,80.0,1],[13,85,60,60,60.0,1,60.0,60.0,1],[14,120,85,90,90.0,1,90.0,90.0,1],[15,80,65,65,80.0,0,80.0,90.0,0],[16,100,70,70,70.0,1,70.0,70.0,1],[17,100,80,80,80.0,1,80.0,80.0,1],[21,85,85,85,95.0,0,95.0,100.0,0],[25,100,70,90,80.0,1,80.0,85.0,1],[26,85,75,75,111.803,0,70.711,70.711,1],[30,70,70,70,80.0,0,80.0,80.0,0],[31,85,60,80,90.0,0,90.0,90.0,0],[32,110,90,100,90.0,1,90.0,90.0,1],[36,85,60,75,80.0,0,80.0,80.0,0],[40,105,60,60,70.0,1,70.0,70.0,1]],"targets":[[11,120,140,80.0,80.0,80.0,1],[13,80,85,60.0,60.0,60.0,1],[14,120,170,85.0,90.0,90.0,1],[15,80,80,65.0,80.0,90.0,0],[16,100,140,70.0,70.0,70.0,1],[17,100,190,80.0,80.0,80.0,1],[21,80,120,95.0,95.0,100.0,0],[25,100,140,70.0,80.0,85.0,1],[26,80,105,70.0,70.711,70.711,0],[31,80,105,60.0,90.0,90.0,0],[32,100,400,90.0,90.0,90.0,1],[36,80,105,60.0,80.0,80.0,0],[40,100,160,60.0,70.0,70.0,1]],"summary":{"when":"2026-12-20T21:30:13.438002+00:00","precision":5.084651580111732e-06,"pixel":0.0019354694920337145,"relative_gain":[0.05774339670021722,0.05569444202900309,0.05495258400848513],"red_gain":[-0.07001807962687945,-0.06804453250249587,-0.06863149739226648],"passed":true,"cpu_total":833.703125,"peak":1539702784},"source":"https://github.com/invrs-io/leaderboard/blob/ed27c5c872940658e637ef37b6554e01785bd04c/challenges/meta_atom_library/solutions/241024_mfschubert_9796b562f3885db2952c3fbcd66b387ec160da2b40ba04c20b35438046de0fdc.json","source_blob":"afd960493b3e41d964fcfb645483d6493ecd8ec9","height":528.0741796285056}</script>
+<script>'use strict';
+const data=JSON.parse(document.getElementById('data').textContent);
+const state={lang:0,q:1,w:2,unit:0,p:0,m:2};
+const waves=[450,550,650], inks=['#3c69bb','#349062','#b9503e'];
+const T=(en,es)=>state.lang?es:en;
+const fmt=(x,k=2)=>Number(x).toFixed(k).replace('.',T('.',','));
+const pct=(x,k=2)=>fmt(100*x,k)+'%';
+const sign=(x,k=2)=>(x<0?'−':'+')+fmt(Math.abs(x)*100,k);
+const points=(x,k=2)=>sign(x,k)+' '+T('pp','pp');
+const source=(url,en,es)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${T(en,es)} ↗</a>`;
+const num=(v)=>Number.isInteger(v)?String(v):fmt(v,1);
+const choose=(op,labels,group,extra='')=>`<div class="seg ${extra}" role="group" aria-label="${group}">${labels.map((v,i)=>`<button data-op="${op}" data-id="${i}" aria-pressed="${state[op]===i}">${v}</button>`).join('')}</div>`;
+const select=(op,labels,name)=>`<label>${name}<select data-option="${op}">${labels.map((v,i)=>`<option value="${i}" ${state[op]===i?'selected':''}>${v}</option>`).join('')}</select></label>`;
+const fact=(value,label,red='')=>`<div class="fact"><b class="${red}">${value}</b><span>${label}</span></div>`;
+const ev=(result,i,p=state.p)=>{
+  const a=result.absolute[i], r=result.relative[i], trans=a.map((v,j)=>v/r[j]);
+  const power=p?a[p-1]:(a[0]+a[1])/2;
+  const throughput=p?trans[p-1]:(trans[0]+trans[1])/2;
+  return {power,throughput,ratio:power/throughput,value:state.unit?power/throughput:power};
+};
+const relMin=result=>Math.min(...result.relative.flat());
+const unpol=(result,i)=>ev(result,i,0).power;
+const mean=result=>waves.reduce((total,x,i)=>total+unpol(result,i),0)/3;
+const table=(heads,rows)=>`<div class="table"><table><thead><tr>${heads.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(a=>`<tr>${a.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+function shapes(q){
+  const g=data.diagram[q],a=g.witness.corner_a,b=g.witness.corner_b;
+  const color=q?'#086f62':'#253e52';
+  const markup=g.cells.map((c,i)=>{
+    const x=i*80;
+    const desc=T('Cell','Celda')+' '+(i+1)+' · '+c.width+' × '+c.height+' nm · '+T('gap to its next copy','separación con su réplica')+' '+num(g.dist[i])+' nm';
+    return `<g transform="translate(${x} 25)"><title>${desc}</title>
+    <rect x="0" y="0" width="80" height="80" fill="${i===7?'#f8eae5':'#e5eae9'}" stroke="#bbc7c8" stroke-dasharray="2 2" stroke-width=".6"/>
+    <path d="${c.path}" class="shape" transform="translate(0 -80)" opacity=".18"/>
+    <path d="${c.path}" class="shape"/>
+    <text x="40" y="94" fill="#435b63" text-anchor="middle" font-family="Consolas,monospace" font-size="9">${String(i+1).padStart(2,'0')}</text></g>`;
+  }).join('');
+  const x=560+a[0],y1=25+80-a[1],y2=25+80-b[1];
+  return `<svg role="img" aria-label="${T('Top view of eight cells. The shortest repeat gap is at cell eight.','Vista superior de ocho celdas. La separación mínima está en la octava.')}" viewBox="-8 0 656 125" style="color:${color}" xmlns="http://www.w3.org/2000/svg">
+  ${markup}<path d="M${x} ${y1}V${y2} M${x-4} ${y1}h8 M${x-4} ${y2}h8" stroke="#b53c29" fill="none" stroke-width="1.8"/>
+  </svg>`;
+}
+function geometry(){
+  const g=data.diagram[state.q];
+  return `<section class="card">
+   <div class="head"><div><span class="eyebrow">01 / ${T('Top view','Vista superior')}</span>
+   <h2>${T('Turn each cell in place','Gira cada celda en su sitio')}</h2></div>
+   ${choose('q',[T('As supplied','Original'),T('Quarter-turn','Giro de 90°')],T('Orientation','Orientación'),'rotate')}</div>
+   <div class="fig">${shapes(state.q)}</div>
+   <div class="facts">
+   ${fact('400 nm',T('Cell pitch','Paso entre celdas'))}
+   ${fact(fmt(data.height,1)+' nm',T('TiO₂ height','Altura del TiO₂'))}
+   ${fact(g.width+' nm',T('Minimum solid width','Anchura sólida mínima'))}
+   ${fact(g.witness.nm+' nm',T('Closest gap · cell 8','Separación mínima · celda 8'),'focus')}</div>
+   <p class="help">${T('The faint shapes are the next row. The red line marks the distance to the eighth cell’s copy. The contours are simplified for display. Calculations use the original 5 nm pixels.','Las formas tenues pertenecen a la siguiente fila. La marca roja mide la distancia hasta la réplica de la octava celda. Los contornos se simplificaron para esta vista. Los cálculos usan los píxeles originales de 5 nm.')}</p>
+  </section>`;
+}
+function bar(v,cls){
+  return `<span class="track"><span class="fill ${cls}" style="width:${100*v}%"></span><span class="val">${pct(v,1)}</span></span>`;
+}
+function plot(pair){
+  return `<div>
+   <div class="legend"><span><i class="mark start"></i>${T('As supplied','Original')}</span><span><i class="mark rot"></i>${T('Turned','Girada')}</span><span><i class="mark eq"></i>${T('Local model','Modelo local')}</span></div>
+   ${waves.map((wave,i)=>{
+     const v=pair.map(r=>ev(r,i).value), delta=v[1]-v[0], local=ev(data.official||data.anchor,i).value;
+     return `<button type="button" class="wave" data-op="w" data-id="${i}" aria-pressed="${state.w===i}" aria-label="${wave} nm · ${pct(v[0])} → ${pct(v[1])} · ${T('local','local')} ${pct(local)}"><span class="wname"><i style="background:${inks[i]}" class="swatch"></i>${wave} nm</span>
+      <span class="bars">${bar(v[0],'start')}${bar(v[1],'rot')}<i class="local" style="left:${100*local}%"></i></span>
+      <span class="delta ${delta>=0?'up':'down'}">${points(delta)}</span></button>`;
+   }).join('')}
+   <div class="range"><span>0%</span><span>50%</span><span>100%</span></div>
+   <p class="help">${T('Choose a wavelength to inspect its energy balance. Changes are in percentage points (pp), turned minus supplied.','Elige una longitud de onda para ver el balance de energía. La diferencia se expresa en puntos porcentuales (pp), girada menos original.')}</p>
+  </div>`;
+}
+function energy(pair){
+  const i=state.w,v=ev(pair[state.q],i);
+  const a=[v.power,v.throughput-v.power,1-v.throughput];
+  const hues=[state.q?'#086f62':'#233f55','#8ea8aa','#ced7d5'];
+  const labels=[T('Steered to order +1','Desviada al orden +1'),T('Other transmitted orders','Otros órdenes transmitidos'),T('Reflected','Reflejada')];
+  const angle=Math.asin(waves[i]/3200)*180/Math.PI;
+  const model=data.official||data.anchor;
+  return `<div class="split">
+   <div class="mono">${waves[i]} nm · ${state.q?T('Turned','Girada'):T('As supplied','Original')}</div>
+   <div class="number">${pct(v.value)}</div>
+   <div class="small">${state.unit?T('of transmitted power in order +1','de la potencia transmitida en el orden +1'):T('of incident power in order +1','de la potencia incidente en el orden +1')} · ${fmt(angle,1)}°</div>
+   <div class="energy" aria-hidden="true">${a.map((y,j)=>`<span style="flex:${y};background:${hues[j]}"></span>`).join('')}</div>
+   <div class="vlabel">${T('Share of incident power','Fracción de la potencia incidente')}</div>
+   ${a.map((y,j)=>`<div class="pair"><span><i class="mark" style="background:${hues[j]}"></i>${labels[j]}</span><b>${pct(y)}</b></div>`).join('')}
+   <div class="compare">${T('Local model, either orientation','Modelo local, ambas orientaciones')} <b>${pct(ev(model,i).value)}</b></div>
+  </div>`;
+}
+function optics(){
+  const pair=data.pair[state.m],last=data.pair.at(-1),delta=mean(last[1])-mean(last[0]);
+  return `<section class="card">
+   <div class="head"><div><span class="eyebrow">02 / ${T('Diffraction','Difracción')}</span>
+   <h2>${T('Power in the target beam','Potencia en el haz objetivo')}</h2></div>
+   ${choose('unit',[T('Of incoming light','De la luz incidente'),T('Of transmitted light','De la luz transmitida')],T('Denominator','Denominador'))}</div>
+   <div class="toolbar"><div class="controls">
+   ${select('p',[T('Unpolarized','Sin polarizar'),T('Right circular','Circular derecha'),T('Left circular','Circular izquierda')],T('Input','Entrada'))}
+   ${select('m',data.pair.map(x=>String(x[0].terms)+' '+T('modes','modos')),T('Fourier resolution','Resolución de Fourier'))}
+   </div><span class="tag">${T('Simulation','Simulación')} · +1</span></div>
+   <div class="grid">${plot(pair)}${energy(pair)}</div>
+   <div class="tip">${T('At the finest resolution with unpolarized input, the turn steers more blue and green power but less red. The three-color average changes by just ','Con la resolución más alta y luz sin polarizar, el giro desvía más potencia azul y verde, pero menos roja. La media de los tres colores cambia solo ')}<b>${points(delta)}</b>${T(' of incident power. That tradeoff matters when choosing a design for a specific color.',' de la potencia incidente. Ese equilibrio importa al elegir un diseño para un color concreto.')}</div>
+   <p class="help">${T('A relative efficiency of 90% can still produce a dim beam if most of the incident light reflects. The energy split always uses incoming power.','Una eficiencia relativa del 90% puede dejar un haz débil si se refleja la mayor parte de la luz. El reparto de energía siempre se refiere a la potencia incidente.')}</p>
+   ${validation()}
+  </section>`;
+}
+function validation(){
+  const head=[T('Modes','Modos'),'450 nm','550 nm','650 nm',T('Worst relative','Mínima relativa')];
+  const rows=data.pair.map(p=>[p[0].terms,...waves.map((w,i)=>points(unpol(p[1],i)-unpol(p[0],i))),points(relMin(p[1])-relMin(p[0]))]);
+  const summary=data.summary,yee=data.yee;
+  const local=data.official?
+   T('The independent FMMAX run used '+data.official.terms+' modes per cell and 11 wavelengths at 20 nm intervals. It selected the supplied arrangement. Its worst relative result was '+pct(data.official.minimum[0],3)+' against the posted '+pct(data.official.reference,3)+'. Directly rotating all eight masks gave '+pct(data.official.minimum[1],3)+'.',
+     'La réplica independiente con FMMAX usó '+data.official.terms+' modos por celda y 11 longitudes de onda a intervalos de 20 nm. Seleccionó la disposición original. Su peor resultado relativo fue del '+pct(data.official.minimum[0],3)+' frente al '+pct(data.official.reference,3)+' publicado. Al girar las ocho máscaras se obtuvo un '+pct(data.official.minimum[1],3)+'.'):
+   T('The gold markers use a separate 197-mode periodic-cell approximation at three wavelengths. The online leaderboard evaluates 11 wavelengths with different numerical settings.','Las marcas doradas corresponden a una aproximación periódica independiente con 197 modos por celda y tres longitudes de onda. La clasificación en línea evalúa 11 longitudes de onda con otros parámetros numéricos.');
+  let check=T('An initial 20 nm time-domain run failed the energy check. Its 5.32% imbalance disqualifies that result.','La simulación inicial en el dominio temporal con malla de 20 nm falló el control de energía. Su desequilibrio del 5,32% invalida ese resultado.');
+  if(yee&&yee.passed&&!yee.mesh_sensitive){
+    const y=yee.data[1];
+    check+=' '+T('An exploratory follow-up with a longer, tapered measurement gave a 650 nm change of '+points(y.effect)+' on a 10 nm grid, with maximum energy imbalance '+pct(y.energy)+'. It tests the red contrast only.',
+      'Un control exploratorio con una medición más larga y una ventana suavizada dio un cambio de '+points(y.effect)+' a 650 nm con malla de 10 nm y un desequilibrio energético máximo del '+pct(y.energy)+'. Este control solo valida el contraste rojo.');
+  }
+  return `<details id="validation"><summary>${T('How stable are the results?','¿Qué estabilidad tienen los resultados?')}</summary>
+   <p>${T('The first three columns show the change in steered power for unpolarized input. The final column compares the lowest relative efficiency across both circular polarizations and all three colors. Each entry is turned minus supplied, in percentage points.','Las tres primeras columnas muestran el cambio en la potencia desviada para luz sin polarizar. La última compara la eficiencia relativa mínima entre las dos polarizaciones circulares y los tres colores. Las diferencias se expresan en puntos porcentuales, girada menos original.')}</p>
+   ${table(head,rows)}
+   <p>${local}</p>
+   <p>${T('Normal incidence from fused silica into air. The array repeats every 3.2 µm along the deflection axis and 0.4 µm across it. Each coupled result uses lossless materials and a 5 nm binary mask, with SPECTRA-RCWA in complex double precision at 615 and 885 modes and complex single precision at 1,207.','Incidencia normal desde sílice fundida hacia el aire. La matriz se repite cada 3,2 µm en el eje de desviación y cada 0,4 µm en el transversal. El cálculo acoplado usa materiales sin pérdidas y una máscara binaria de 5 nm, con SPECTRA-RCWA en doble precisión compleja a 615 y 885 modos y en precisión simple compleja a 1207.')}</p>
+   <p>${T('At 615 modes, changing precision shifted any channel by at most ','Con 615 modos, cambiar la precisión alteró cada canal como máximo ')}${fmt(summary.precision*100,4)} pp. ${T('Subdividing the same pixels to 2.5 nm changed the orientation contrast by at most ','Al subdividir los mismos píxeles a 2,5 nm, la diferencia entre orientaciones cambió como máximo ')}${fmt(summary.pixel*100,3)} pp.</p>
+   <p>${check}</p>
+   <p>${T('This is a selected numerical example. It does not show measured hardware performance, superiority at every wavelength or an improvement to the published leaderboard. The other development cases had less stable effects.','Este ejemplo numérico fue seleccionado. No demuestra el rendimiento de un dispositivo fabricado, superioridad en cada longitud de onda ni una mejora de la clasificación publicada. Los demás ejemplos iniciales mostraron efectos menos estables.')}</p>
+  </details>`;
+}
+function audit(){
+  const cells=data.high.map(r=>`<span class="cell ${r[8]?'warn':'neutral'}" title="${T('Layout','Diseño')} ${r[0]} · ${T('nominal','nominal')} ${r[1]} nm · ${T('ceiling','límite')} ${num(r[7])} nm">${String(r[0]).padStart(2,'0')}</span>`).join('');
+  const headers=[T('Layout','Diseño'),T('Local','Local'),T('Stored','Original'),T('Best turn','Mejor giro'),T('Self bound','Cota propia'),T('Tied max','Máx. con empate'),T('Any turn','Cualquier giro')];
+  return `<section class="card">
+   <span class="eyebrow">03 / ${T('Spacing audit','Control de separaciones')}</span>
+   <h2>${T('Can moving a shape fix the spacing?','¿Se recupera el espacio al mover una pieza?')}</h2>
+   <p class="compare">${T('The eighth shape faces its own copy across a 400 nm period. Sliding the shape also moves that copy. Their separation stays fixed. The file asks for 120 nm spacing inside each cell. Between cells, the best possible gap is only 65 nm.','La octava pieza se enfrenta a su propia réplica, a 400 nm de paso. Al desplazar la pieza también se desplaza su réplica. La distancia entre ambas permanece fija. El archivo pide una separación local de 120 nm en cada celda. Entre celdas, el máximo alcanzable es de solo 65 nm.')}</p>
+   <div class="facts">
+   ${fact('12 / 14',T('Lose ≥10 nm when assembled','Pierden ≥10 nm al montarse'))}
+   ${fact('11 / 14',T('Still short after a common turn','Siguen por debajo con el mejor giro'))}
+   ${fact('9 / 14',T('Certified gap shortfall','Déficit geométrico demostrado'),'focus')}</div>
+   <div class="auditline" aria-label="${T('High-feature layout numbers','Identificadores de los diseños')}">${cells}</div>
+   <p class="help">${T('The default spacing target is 60 nm. Every gap meets it. Red marks designs whose larger local minimum would overstate attainable clearance by at least 10 nm, even after independent quarter-turns and translations. The subgroup includes all fourteen held masks with a local minimum of at least 70 nm.','El objetivo de separación predeterminado es de 60 nm. Todos los huecos lo cumplen. En rojo, el mínimo local sobreestima la separación alcanzable en al menos 10 nm, incluso con giros y traslaciones independientes. Se incluyen las catorce máscaras de control con un mínimo local de al menos 70 nm.')}</p>
+   <details id="targets"><summary>${T('What if the process requires each file’s own spacing target?','¿Y si el proceso exige la separación indicada en cada archivo?')}</summary>
+    <p>${T('Thirteen of the 33 held binary files ask for 80–120 nm locally. All thirteen meet their local target. Requiring that distance between distinct cells is a separate engineering choice. Only one supplied arrangement meets it. Moving and turning the shapes brings that count to four. Nine remain impossible even with independent quarter-turns. Eight fail because of their own periodic copies. Design 26 is limited by its neighbors.','Trece de los 33 diseños binarios de control piden entre 80 y 120 nm localmente. Los trece lo cumplen por separado. Exigir esa distancia entre celdas es una decisión adicional de diseño. Solo una disposición original la alcanza. Con traslaciones y giros se llega a cuatro. En las nueve restantes es imposible, incluso con giros de 90° independientes. En ocho lo impiden las propias réplicas periódicas. El diseño 26 está limitado por sus vecinos.')}</p>
+    ${table([T('Layout','Diseño'),T('Target','Objetivo'),T('Local space','Hueco local'),T('Initial gap','Hueco inicial'),T('Tied max','Máx. con empate'),T('Any turn','Cualquier giro')],data.targets.map(r=>r.slice(0,6).map(num)))}
+    <p class="help">${T('The target and isolated spacing are cell metrics. The last three columns use direct gaps between closed 5 nm pixels at fixed cell order, in nm. The two maxima allow integer shifts. Results concern the supplied index 0, which can differ from the optical selector. The last maximum permits any index.','El objetivo y el espacio local corresponden a celdas aisladas. Las tres últimas columnas miden la distancia directa entre píxeles cerrados de 5 nm, en nm y en el mismo orden. Ambos máximos admiten desplazamientos enteros. Los cálculos parten del índice 0 del archivo, que puede diferir del óptimo del modelo local. El último máximo admite cualquier índice.')}</p>
+   </details>
+   <details id="audit"><summary>${T('Inspect all fourteen layouts','Consultar los catorce diseños')}</summary>
+    <p>${T('Dimensions in nm. Local, stored and best common turn use the smaller of the solid and void minima measured by imageruler. The last three columns use exact closed 5 nm pixels. The self-copy bound alone identifies eight shortfalls. The tied maximum allows translations and half-turns under a common orientation. The final column allows independent quarter-turns as well. Neighbors impose a ninth obstruction on design 26.','Dimensiones en nm. Las medidas local, original y con el mejor giro común usan el menor de los mínimos sólido y vacío de imageruler. Las tres últimas columnas usan píxeles cerrados de 5 nm. La réplica periódica basta para detectar ocho déficits. El máximo con empate admite desplazamientos y giros de 180° con una orientación común. La última columna admite también giros independientes de 90°. Los vecinos imponen un noveno límite en el diseño 26.')}</p>
+    ${table(headers,data.high.map(r=>[r[0],r[1],r[2],r[3],num(r[4]),num(r[6]),num(r[7])]))}
+    <p>${T('Of 42 designs, three were used for development. Six of the remaining 39 had fractional pixels and were excluded. The other 33 were distinct binary layouts by the same contributor. Their individual-cell minimum matched the public figure in every case. The ≥70 nm subgroup was specified before retrieving these masks.','De 42 diseños, tres se usaron en desarrollo. Se excluyeron seis de los 39 restantes por contener píxeles fraccionarios. Los otros 33 son máscaras binarias distintas del mismo autor. En todos los casos, el mínimo de las celdas individuales coincidió con el publicado. El subgrupo de ≥70 nm se definió antes de descargar estas máscaras.')}</p>
+    <p>${T('The audit concerns the supplied shapes arranged in one repeated row, which can differ from the arrangement selected by the benchmark. The local metric addresses a different question. A placement algorithm did not improve the periodic minimum by ≥10 nm beyond switching or centering in any of the 33 masks. No etch or yield model was used.','La comprobación considera las piezas originales montadas en una fila repetida. La clasificación puede seleccionar otra disposición. La métrica local responde a otra pregunta. En ninguna de las 33 máscaras el algoritmo de colocación mejoró ≥10 nm el mínimo periódico frente a girar o centrar. No se modelaron el grabado ni el rendimiento de fabricación.')}</p>
+   </details>
+  </section>`;
+}
+function evidence(){
+ const base='https://github.com/invrs-io/leaderboard/blob/ed27c5c872940658e637ef37b6554e01785bd04c/';
+ const gym='https://github.com/invrs-io/gym/blob/e4f4f9c9ce9de287fbe54618c8e6cce7681bc87e/src/invrs_gym/challenges/library/challenge.py';
+ return `<section class="card">
+   <span class="eyebrow">04 / ${T('Evidence','Evidencia')}</span>
+   <h2>${T('Why the local tie is exact','Por qué hay un empate en el modelo local')}</h2>
+   <p class="compare">${T('At normal incidence, turning an isolated square cell 90° leaves the circular polarization it preserves unchanged and reverses the sign of the component it converts. Applying that same sign change to every cell preserves every squared Fourier amplitude in the local model. In an assembled grating, the neighboring shapes and the direction of their row both matter.','A incidencia normal, girar una celda cuadrada aislada 90° deja intacta la componente de polarización circular conservada e invierte el signo de la convertida. Al aplicar el mismo cambio a todas las celdas, se conservan los módulos al cuadrado de las amplitudes de Fourier del modelo local. En una red montada importan las piezas vecinas y la orientación de la fila.')}</p>
+   <p class="help">${T('The benchmark intentionally groups equivalent local rotations. Coupling between elements is a known effect. The comparison here measures its consequences on one public design and checks spacing across a larger set.','La clasificación agrupa deliberadamente las rotaciones locales equivalentes. El acoplamiento entre piezas es un efecto conocido. Aquí se cuantifican sus consecuencias en un diseño público y se comprueba la separación en un conjunto mayor.')}</p>
+   <div class="source">
+   ${source(data.source,'Mask 24','Máscara 24')}
+   ${source(base+'challenges/meta_atom_library/leaderboard.txt','Published metrics','Resultados publicados')}
+   ${source(gym,'Local model','Modelo local')}
+   ${source(base+'src/invrs_leaderboard/utils.py','Evaluation settings','Parámetros de evaluación')}
+   ${source('https://www.nature.com/articles/s41467-023-38185-2','Chen et al. 2023','Chen et al. 2023')}
+   ${source('https://github.com/hyoseokp/spectra-rcwa','SPECTRA-RCWA','SPECTRA-RCWA')}
+   ${source('https://nanocomp.github.io/imageruler/readme.html','imageruler','imageruler')}
+   </div>
+   <details id="receipts"><summary>${T('Numerical record identifiers','Identificadores del cálculo')}</summary>
+   <p>Git blob · <code>${data.source_blob}</code></p>
+   <p>SHA-256 · ${T('Stored array','Matriz original')}<br><code>${data.pair[2][0].layout_sha256}</code></p>
+   <p>SHA-256 · ${T('Quarter-turn','Giro de 90°')}<br><code>${data.pair[2][1].layout_sha256}</code></p>
+   <p>${T('Array convention. 640 × 80 unsigned bytes, x then y, C order. Public source rows are numbered from zero.','Convención de las matrices. 640 × 80 bytes sin signo, x seguida de y, orden C. Los índices de la fuente pública empiezan en cero.')}</p>
+   </details>
+  </section>`;
+}
+function render(){
+  const active=document.activeElement,keep=[...document.querySelectorAll('main details[open]')].map(e=>e.id);
+  document.documentElement.lang=T('en','es');
+  document.title=T('A quarter-turn changes the beam','Un cuarto de vuelta cambia el haz');
+  document.getElementById('brand').textContent=T('Optics  /  Layout 24','Óptica  /  Diseño 24');
+  document.querySelectorAll('[data-op="lang"]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.id===state.lang)));
+  document.getElementById('panel').innerHTML=`<section class="hero"><h1>${document.title}</h1><p>${T('Eight shapes, one unchanged local score. Simulate them together and the same turn sends more blue light into the target beam while sacrificing red.','Ocho piezas y una puntuación local idéntica. Al simularlas juntas, el mismo giro dirige más luz azul hacia el haz objetivo, pero desvía menos luz roja.')}</p></section>`+geometry()+optics()+audit()+evidence();
+  document.getElementById('footer').textContent=T('Design by Martin F. Schubert, invrs-gym public leaderboard. Independent simulations and simplified diagrams. All numbers are computed offline.','Diseño de Martin F. Schubert en la clasificación pública de invrs-gym. Simulaciones independientes y esquemas simplificados. Todas las cifras están precalculadas.');
+  for(const id of keep)document.getElementById(id).open=true;
+  const sel=active?.dataset?.op?`[data-op="${active.dataset.op}"][data-id="${active.dataset.id}"]`:active?.dataset?.option?`[data-option="${active.dataset.option}"]`:'';
+  if(sel)document.querySelector(sel)?.focus({preventScroll:true});
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-op]');
+  if(b){state[b.dataset.op]=Number(b.dataset.id);render();}
+});
+document.addEventListener('change',e=>{
+  const op=e.target.dataset.option;
+  if(op){state[op]=Number(e.target.value);render();}
+});
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+cache/
+vendor/
+tmp/
+__pycache__/
+*.pyc
+*.nbi
+*.nbc
+*.npz
+*.zip
+*.partial

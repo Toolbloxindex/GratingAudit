@@ -1,0 +1,23 @@
+{
+  "complex_eligible": false,
+  "counts": {
+    "free": 8,
+    "pad": 4,
+    "slide": 8,
+    "tied": 8
+  },
+  "nine": [
+    11,
+    13,
+    14,
+    16,
+    17,
+    25,
+    26,
+    32,
+    40
+  ],
+  "settings": 1440,
+  "simple_eligible": true,
+  "verified": 1179
+}

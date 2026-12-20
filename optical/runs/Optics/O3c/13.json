@@ -1,0 +1,233 @@
+{
+  "when": "2026-12-20T22:09:21.668413+00:00",
+  "summary": {
+    "idx": 13,
+    "development": false,
+    "minimum": 85.0,
+    "stored": 60.0,
+    "simple": 60.0,
+    "old": 60.0,
+    "certificate": 60.0,
+    "upper": 60.0,
+    "unrestricted": 60.0,
+    "upper_unrestricted": 60.0,
+    "gap_shortfall": 25.0,
+    "gap_recovery": 0.0,
+    "unrestricted_gain": 0.0,
+    "periodic_witness": 60,
+    "unrestricted_witness": 60
+  },
+  "per_turn": [
+    {
+      "score": 144,
+      "cap": 144,
+      "exact_nm": 60.0,
+      "width_count": 1,
+      "queries": 1,
+      "plan": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "witness": {
+        "gap_nm": 60.0,
+        "cell": 7,
+        "other": 7,
+        "offset": [
+          0,
+          1
+        ],
+        "corner_a": [
+          20,
+          74
+        ],
+        "corner_b": [
+          20,
+          86
+        ]
+      },
+      "layout_sha256": "4ed69647e85d0b4e6ce3a3ab562ac2e53c83164b1327c76b2cd293a2ebe4da0b",
+      "feature_nm": [
+        85,
+        60
+      ]
+    },
+    {
+      "score": 144,
+      "cap": 144,
+      "exact_nm": 60.0,
+      "width_count": 1,
+      "queries": 1,
+      "plan": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "witness": {
+        "gap_nm": 60.0,
+        "cell": 7,
+        "other": 7,
+        "offset": [
+          0,
+          1
+        ],
+        "corner_a": [
+          18,
+          74
+        ],
+        "corner_b": [
+          18,
+          86
+        ]
+      },
+      "layout_sha256": "074e60234095e9e190fcb5752a7a4a845d652b8b1265a0fc210c7c930d4fbeaa"
+    }
+  ],
+  "unrestricted": {
+    "score": 144,
+    "cap": 144,
+    "exact_nm": 60.0,
+    "width_count": 2,
+    "queries": 1,
+    "plan": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "witness": {
+      "gap_nm": 60.0,
+      "cell": 7,
+      "other": 7,
+      "offset": [
+        0,
+        1
+      ],
+      "corner_a": [
+        20,
+        74
+      ],
+      "corner_b": [
+        20,
+        86
+      ]
+    },
+    "layout_sha256": "4ed69647e85d0b4e6ce3a3ab562ac2e53c83164b1327c76b2cd293a2ebe4da0b",
+    "feature_nm": [
+      85,
+      60
+    ]
+  },
+  "cpu": 1.03125,
+  "memory": 87400448
+}

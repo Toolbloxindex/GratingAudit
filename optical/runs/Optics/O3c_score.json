@@ -1,0 +1,25 @@
+{
+  "when": "2026-12-20T22:09:51.927060+00:00",
+  "all": {
+    "n": 33,
+    "shortage": 9,
+    "under_nominal": 10,
+    "no_rotation_repair": 9,
+    "direct_gain": 5,
+    "quarter_gain": 4,
+    "old_tight": 29,
+    "upper_tight": 30
+  },
+  "high": {
+    "n": 14,
+    "shortage": 9,
+    "under_nominal": 10,
+    "no_rotation_repair": 9,
+    "direct_gain": 2,
+    "quarter_gain": 1,
+    "old_tight": 13,
+    "upper_tight": 13
+  },
+  "cpu": 39.296875,
+  "peak": 90910720
+}

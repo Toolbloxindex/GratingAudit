@@ -1,0 +1,64 @@
+{
+  "when": "2026-12-20T21:47:09.877675+00:00",
+  "seen": 39,
+  "missing": [
+    {
+      "idx": 1,
+      "reason": "missing"
+    },
+    {
+      "idx": 2,
+      "reason": "missing"
+    },
+    {
+      "idx": 3,
+      "reason": "missing"
+    },
+    {
+      "idx": 4,
+      "reason": "missing"
+    },
+    {
+      "idx": 5,
+      "reason": "missing"
+    },
+    {
+      "idx": 6,
+      "reason": "missing"
+    }
+  ],
+  "available": {
+    "n": 33,
+    "distinct": 33,
+    "local_mismatch": 0,
+    "deficit": 12,
+    "distinct_deficit": 12,
+    "both_deficit": 11,
+    "gap_deficit": 12,
+    "gain": 0,
+    "distinct_gain": 0,
+    "beats_shift": 0,
+    "direct_gain": 4,
+    "worse": 1,
+    "all_half_invariant": 0
+  },
+  "high": {
+    "n": 14,
+    "distinct": 14,
+    "local_mismatch": 0,
+    "deficit": 12,
+    "distinct_deficit": 12,
+    "both_deficit": 11,
+    "gap_deficit": 12,
+    "gain": 0,
+    "distinct_gain": 0,
+    "beats_shift": 0,
+    "direct_gain": 2,
+    "worse": 1,
+    "all_half_invariant": 0
+  },
+  "material": true,
+  "repair": false,
+  "cpu_total": 172.421875,
+  "peak": 88907776
+}

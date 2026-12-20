@@ -1,0 +1,6 @@
+as stored squared intercell gap 196 gap in nm 70.0
+tie A squared intercell gap 200 gap in nm 70.710678
+tie B squared intercell gap 200 gap in nm 70.710678
+swap 5 and 6 squared intercell gap 361 gap in nm 95.0
+swap 1 and 6 squared intercell gap 500 gap in nm 111.803399
+PASS

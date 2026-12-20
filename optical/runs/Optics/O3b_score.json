@@ -1,0 +1,2436 @@
+{
+  "summary": {
+    "when": "2026-12-20T21:48:03.074492+00:00",
+    "all": {
+      "n": 33,
+      "shortage": 8,
+      "optimistic_shortage": 8,
+      "switch_tight": 17,
+      "simple_tight": 21,
+      "explored_tight": 28
+    },
+    "high": {
+      "n": 14,
+      "shortage": 8,
+      "optimistic_shortage": 8,
+      "switch_tight": 8,
+      "simple_tight": 9,
+      "explored_tight": 13
+    },
+    "cpu": 1.84375
+  },
+  "results": [
+    {
+      "row": {
+        "idx": 0,
+        "development": true,
+        "minimum": 60.0,
+        "as_stored": 60.0,
+        "best_switch": 60.0,
+        "best_simple": 60.0,
+        "best_any": 60.0,
+        "upper_stored": 60.0,
+        "upper_turned": 60.0,
+        "upper": 60.0,
+        "optimistic": 60.0,
+        "shortage": 0.0,
+        "optimistic_shortage": 0.0
+      },
+      "limits": [
+        [
+          60.0,
+          60.0,
+          60.0,
+          60.0,
+          60.0,
+          60.0,
+          60.0,
+          70.0
+        ],
+        [
+          60.0,
+          60.0,
+          60.0,
+          60.0,
+          60.0,
+          60.0,
+          60.0,
+          60.0
+        ]
+      ],
+      "witnesses": [
+        {
+          "nm": 60.0,
+          "corner_a": [
+            10,
+            74
+          ],
+          "corner_b": [
+            10,
+            86
+          ],
+          "cell": 0,
+          "quarter": 0
+        },
+        {
+          "nm": 60.0,
+          "corner_a": [
+            10,
+            74
+          ],
+          "corner_b": [
+            10,
+            86
+          ],
+          "cell": 0,
+          "quarter": 1
+        }
+      ]
+    },
+    {
+      "row": {
+        "idx": 27,
+        "development": true,
+        "minimum": 50.0,
+        "as_stored": 70.0,
+        "best_switch": 70.0,
+        "best_simple": 70.0,
+        "best_any": 70.0,
+        "upper_stored": 70.0,
+        "upper_turned": 70.0,
+        "upper": 70.0,
+        "optimistic": 70.0,
+        "shortage": -20.0,
+        "optimistic_shortage": -20.0
+      },
+      "limits": [
+        [
+          245.0,
+          185.0,
+          100.0,
+          110.0,
+          110.0,
+          100.0,
+          80.0,
+          70.0
+        ],
+        [
+          240.0,
+          180.0,
+          110.0,
+          120.0,
+          115.0,
+          115.0,
+          95.13148795220224,
+          70.0
+        ]
+      ],
+      "witnesses": [
+        {
+          "nm": 70.0,
+          "corner_a": [
+            22,
+            74
+          ],
+          "corner_b": [
+            22,
+            88
+          ],
+          "cell": 7,
+          "quarter": 0
+        },
+        {
+          "nm": 70.0,
+          "corner_a": [
+            57,
+            73
+          ],
+          "corner_b": [
+            57,
+            87
+          ],
+          "cell": 7,
+          "quarter": 1
+        }
+      ]
+    },
+    {
+      "row": {
+        "idx": 24,
+        "development": true,
+        "minimum": 120.0,
+        "as_stored": 65.0,
+        "best_switch": 65.0,
+        "best_simple": 65.0,
+        "best_any": 65.0,
+        "upper_stored": 65.0,
+        "upper_turned": 60.0,
+        "upper": 65.0,
+        "optimistic": 65.0,
+        "shortage": 55.0,
+        "optimistic_shortage": 55.0
+      },
+      "limits": [
+        [
+          255.0,
+          235.0,
+          215.0,
+          210.0,
+          190.0,
+          140.0,
+          115.0,
+          65.0
+        ],
+        [
+          250.0,
+          230.0,
+          210.0,
+          180.0,
+          160.0,
+          130.384048104053,
+          110.0,
+          60.0
+        ]
+      ],
+      "witnesses": [
+        {
+          "nm": 65.0,
+          "corner_a": [
+            35,
+            74
+          ],
+          "corner_b": [
+            35,
+            87
+          ],
+          "cell": 7,
+          "quarter": 0
+        },
+        {
+          "nm": 60.0,
+          "corner_a": [
+            27,
+            74
+          ],
+          "corner_b": [
+            27,
+            86
+          ],
+          "cell": 7,
+          "quarter": 1
+        }
+      ]
+    },
+    {
+      "row": {
+        "idx": 7,
+        "development": false,
+        "minimum": 50.0,
+        "as_stored": 60.0,
+        "best_switch": 60.0,
+        "best_simple": 60.0,
+        "best_any": 60.0,
+        "upper_stored": 60.0,
+        "upper_turned": 60.0,
+        "upper": 60.0,
+        "optimistic": 60.0,
+        "shortage": -10.0,
+        "optimistic_shortage": -10.0
+      },
+      "limits": [
+        [
+          230.0,
+          220.0,
+          60.0,
+          175.0,
+          140.0,
+          60.0,
+          60.0,
+          60.0
+        ],
+        [
+          261.1991577321795,
+          60.0,
+          60.0,
+          60.0,
+          175.0,
+          60.0,
+          60.0,
+          60.0
+        ]
+      ],
+      "witnesses": [
+        {
+          "nm": 60.0,
+          "corner_a": [
+            51,
+            74
+          ],
+          "corner_b": [
+            51,
+            86
+          ],
+          "cell": 2,
+          "quarter": 0
+        },
+        {
+          "nm": 60.0,
+          "corner_a": [
+            38,
+            74
+          ],
+          "corner_b": [
+            38,
+            86
+          ],
+          "cell": 1,
+          "quarter": 1
+        }
+      ]
+    },
+    {
+      "row": {
+        "idx": 8,
+        "development": false,
+        "minimum": 50.0,
+        "as_stored": 85.0,
+        "best_switch": 85.0,
+        "best_simple": 90.0,
+        "best_any": 90.0,
+        "upper_stored": 90.0,
+        "upper_turned": 70.0,
+        "upper": 90.0,
+        "optimistic": 100.0,
+        "shortage": -40.0,
+        "optimistic_shortage": -50.0
+      },
+      "limits": [
+        [
+          255.0,
+          210.0,
+          120.0,
+          100.0,
+          130.0,
+          115.0,
+          90.0,
+          100.0
+        ],
+        [
+          250.0,
+          210.0,
+          125.0,
+          110.0,
+          110.0,
+          110.0,
+          110.0,
+          70.0
+        ]
+      ],
+      "witnesses": [
+        {
+          "nm": 90.0,
+          "corner_a": [
+            57,
+            71
+          ],
+          "corner_b": [
+            57,
+            89
+          ],
+          "cell": 6,
+          "quarter": 0
+        },
+        {
+          "nm": 70.0,
+          "corner_a": [
+            48,
+            73
+          ],
+          "corner_b": [
+            48,
+            87
+          ],
+          "cell": 7,
+          "quarter": 1
+        }
+      ]
+    },
+    {
+      "row": {
+        "idx": 9,
+        "development": false,
+        "minimum": 50.0,
+        "as_stored": 70.0,
+        "best_switch": 70.0,
+        "best_simple": 70.0,
+        "best_any": 70.0,
+        "upper_stored": 70.0,
+        "upper_turned": 70.0,
+        "upper": 70.0,
+        "optimistic": 80.0,
+        "shortage": -20.0,
+        "optimistic_shortage": -30.0
+      },
+      "limits": [
+        [
+          250.0,
+          190.0,
+          105.0,
+          120.93386622447824,
+          110.0,
+          110.0,
+          70.0,
+          75.0
+        ],
+        [
+          255.0,
+          220.2271554554524,
+          110.0,
+          70.0,
+          120.0,
+          125.0,
+          100.0,
+          80.0
+        ]
+      ],
+      "witnesses": [
+        {
+          "nm": 70.0,
+          "corner_a": [
+            61,
+            73
+          ],
+          "corner_b": [
+            61,
+            87
+          ],
+          "cell": 6,
+          "quarter": 0
+        },
+        {
+          "nm": 70.0,
+          "corner_a": [
+            38,
+            73
+          ],
+          "corner_b": [
+            38,
+            87
+          ],
+          "cell": 3,
+          "quarter": 1
+        }
+      ]
+    },
+    {
+      "row": {
+        "idx": 10,
+        "development": false,
+        "minimum": 50.0,
+        "as_stored": 70.0,
+        "best_switch": 70.0,
+        "best_simple": 70.0,
+        "best_any": 70.0,
+        "upper_stored": 70.0,
+        "upper_turned": 60.0,
+        "upper": 70.0,
+        "optimistic": 70.0,
+        "shortage": -20.0,
+        "optimistic_shortage": -20.0
+      },
+      "limits": [
+        [
+          250.0,
+          205.0,
+          110.0,
+          110.45361017187261,
+          110.0,
+          125.0,
+          85.0,
+          70.0
+        ],
+        [
+          250.0,
+          210.0,
+          125.0,
+          80.0,
+          115.0,
+          110.0,
+          60.0,
+          70.0
+        ]
+      ],
+      "witnesses": [
+        {
+          "nm": 70.0,
+          "corner_a": [
+            21,
+            74
+          ],
+          "corner_b": [
+            21,
+            88
+          ],
+          "cell": 7,
+          "quarter": 0
+        },
+        {
+          "nm": 60.0,
+          "corner_a": [
+            13,
+            74
+          ],
+          "corner_b": [
+            13,
+            86
+          ],
+          "cell": 6,
+          "quarter": 1
+        }
+      ]
+    },
+    {
+      "row": {
+        "idx": 11,
+        "development": false,
+        "minimum": 120.0,
+        "as_stored": 80.0,
+        "best_switch": 80.0,
+        "best_simple": 80.0,
+        "best_any": 80.0,
+        "upper_stored": 80.0,
+        "upper_turned": 80.0,
+        "upper": 80.0,
+        "optimistic": 80.0,
+        "shortage": 40.0,
+        "optimistic_shortage": 40.0
+      },
+      "limits": [
+        [
+          250.0,
+          240.0,
+          215.0,
+          200.0,
+          205.0,
+          80.0,
+          100.0,
+          80.0
+        ],
+        [
+          250.0,
+          230.0,
+          210.0,
+          200.0,
+          190.0,
+          126.49110640673518,
+          120.0,
+          80.0
+        ]
+      ],
+      "witnesses": [
+        {
+          "nm": 80.0,
+          "corner_a": [
+            51,
+            72
+          ],
+          "corner_b": [
+            51,
+            88
+          ],
+          "cell": 5,
+          "quarter": 0
+        },
+        {
+          "nm": 80.0,
+          "corner_a": [
+            21,
+            72
+          ],
+          "corner_b": [
+            21,
+            88
+          ],
+          "cell": 7,
+          "quarter": 1
+        }
+      ]
+    },
+    {
+      "row": {
+        "idx": 12,
+        "development": false,
+        "minimum": 60.0,
+        "as_stored": 60.0,
+        "best_switch": 60.0,
+        "best_simple": 75.0,
+        "best_any": 80.0,
+        "upper_stored": 60.0,
+        "upper_turned": 80.0,
+        "upper": 80.0,
+        "optimistic": 80.0,
+        "shortage": -20.0,
+        "optimistic_shortage": -20.0
+      },
+      "limits": [
+        [
+          240.0,
+          220.0,
+          190.0,
+          160.0,
+          120.0,
+          75.0,
+          86.31338250816034,
+          60.0
+        ],
+        [
+          265.0,
+          255.0,
+          215.0,
+          190.0,
+          165.0,
+          150.0,
+          150.0,
+          80.0
+        ]
+      ],
+      "witnesses": [
+        {
+          "nm": 60.0,
+          "corner_a": [
+            21,
+            74
+          ],
+          "corner_b": [
+            21,
+            86
+          ],
+          "cell": 7,
+          "quarter": 0
+        },
+        {
+          "nm": 80.0,
+          "corner_a": [
+            35,
+            72
+          ],
+          "corner_b": [
+            35,
+            88
+          ],
+          "cell": 7,
+          "quarter": 1
+        }
+      ]
+    },
+    {
+      "row": {
+        "idx": 13,
+        "development": false,
+        "minimum": 85.0,
+        "as_stored": 60.0,
+        "best_switch": 60.0,
+        "best_simple": 60.0,
+        "best_any": 60.0,
+        "upper_stored": 60.0,
+        "upper_turned": 60.0,
+        "upper": 60.0,
+        "optimistic": 60.0,
+        "shortage": 25.0,
+        "optimistic_shortage": 25.0
+      },
+      "limits": [
+        [
+          250.0,
+          230.0,
+          210.0,
+          210.0,
+          140.0,
+          100.0,
+          85.0,
+          60.0
+        ],
+        [
+          240.0,
+          230.0,
+          210.0,
+          195.0,
+          145.0,
+          120.93386622447824,
+          70.0,
+          60.0
+        ]
+      ],
+      "witnesses": [
+        {
+          "nm": 60.0,
+          "corner_a": [
+            20,
+            74
+          ],
+          "corner_b": [
+            20,
+            86
+          ],
+          "cell": 7,
+          "quarter": 0
+        },
+        {
+          "nm": 60.0,
+          "corner_a": [
+            18,
+            74
+          ],
+          "corner_b": [
+            18,
+            86
+          ],
+          "cell": 7,
+          "quarter": 1
+        }
+      ]
+    },
+    {
+      "row": {
+        "idx": 14,
+        "development": false,
+        "minimum": 120.0,
+        "as_stored": 85.0,
+        "best_switch": 90.0,
+        "best_simple": 90.0,
+        "best_any": 90.0,
+        "upper_stored": 85.0,
+        "upper_turned": 90.0,
+        "upper": 90.0,
+        "optimistic": 90.0,
+        "shortage": 30.0,
+        "optimistic_shortage": 30.0
+      },
+      "limits": [
+        [
+          260.0,
+          240.0,
+          220.0,
+          210.0,
+          200.0,
+          120.0,
+          135.0,
+          85.0
+        ],
+        [
+          255.0,
+          240.0,
+          220.0,
+          200.0,
+          195.0,
+          140.80127840328723,
+          120.0,
+          90.0
+        ]
+      ],
+      "witnesses": [
+        {
+          "nm": 85.0,
+          "corner_a": [
+            31,
+            71
+          ],
+          "corner_b": [
+            31,
+            88
+          ],
+          "cell": 7,
+          "quarter": 0
+        },
+        {
+          "nm": 90.0,
+          "corner_a": [
+            23,
+            71
+          ],
+          "corner_b": [
+            23,
+            89
+          ],
+          "cell": 7,
+          "quarter": 1
+        }
+      ]
+    },
+    {
+      "row": {
+        "idx": 15,
+        "development": false,
+        "minimum": 80.0,
+        "as_stored": 65.0,
+        "best_switch": 65.0,
+        "best_simple": 75.0,
+        "best_any": 80.0,
+        "upper_stored": 80.0,
+        "upper_turned": 60.0,
+        "upper": 80.0,
+        "optimistic": 90.0,
+        "shortage": 0.0,
+        "optimistic_shortage": -10.0
+      },
+      "limits": [
+        [
+          255.0,
+          230.0,
+          220.0,
+          210.0,
+          170.0,
+          80.0,
+          90.0,
+          90.0
+        ],
+        [
+          250.0,
+          225.0,
+          215.0,
+          205.0,
+          150.0,
+          111.80339887498948,
+          102.95630140987001,
+          60.0
+        ]
+      ],
+      "witnesses": [
+        {
+          "nm": 80.0,
+          "corner_a": [
+            53,
+            72
+          ],
+          "corner_b": [
+            53,
+            88
+          ],
+          "cell": 5,
+          "quarter": 0
+        },
+        {
+          "nm": 60.0,
+          "corner_a": [
+            24,
+            74
+          ],
+          "corner_b": [
+            24,
+            86
+          ],
+          "cell": 7,
+          "quarter": 1
+        }
+      ]
+    },
+    {
+      "row": {
+        "idx": 16,
+        "development": false,
+        "minimum": 100.0,
+        "as_stored": 70.0,
+        "best_switch": 70.0,
+        "best_simple": 70.0,
+        "best_any": 70.0,
+        "upper_stored": 70.0,
+        "upper_turned": 70.0,
+        "upper": 70.0,
+        "optimistic": 70.0,
+        "shortage": 30.0,
+        "optimistic_shortage": 30.0
+      },
+      "limits": [
+        [
+          250.0,
+          240.0,
+          220.0,
+          190.0,
+          185.0,
+          70.0,
+          110.0,
+          70.0
+        ],
+        [
+          255.0,
+          240.0,
+          220.0,
+          190.0,
+          190.0,
+          134.6291201783626,
+          125.0,
+          70.0
+        ]
+      ],
+      "witnesses": [
+        {
+          "nm": 70.0,
+          "corner_a": [
+            54,
+            73
+          ],
+          "corner_b": [
+            54,
+            87
+          ],
+          "cell": 5,
+          "quarter": 0
+        },
+        {
+          "nm": 70.0,
+          "corner_a": [
+            31,
+            73
+          ],
+          "corner_b": [
+            31,
+            87
+          ],
+          "cell": 7,
+          "quarter": 1
+        }
+      ]
+    },
+    {
+      "row": {
+        "idx": 17,
+        "development": false,
+        "minimum": 100.0,
+        "as_stored": 80.0,
+        "best_switch": 80.0,
+        "best_simple": 80.0,
+        "best_any": 80.0,
+        "upper_stored": 80.0,
+        "upper_turned": 80.0,
+        "upper": 80.0,
+        "optimistic": 80.0,
+        "shortage": 20.0,
+        "optimistic_shortage": 20.0
+      },
+      "limits": [
+        [
+          260.0,
+          245.0,
+          230.0,
+          210.0,
+          200.0,
+          120.0,
+          125.39936203984453,
+          80.0
+        ],
+        [
+          260.0,
+          240.0,
+          215.0,
+          200.0,
+          180.0,
+          141.4213562373095,
+          100.0,
+          80.0
+        ]
+      ],
+      "witnesses": [
+        {
+          "nm": 80.0,
+          "corner_a": [
+            32,
+            72
+          ],
+          "corner_b": [
+            32,
+            88
+          ],
+          "cell": 7,
+          "quarter": 0
+        },
+        {
+          "nm": 80.0,
+          "corner_a": [
+            32,
+            72
+          ],
+          "corner_b": [
+            32,
+            88
+          ],
+          "cell": 7,
+          "quarter": 1
+        }
+      ]
+    },
+    {
+      "row": {
+        "idx": 18,
+        "development": false,
+        "minimum": 60.0,
+        "as_stored": 60.0,
+        "best_switch": 75.0,
+        "best_simple": 75.0,
+        "best_any": 85.0,
+        "upper_stored": 60.0,
+        "upper_turned": 90.0,
+        "upper": 90.0,
+        "optimistic": 90.0,
+        "shortage": -30.0,
+        "optimistic_shortage": -30.0
+      },
+      "limits": [
+        [
+          250.0,
+          220.0,
+          150.0,
+          120.0,
+          120.0,
+          130.0,
+          60.0,
+          85.0
+        ],
+        [
+          255.0,
+          225.0,
+          160.0,
+          150.0,
+          110.0,
+          110.0,
+          105.0,
+          90.0
+        ]
+      ],
+      "witnesses": [
+        {
+          "nm": 60.0,
+          "corner_a": [
+            21,
+            74
+          ],
+          "corner_b": [
+            21,
+            86
+          ],
+          "cell": 6,
+          "quarter": 0
+        },
+        {
+          "nm": 90.0,
+          "corner_a": [
+            18,
+            71
+          ],
+          "corner_b": [
+            18,
+            89
+          ],
+          "cell": 7,
+          "quarter": 1
+        }
+      ]
+    },
+    {
+      "row": {
+        "idx": 19,
+        "development": false,
+        "minimum": 60.0,
+        "as_stored": 65.0,
+        "best_switch": 65.0,
+        "best_simple": 80.0,
+        "best_any": 80.0,
+        "upper_stored": 65.0,
+        "upper_turned": 80.0,
+        "upper": 80.0,
+        "optimistic": 90.0,
+        "shortage": -20.0,
+        "optimistic_shortage": -30.0
+      },
+      "limits": [
+        [
+          250.0,
+          230.0,
+          165.0,
+          150.0,
+          150.0,
+          125.0,
+          106.88779163215975,
+          65.0
+        ],
+        [
+          250.0,
+          235.0,
+          170.0,
+          145.0,
+          150.0,
+          130.0,
+          80.0,
+          90.0
+        ]
+      ],
+      "witnesses": [
+        {
+          "nm": 65.0,
+          "corner_a": [
+            19,
+            74
+          ],
+          "corner_b": [
+            19,
+            87
+          ],
+          "cell": 7,
+          "quarter": 0
+        },
+        {
+          "nm": 80.0,
+          "corner_a": [
+            22,
+            72
+          ],
+          "corner_b": [
+            22,
+            88
+          ],
+          "cell": 6,
+          "quarter": 1
+        }
+      ]
+    },
+    {
+      "row": {
+        "idx": 20,
+        "development": false,
+        "minimum": 50.0,
+        "as_stored": 72.80109889280519,
+        "best_switch": 72.80109889280519,
+        "best_simple": 72.80109889280519,
+        "best_any": 77.62087348130012,
+        "upper_stored": 80.0,
+        "upper_turned": 60.0,
+        "upper": 80.0,
+        "optimistic": 80.0,
+        "shortage": -30.0,
+        "optimistic_shortage": -30.0
+      },
+      "limits": [
+        [
+          250.0,
+          205.0,
+          110.0,
+          130.0961183125769,
+          120.0,
+          100.0,
+          90.0,
+          80.0
+        ],
+        [
+          240.0,
+          200.0,
+          110.0,
+          90.0,
+          110.0,
+          110.0,
+          70.0,
+          60.0
+        ]
+      ],
+      "witnesses": [
+        {
+          "nm": 80.0,
+          "corner_a": [
+            20,
+            72
+          ],
+          "corner_b": [
+            20,
+            88
+          ],
+          "cell": 7,
+          "quarter": 0
+        },
+        {
+          "nm": 60.0,
+          "corner_a": [
+            51,
+            74
+          ],
+          "corner_b": [
+            51,
+            86
+          ],
+          "cell": 7,
+          "quarter": 1
+        }
+      ]
+    },
+    {
+      "row": {
+        "idx": 21,
+        "development": false,
+        "minimum": 85.0,
+        "as_stored": 95.0,
+        "best_switch": 95.0,
+        "best_simple": 95.0,
+        "best_any": 95.0,
+        "upper_stored": 95.0,
+        "upper_turned": 90.0,
+        "upper": 95.0,
+        "optimistic": 100.0,
+        "shortage": -10.0,
+        "optimistic_shortage": -15.0
+      },
+      "limits": [
+        [
+          250.0,
+          240.0,
+          220.0,
+          200.0,
+          180.0,
+          129.8075498574717,
+          120.0,
+          95.0
+        ],
+        [
+          260.0,
+          240.0,
+          225.0,
+          210.0,
+          190.0,
+          90.0,
+          130.0,
+          100.0
+        ]
+      ],
+      "witnesses": [
+        {
+          "nm": 95.0,
+          "corner_a": [
+            22,
+            71
+          ],
+          "corner_b": [
+            22,
+            90
+          ],
+          "cell": 7,
+          "quarter": 0
+        },
+        {
+          "nm": 90.0,
+          "corner_a": [
+            22,
+            71
+          ],
+          "corner_b": [
+            22,
+            89
+          ],
+          "cell": 5,
+          "quarter": 1
+        }
+      ]
+    },
+    {
+      "row": {
+        "idx": 22,
+        "development": false,
+        "minimum": 50.0,
+        "as_stored": 60.0,
+        "best_switch": 60.0,
+        "best_simple": 60.0,
+        "best_any": 60.0,
+        "upper_stored": 60.0,
+        "upper_turned": 60.0,
+        "upper": 60.0,
+        "optimistic": 60.0,
+        "shortage": -10.0,
+        "optimistic_shortage": -10.0
+      },
+      "limits": [
+        [
+          245.0,
+          170.0,
+          115.0,
+          105.0,
+          115.0,
+          110.0,
+          98.48857801796103,
+          60.0
+        ],
+        [
+          250.0,
+          180.0,
+          110.0,
+          100.0,
+          110.0,
+          90.0,
+          60.0,
+          60.0
+        ]
+      ],
+      "witnesses": [
+        {
+          "nm": 60.0,
+          "corner_a": [
+            21,
+            74
+          ],
+          "corner_b": [
+            21,
+            86
+          ],
+          "cell": 7,
+          "quarter": 0
+        },
+        {
+          "nm": 60.0,
+          "corner_a": [
+            23,
+            74
+          ],
+          "corner_b": [
+            23,
+            86
+          ],
+          "cell": 6,
+          "quarter": 1
+        }
+      ]
+    },
+    {
+      "row": {
+        "idx": 23,
+        "development": false,
+        "minimum": 50.0,
+        "as_stored": 60.0,
+        "best_switch": 75.0,
+        "best_simple": 75.0,
+        "best_any": 80.0,
+        "upper_stored": 60.0,
+        "upper_turned": 80.0,
+        "upper": 80.0,
+        "optimistic": 85.58621384311846,
+        "shortage": -30.0,
+        "optimistic_shortage": -35.58621384311846
+      },
+      "limits": [
+        [
+          250.0,
+          195.0,
+          110.0,
+          90.0,
+          143.17821063276352,
+          105.1189802081432,
+          60.0,
+          85.58621384311846
+        ],
+        [
+          260.0,
+          200.0,
+          125.0,
+          115.0,
+          110.0,
+          90.0,
+          110.0,
+          80.0
+        ]
+      ],
+      "witnesses": [
+        {
+          "nm": 60.0,
+          "corner_a": [
+            16,
+            74
+          ],
+          "corner_b": [
+            16,
+            86
+          ],
+          "cell": 6,
+          "quarter": 0
+        },
+        {
+          "nm": 80.0,
+          "corner_a": [
+            33,
+            72
+          ],
+          "corner_b": [
+            33,
+            88
+          ],
+          "cell": 7,
+          "quarter": 1
+        }
+      ]
+    },
+    {
+      "row": {
+        "idx": 25,
+        "development": false,
+        "minimum": 100.0,
+        "as_stored": 70.0,
+        "best_switch": 80.0,
+        "best_simple": 80.0,
+        "best_any": 80.0,
+        "upper_stored": 70.0,
+        "upper_turned": 80.0,
+        "upper": 80.0,
+        "optimistic": 85.0,
+        "shortage": 20.0,
+        "optimistic_shortage": 15.0
+      },
+      "limits": [
+        [
+          260.0,
+          240.0,
+          220.0,
+          210.0,
+          190.0,
+          70.0,
+          127.47548783981962,
+          85.0
+        ],
+        [
+          260.0,
+          240.0,
+          220.0,
+          200.0,
+          190.0,
+          132.00378782444085,
+          100.0,
+          80.0
+        ]
+      ],
+      "witnesses": [
+        {
+          "nm": 70.0,
+          "corner_a": [
+            48,
+            73
+          ],
+          "corner_b": [
+            48,
+            87
+          ],
+          "cell": 5,
+          "quarter": 0
+        },
+        {
+          "nm": 80.0,
+          "corner_a": [
+            37,
+            72
+          ],
+          "corner_b": [
+            37,
+            88
+          ],
+          "cell": 7,
+          "quarter": 1
+        }
+      ]
+    },
+    {
+      "row": {
+        "idx": 26,
+        "development": false,
+        "minimum": 85.0,
+        "as_stored": 70.0,
+        "best_switch": 70.0,
+        "best_simple": 70.0,
+        "best_any": 70.0,
+        "upper_stored": 111.80339887498948,
+        "upper_turned": 60.0,
+        "upper": 111.80339887498948,
+        "optimistic": 111.80339887498948,
+        "shortage": -26.803398874989483,
+        "optimistic_shortage": -26.803398874989483
+      },
+      "limits": [
+        [
+          260.0,
+          245.0,
+          240.0,
+          230.0,
+          170.0,
+          160.0,
+          142.21462653327893,
+          111.80339887498948
+        ],
+        [
+          245.0,
+          230.0,
+          210.0,
+          200.0,
+          160.0,
+          130.0,
+          60.0,
+          60.0
+        ]
+      ],
+      "witnesses": [
+        {
+          "nm": 111.80339887498948,
+          "corner_a": [
+            25,
+            69
+          ],
+          "corner_b": [
+            21,
+            91
+          ],
+          "cell": 7,
+          "quarter": 0
+        },
+        {
+          "nm": 60.0,
+          "corner_a": [
+            24,
+            74
+          ],
+          "corner_b": [
+            24,
+            86
+          ],
+          "cell": 6,
+          "quarter": 1
+        }
+      ]
+    },
+    {
+      "row": {
+        "idx": 28,
+        "development": false,
+        "minimum": 45.0,
+        "as_stored": 60.0,
+        "best_switch": 60.0,
+        "best_simple": 60.0,
+        "best_any": 60.0,
+        "upper_stored": 60.0,
+        "upper_turned": 60.0,
+        "upper": 60.0,
+        "optimistic": 70.0,
+        "shortage": -15.0,
+        "optimistic_shortage": -25.0
+      },
+      "limits": [
+        [
+          240.0,
+          180.0,
+          115.0,
+          120.0,
+          115.0,
+          105.0,
+          60.0,
+          60.0
+        ],
+        [
+          245.0,
+          195.0,
+          110.0,
+          60.0,
+          120.0,
+          80.0,
+          105.1189802081432,
+          70.0
+        ]
+      ],
+      "witnesses": [
+        {
+          "nm": 60.0,
+          "corner_a": [
+            14,
+            74
+          ],
+          "corner_b": [
+            14,
+            86
+          ],
+          "cell": 6,
+          "quarter": 0
+        },
+        {
+          "nm": 60.0,
+          "corner_a": [
+            38,
+            74
+          ],
+          "corner_b": [
+            38,
+            86
+          ],
+          "cell": 3,
+          "quarter": 1
+        }
+      ]
+    },
+    {
+      "row": {
+        "idx": 29,
+        "development": false,
+        "minimum": 45.0,
+        "as_stored": 60.0,
+        "best_switch": 60.0,
+        "best_simple": 60.0,
+        "best_any": 60.0,
+        "upper_stored": 60.0,
+        "upper_turned": 60.0,
+        "upper": 60.0,
+        "optimistic": 87.3212459828649,
+        "shortage": -15.0,
+        "optimistic_shortage": -42.321245982864895
+      },
+      "limits": [
+        [
+          255.0,
+          210.0,
+          140.0,
+          90.0,
+          90.0,
+          100.0,
+          60.0,
+          95.0
+        ],
+        [
+          240.0,
+          190.0,
+          90.0,
+          91.2414379544733,
+          105.0,
+          95.0,
+          87.3212459828649,
+          60.0
+        ]
+      ],
+      "witnesses": [
+        {
+          "nm": 60.0,
+          "corner_a": [
+            22,
+            74
+          ],
+          "corner_b": [
+            22,
+            86
+          ],
+          "cell": 6,
+          "quarter": 0
+        },
+        {
+          "nm": 60.0,
+          "corner_a": [
+            17,
+            74
+          ],
+          "corner_b": [
+            17,
+            86
+          ],
+          "cell": 7,
+          "quarter": 1
+        }
+      ]
+    },
+    {
+      "row": {
+        "idx": 30,
+        "development": false,
+        "minimum": 70.0,
+        "as_stored": 70.0,
+        "best_switch": 70.0,
+        "best_simple": 70.0,
+        "best_any": 80.0,
+        "upper_stored": 80.0,
+        "upper_turned": 70.0,
+        "upper": 80.0,
+        "optimistic": 80.0,
+        "shortage": -10.0,
+        "optimistic_shortage": -10.0
+      },
+      "limits": [
+        [
+          250.0,
+          220.0,
+          150.0,
+          180.0,
+          135.0,
+          90.0,
+          80.0,
+          80.0
+        ],
+        [
+          250.0,
+          230.0,
+          150.0,
+          205.0,
+          140.0,
+          105.0,
+          70.0,
+          70.0
+        ]
+      ],
+      "witnesses": [
+        {
+          "nm": 80.0,
+          "corner_a": [
+            23,
+            72
+          ],
+          "corner_b": [
+            23,
+            88
+          ],
+          "cell": 6,
+          "quarter": 0
+        },
+        {
+          "nm": 70.0,
+          "corner_a": [
+            53,
+            73
+          ],
+          "corner_b": [
+            53,
+            87
+          ],
+          "cell": 6,
+          "quarter": 1
+        }
+      ]
+    },
+    {
+      "row": {
+        "idx": 31,
+        "development": false,
+        "minimum": 85.0,
+        "as_stored": 60.0,
+        "best_switch": 74.33034373659252,
+        "best_simple": 79.05694150420948,
+        "best_any": 90.0,
+        "upper_stored": 60.0,
+        "upper_turned": 90.0,
+        "upper": 90.0,
+        "optimistic": 90.0,
+        "shortage": -5.0,
+        "optimistic_shortage": -5.0
+      },
+      "limits": [
+        [
+          250.0,
+          230.0,
+          210.0,
+          190.0,
+          180.0,
+          110.0,
+          99.62429422585637,
+          60.0
+        ],
+        [
+          260.0,
+          250.0,
+          230.0,
+          220.0,
+          200.0,
+          150.0,
+          110.0,
+          90.0
+        ]
+      ],
+      "witnesses": [
+        {
+          "nm": 60.0,
+          "corner_a": [
+            31,
+            74
+          ],
+          "corner_b": [
+            31,
+            86
+          ],
+          "cell": 7,
+          "quarter": 0
+        },
+        {
+          "nm": 90.0,
+          "corner_a": [
+            31,
+            71
+          ],
+          "corner_b": [
+            31,
+            89
+          ],
+          "cell": 7,
+          "quarter": 1
+        }
+      ]
+    },
+    {
+      "row": {
+        "idx": 32,
+        "development": false,
+        "minimum": 110.0,
+        "as_stored": 90.0,
+        "best_switch": 90.0,
+        "best_simple": 90.0,
+        "best_any": 90.0,
+        "upper_stored": 90.0,
+        "upper_turned": 90.0,
+        "upper": 90.0,
+        "optimistic": 90.0,
+        "shortage": 20.0,
+        "optimistic_shortage": 20.0
+      },
+      "limits": [
+        [
+          250.0,
+          240.0,
+          215.0,
+          190.0,
+          175.0,
+          130.0,
+          110.0,
+          90.0
+        ],
+        [
+          260.0,
+          240.0,
+          220.0,
+          195.0,
+          180.0,
+          140.0,
+          130.0,
+          90.0
+        ]
+      ],
+      "witnesses": [
+        {
+          "nm": 90.0,
+          "corner_a": [
+            17,
+            71
+          ],
+          "corner_b": [
+            17,
+            89
+          ],
+          "cell": 7,
+          "quarter": 0
+        },
+        {
+          "nm": 90.0,
+          "corner_a": [
+            16,
+            71
+          ],
+          "corner_b": [
+            16,
+            89
+          ],
+          "cell": 7,
+          "quarter": 1
+        }
+      ]
+    },
+    {
+      "row": {
+        "idx": 33,
+        "development": false,
+        "minimum": 60.0,
+        "as_stored": 80.0,
+        "best_switch": 80.0,
+        "best_simple": 80.0,
+        "best_any": 90.0,
+        "upper_stored": 80.0,
+        "upper_turned": 90.0,
+        "upper": 90.0,
+        "optimistic": 90.0,
+        "shortage": -30.0,
+        "optimistic_shortage": -30.0
+      },
+      "limits": [
+        [
+          250.0,
+          230.0,
+          145.0,
+          140.0,
+          130.0,
+          120.0,
+          80.0,
+          80.0
+        ],
+        [
+          255.0,
+          230.0,
+          150.0,
+          115.0,
+          135.0,
+          120.0,
+          100.0,
+          90.0
+        ]
+      ],
+      "witnesses": [
+        {
+          "nm": 80.0,
+          "corner_a": [
+            24,
+            72
+          ],
+          "corner_b": [
+            24,
+            88
+          ],
+          "cell": 6,
+          "quarter": 0
+        },
+        {
+          "nm": 90.0,
+          "corner_a": [
+            22,
+            71
+          ],
+          "corner_b": [
+            22,
+            89
+          ],
+          "cell": 7,
+          "quarter": 1
+        }
+      ]
+    },
+    {
+      "row": {
+        "idx": 34,
+        "development": false,
+        "minimum": 60.0,
+        "as_stored": 65.0,
+        "best_switch": 65.0,
+        "best_simple": 65.0,
+        "best_any": 70.0,
+        "upper_stored": 81.39410298049853,
+        "upper_turned": 60.0,
+        "upper": 81.39410298049853,
+        "optimistic": 81.39410298049853,
+        "shortage": -21.39410298049853,
+        "optimistic_shortage": -21.39410298049853
+      },
+      "limits": [
+        [
+          255.0,
+          230.0,
+          150.0,
+          140.0,
+          150.0,
+          110.0,
+          103.07764064044152,
+          81.39410298049853
+        ],
+        [
+          260.0,
+          230.0,
+          165.0,
+          125.0,
+          155.0,
+          115.0,
+          70.0,
+          60.0
+        ]
+      ],
+      "witnesses": [
+        {
+          "nm": 81.39410298049853,
+          "corner_a": [
+            31,
+            74
+          ],
+          "corner_b": [
+            28,
+            90
+          ],
+          "cell": 7,
+          "quarter": 0
+        },
+        {
+          "nm": 60.0,
+          "corner_a": [
+            47,
+            74
+          ],
+          "corner_b": [
+            47,
+            86
+          ],
+          "cell": 7,
+          "quarter": 1
+        }
+      ]
+    },
+    {
+      "row": {
+        "idx": 35,
+        "development": false,
+        "minimum": 60.0,
+        "as_stored": 60.0,
+        "best_switch": 60.0,
+        "best_simple": 60.0,
+        "best_any": 60.0,
+        "upper_stored": 60.0,
+        "upper_turned": 60.0,
+        "upper": 60.0,
+        "optimistic": 60.0,
+        "shortage": 0.0,
+        "optimistic_shortage": 0.0
+      },
+      "limits": [
+        [
+          240.0,
+          220.0,
+          130.0,
+          170.0,
+          110.0,
+          110.0,
+          70.0,
+          60.0
+        ],
+        [
+          255.0,
+          225.0,
+          145.0,
+          167.63054614240212,
+          130.0,
+          125.0,
+          120.0,
+          60.0
+        ]
+      ],
+      "witnesses": [
+        {
+          "nm": 60.0,
+          "corner_a": [
+            21,
+            74
+          ],
+          "corner_b": [
+            21,
+            86
+          ],
+          "cell": 7,
+          "quarter": 0
+        },
+        {
+          "nm": 60.0,
+          "corner_a": [
+            32,
+            74
+          ],
+          "corner_b": [
+            32,
+            86
+          ],
+          "cell": 7,
+          "quarter": 1
+        }
+      ]
+    },
+    {
+      "row": {
+        "idx": 36,
+        "development": false,
+        "minimum": 85.0,
+        "as_stored": 60.0,
+        "best_switch": 70.178344238091,
+        "best_simple": 70.178344238091,
+        "best_any": 80.0,
+        "upper_stored": 60.0,
+        "upper_turned": 80.0,
+        "upper": 80.0,
+        "optimistic": 80.0,
+        "shortage": 5.0,
+        "optimistic_shortage": 5.0
+      },
+      "limits": [
+        [
+          260.0,
+          230.0,
+          220.0,
+          200.0,
+          160.0,
+          100.0,
+          60.0,
+          80.0
+        ],
+        [
+          260.0,
+          250.0,
+          235.0,
+          220.0,
+          190.26297590440447,
+          145.7737973711325,
+          90.13878188659973,
+          80.0
+        ]
+      ],
+      "witnesses": [
+        {
+          "nm": 60.0,
+          "corner_a": [
+            51,
+            74
+          ],
+          "corner_b": [
+            51,
+            86
+          ],
+          "cell": 6,
+          "quarter": 0
+        },
+        {
+          "nm": 80.0,
+          "corner_a": [
+            28,
+            72
+          ],
+          "corner_b": [
+            28,
+            88
+          ],
+          "cell": 7,
+          "quarter": 1
+        }
+      ]
+    },
+    {
+      "row": {
+        "idx": 37,
+        "development": false,
+        "minimum": 60.0,
+        "as_stored": 65.0,
+        "best_switch": 65.0,
+        "best_simple": 65.0,
+        "best_any": 70.0,
+        "upper_stored": 75.0,
+        "upper_turned": 60.0,
+        "upper": 75.0,
+        "optimistic": 75.0,
+        "shortage": -15.0,
+        "optimistic_shortage": -15.0
+      },
+      "limits": [
+        [
+          250.0,
+          235.0,
+          150.0,
+          140.0,
+          130.0,
+          120.0,
+          90.0,
+          75.0
+        ],
+        [
+          250.0,
+          230.0,
+          145.0,
+          120.0,
+          130.0,
+          120.0,
+          60.0,
+          70.0
+        ]
+      ],
+      "witnesses": [
+        {
+          "nm": 75.0,
+          "corner_a": [
+            20,
+            72
+          ],
+          "corner_b": [
+            20,
+            87
+          ],
+          "cell": 7,
+          "quarter": 0
+        },
+        {
+          "nm": 60.0,
+          "corner_a": [
+            51,
+            74
+          ],
+          "corner_b": [
+            51,
+            86
+          ],
+          "cell": 6,
+          "quarter": 1
+        }
+      ]
+    },
+    {
+      "row": {
+        "idx": 38,
+        "development": false,
+        "minimum": 50.0,
+        "as_stored": 75.0,
+        "best_switch": 75.0,
+        "best_simple": 75.0,
+        "best_any": 75.0,
+        "upper_stored": 75.0,
+        "upper_turned": 60.0,
+        "upper": 75.0,
+        "optimistic": 75.0,
+        "shortage": -25.0,
+        "optimistic_shortage": -25.0
+      },
+      "limits": [
+        [
+          245.0,
+          180.0,
+          110.0,
+          125.0,
+          120.0,
+          105.0,
+          105.1189802081432,
+          75.0
+        ],
+        [
+          240.0,
+          170.0,
+          115.0,
+          70.0,
+          120.0,
+          100.0,
+          70.0,
+          60.0
+        ]
+      ],
+      "witnesses": [
+        {
+          "nm": 75.0,
+          "corner_a": [
+            17,
+            72
+          ],
+          "corner_b": [
+            17,
+            87
+          ],
+          "cell": 7,
+          "quarter": 0
+        },
+        {
+          "nm": 60.0,
+          "corner_a": [
+            54,
+            74
+          ],
+          "corner_b": [
+            54,
+            86
+          ],
+          "cell": 7,
+          "quarter": 1
+        }
+      ]
+    },
+    {
+      "row": {
+        "idx": 39,
+        "development": false,
+        "minimum": 50.0,
+        "as_stored": 65.0,
+        "best_switch": 65.0,
+        "best_simple": 65.0,
+        "best_any": 65.0,
+        "upper_stored": 65.0,
+        "upper_turned": 60.0,
+        "upper": 65.0,
+        "optimistic": 70.0,
+        "shortage": -15.0,
+        "optimistic_shortage": -20.0
+      },
+      "limits": [
+        [
+          250.0,
+          190.0,
+          125.0,
+          120.0,
+          115.0,
+          100.0,
+          100.62305898749054,
+          65.0
+        ],
+        [
+          255.0,
+          195.0,
+          120.0,
+          100.0,
+          100.0,
+          105.0,
+          60.0,
+          70.0
+        ]
+      ],
+      "witnesses": [
+        {
+          "nm": 65.0,
+          "corner_a": [
+            22,
+            73
+          ],
+          "corner_b": [
+            22,
+            86
+          ],
+          "cell": 7,
+          "quarter": 0
+        },
+        {
+          "nm": 60.0,
+          "corner_a": [
+            57,
+            74
+          ],
+          "corner_b": [
+            57,
+            86
+          ],
+          "cell": 6,
+          "quarter": 1
+        }
+      ]
+    },
+    {
+      "row": {
+        "idx": 40,
+        "development": false,
+        "minimum": 105.0,
+        "as_stored": 60.0,
+        "best_switch": 60.0,
+        "best_simple": 70.0,
+        "best_any": 70.0,
+        "upper_stored": 70.0,
+        "upper_turned": 60.0,
+        "upper": 70.0,
+        "optimistic": 70.0,
+        "shortage": 35.0,
+        "optimistic_shortage": 35.0
+      },
+      "limits": [
+        [
+          250.0,
+          240.0,
+          220.0,
+          200.0,
+          195.0,
+          80.0,
+          80.0,
+          70.0
+        ],
+        [
+          250.0,
+          220.0,
+          200.0,
+          175.0,
+          160.0,
+          103.07764064044152,
+          91.2414379544733,
+          60.0
+        ]
+      ],
+      "witnesses": [
+        {
+          "nm": 70.0,
+          "corner_a": [
+            25,
+            73
+          ],
+          "corner_b": [
+            25,
+            87
+          ],
+          "cell": 7,
+          "quarter": 0
+        },
+        {
+          "nm": 60.0,
+          "corner_a": [
+            17,
+            74
+          ],
+          "corner_b": [
+            17,
+            86
+          ],
+          "cell": 7,
+          "quarter": 1
+        }
+      ]
+    },
+    {
+      "row": {
+        "idx": 41,
+        "development": false,
+        "minimum": 50.0,
+        "as_stored": 60.0,
+        "best_switch": 65.0,
+        "best_simple": 70.0,
+        "best_any": 70.0,
+        "upper_stored": 60.0,
+        "upper_turned": 70.0,
+        "upper": 70.0,
+        "optimistic": 90.0,
+        "shortage": -20.0,
+        "optimistic_shortage": -40.0
+      },
+      "limits": [
+        [
+          250.0,
+          200.0,
+          110.0,
+          80.0,
+          115.0,
+          115.0,
+          60.0,
+          90.0
+        ],
+        [
+          245.0,
+          200.0,
+          125.0,
+          135.83077707206124,
+          110.0,
+          80.0,
+          109.65856099730655,
+          70.0
+        ]
+      ],
+      "witnesses": [
+        {
+          "nm": 60.0,
+          "corner_a": [
+            14,
+            74
+          ],
+          "corner_b": [
+            14,
+            86
+          ],
+          "cell": 6,
+          "quarter": 0
+        },
+        {
+          "nm": 70.0,
+          "corner_a": [
+            18,
+            73
+          ],
+          "corner_b": [
+            18,
+            87
+          ],
+          "cell": 7,
+          "quarter": 1
+        }
+      ]
+    }
+  ]
+}

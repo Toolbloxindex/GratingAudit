@@ -1,0 +1,5 @@
+# O2b resource decision
+
+20 December 2026, 21:46 UTC. The short probe on the revised, time-windowed solver cost 15.42 CPU seconds for 1.5 µm/c, equivalent to 771.09 CPU seconds per full case. The first 600-second resource gate stopped before any of the four 10 nm grating cases. With one CPU thread, serial runs and measured memory below 300 MB on the short allocation, I reserve up to 900 CPU seconds per full 10 nm case and 3,600 CPU seconds across those four. The director was notified in advance. The existing ceiling of 1.8 GB continues to apply. Keep the 0.50 µm absorbing layers so the two grids and the analytic reference checks are physically matched. Changing their thickness to accelerate the simulation would require another validation round. Do not change any field settings, signal acceptance criteria or early stopping rules.
+
+Use the reviewed runner to apply this single amended timing gate. The original source and failed timing record stay intact. The fine case with the greatest observed drift on the coarse grid still runs first. Do not interpret a stopped experiment as confirming the selected contrast.

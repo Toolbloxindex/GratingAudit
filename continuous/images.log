@@ -1,0 +1,12 @@
+Imageruler 0.3.0 NumPy 2.5.5 OpenCV 5.1.0
+as stored squared intercell gap 196 gap in nm 70.0
+  periodic image width and spacing in nm [85, 75]
+tie A squared intercell gap 200 gap in nm 70.710678
+  periodic image width and spacing in nm [85, 80]
+tie B squared intercell gap 200 gap in nm 70.710678
+  periodic image width and spacing in nm [85, 75]
+swap 5 and 6 squared intercell gap 361 gap in nm 95.0
+  periodic image width and spacing in nm [85, 95]
+swap 1 and 6 squared intercell gap 500 gap in nm 111.803399
+  periodic image width and spacing in nm [85, 105]
+PASS

@@ -1,0 +1,13 @@
+{
+  "when": "2026-12-20T22:07:42.423777+00:00",
+  "files": {
+    "runs/Optics/O5.md": "c2d046d8a49c444ee7dc22c3c99f1756e65d645bb030cd05688ec819d6ebc092",
+    "optics/o5.py": "4aafddec6a5a56e676bac3bf6810840ca8e61564d5f4b2131e7f7b7a439fa653",
+    "optics/benchmark.py": "5577805f4ac24652f171a7560a5b570f4da7d17177ad0d47fe9b1ee363385e28",
+    "optics/data.py": "cb5304be0a83af249d3a86ee1a353f4c1180a08936016bf081d71a4fa070dbc7",
+    "optics/o1.py": "5599735a3560d892a505350cb67ec0b2b520e1d7271f597679774c803cdb1d54",
+    "optics/o0.py": "09c0fecc7bc6b570be980e1ae229d8f0e606d07dfc5a373c5ad48a1310d467e8",
+    "runs/Optics/O1_score.json": "5b4f255af49d996baba00b644f843282ef38d14250c383bffa2749a906f8acf2",
+    "cache/optics/tio2.csv": "1936828b81e4b26fae09b91fbb20f9db8f78248bf9095f2a7652420e765f5d82"
+  }
+}

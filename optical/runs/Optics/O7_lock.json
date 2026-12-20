@@ -1,0 +1,13 @@
+{
+  "when": "2026-12-20T22:48:52.921613+00:00",
+  "files": {
+    "runs/Optics/O7.md": "773483d4e0c4de1b12ba427161dd3bd6d9e2bcbb87cf1dfb03ca1c5879813d00",
+    "optics/o7.py": "d53d6efca578e4d63413f55ce862c59e2e0ad58ad2c947fb05a5d8476c400a6c",
+    "optics/motion.py": "f9b247e61105397c8eea713713af374e66e62107c03264f21b34043f83af22a4",
+    "optics/phase.py": "4aed36c6011db786630e81d4a1b19fadd3530ceda6b850d151faf56907533730",
+    "optics/benchmark.py": "5577805f4ac24652f171a7560a5b570f4da7d17177ad0d47fe9b1ee363385e28",
+    "optics/o0.py": "09c0fecc7bc6b570be980e1ae229d8f0e606d07dfc5a373c5ad48a1310d467e8",
+    "optics/data.py": "cb5304be0a83af249d3a86ee1a353f4c1180a08936016bf081d71a4fa070dbc7",
+    "optics/place.py": "cc837548159c4c3ce578979d7264113b78844735ea4cfe0bde7947ba4f22a3b7"
+  }
+}

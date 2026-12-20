@@ -1,0 +1,7 @@
+# O3e. Supplied target metadata
+
+20 December 2026, 22:44 UTC. A separate reviewer identified per-solution metadata that can override the default 12-pixel targets. This additional source-specific audit is exploratory. Preserve all original 33-mask and 14-mask subgroup results. Read the 42 pinned public JSONs without modifying them or their geometry cache. Require the exact SHA-256 and length recorded in Public-artifacts.csv. Retain only the design name, supplied width and spacing targets, periodic flags, shape, grid properties, symmetry and frame checks. Separate transfer budget 13 MB with one request per source. Never execute a public source artifact.
+
+Check how the source stores the per-design targets, where its component and optimizer use them, and how the evaluation implementation measures actual widths and spaces. Compare supplied targets to actual measured local dimensions separately from the hypothetical periodic assemblies and independent maximum direct gaps. Preserve the 30 nm guards. The direct bound concerns only the separation of different cells. It cannot certify internal features. A source using a local non-periodic target does not assert that every assembled configuration will meet it. Do not frame this as a score implementation issue.
+
+For the six fractional designs, read metadata but preserve their original exclusion from strict geometric manipulations. If computing a local numerical sensitivity, apply only the threshold in the official evaluation source and do not round fractional designs into the exact-geometry experiment.

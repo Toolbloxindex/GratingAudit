@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; worker-src blob:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>How much room can a mask leave?</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#172e3b;--muted:#526773;--teal:#086f62;--red:#aa412f;--blue:#233f55;--wash:#eaf4ef;--border:#d8dfdf;--paper:#fff;--soft:#f4f6f5;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+body{margin:0;color:var(--ink);background:#f5f6f3;font:16px/1.48 'Segoe UI',Inter,Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums}
+button,select{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--teal);text-underline-offset:3px}
+a:hover{color:var(--ink)}
+button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #d39233;outline-offset:3px}
+button{border:none;background:none;padding:0}
+#frame{max-width:1180px;padding:0 40px;margin:auto}
+header,footer,.head,.toolbar,.seg,.legend,.brand,.controls,.source,.chartkey,.choices,.auditline,.facts{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.head,.toolbar,.source{justify-content:space-between}
+header{height:74px;border-bottom:1px solid var(--border)}
+.brand{font:600 12px var(--mono);letter-spacing:.105em;text-transform:uppercase}
+.language button{min-width:36px}
+.hero{padding:32px 0 27px;max-width:930px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(34px,4.7vw,59px);line-height:1.04;letter-spacing:-.045em;font-weight:650;text-wrap:balance}
+.hero p{margin-top:13px;font-size:clamp(16px,1.9vw,19px);color:var(--muted);max-width:870px;line-height:1.48}
+h2{font-size:clamp(20px,2.4vw,25px);font-weight:640;line-height:1.15;letter-spacing:-.027em}
+h3{font-size:19px;line-height:1.22;font-weight:600;letter-spacing:-.02em}
+.small,.help,small,footer,summary{font-size:13px;color:var(--muted);line-height:1.45}
+.help{margin-top:8px;max-width:900px}
+.eyebrow,.tag,.mono,.vlabel,.delta,.range,th{font:600 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.eyebrow{display:block;color:var(--teal);margin-bottom:7px}
+.tag{color:var(--teal);background:var(--wash);padding:4px 8px;border-radius:4px}
+.card{background:var(--paper);border:1px solid var(--border);border-radius:16px;margin-bottom:16px;padding:24px 28px}
+.seg{gap:2px;background:#edf0ef;border-radius:9px;padding:3px;width:fit-content}
+.seg button{font-weight:600;font-size:13px;line-height:1.4;padding:8px 13px;border-radius:6px;color:#425962;transition:background .12s}
+.seg button:hover,.chip:hover{background:#e2e8e7}
+.seg button[aria-pressed=true]{color:white;background:var(--ink)}
+.seg.rotate button[data-id="1"][aria-pressed=true]{background:var(--teal)}
+.seg.language button{padding:5px 8px;font-size:12px}
+.fig{margin:15px 0 10px;border-radius:10px;overflow:hidden;background:var(--soft)}
+.fig svg{display:block;width:100%;height:auto}
+.fig .shape{fill:currentColor;fill-rule:evenodd}
+.facts{justify-content:space-between;align-items:flex-start;margin:15px 0 4px;gap:16px}
+.fact{min-width:115px;flex:1}
+.fact b{display:block;letter-spacing:-.02em;font-size:23px;font-weight:620;line-height:1.2}
+.fact span{font-size:13px;color:var(--muted)}
+.fact .focus{color:var(--red)}
+.toolbar{margin-top:16px;padding:12px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);gap:10px}
+.controls{gap:16px;flex:1}
+label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+select{font-size:13px;font-weight:600;color:var(--ink);border:1px solid var(--border);border-radius:7px;background:white;padding:7px 8px}
+.grid{display:grid;grid-template-columns:1.27fr 1fr;gap:26px;margin-top:18px;align-items:start}
+.legend,.chartkey{font-size:12px;color:var(--muted);gap:18px}
+.legend span,.chartkey span{display:inline-flex;align-items:center;gap:6px}
+.mark{display:inline-block;width:11px;height:11px;border-radius:2px}
+.mark.start,.fill.start{background:var(--blue)}
+.mark.rot,.fill.rot{background:var(--teal)}
+.mark.eq{width:3px;height:13px;background:#99690b;border-radius:0}
+.wave{display:grid;grid-template-columns:74px minmax(94px,1fr) 64px;gap:9px;align-items:center;width:100%;margin-top:8px;padding:12px 8px;border-radius:9px;border:1px solid transparent;text-align:left;background:#fff}
+.wave:hover{background:#f5f7f6}
+.wave[aria-pressed=true]{background:#f5f8f6;border:1px solid #c6dad0}
+.wave label{font-size:13px;justify-content:flex-start;pointer-events:none;color:var(--ink);font-weight:600}
+.swatch{width:10px;height:10px;border-radius:50%;display:inline-block;flex-shrink:0}
+.bars{display:grid;gap:9px;position:relative}
+.track{height:14px;border-radius:3px;background:#e6ebeb;position:relative}
+.fill{display:block;height:100%;border-radius:3px}
+.val{position:absolute;top:-2px;right:4px;color:#fff;font:600 12px/18px var(--mono);text-shadow:0 0 2px #122d30}
+.local{position:absolute;width:2px;top:-3px;bottom:-3px;background:#b98922;box-shadow:0 0 0 1px #fff}
+.delta{font-size:13px;letter-spacing:0;text-align:right;text-transform:none}
+.up{color:var(--teal)}
+.down{color:var(--red)}
+.range{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin:6px 81px 0 91px}
+.split{padding:19px 21px;border-radius:11px;background:#f1f5f3;min-height:250px}
+.split .number{font-size:clamp(34px,3.8vw,48px);font-weight:650;line-height:1.16;letter-spacing:-.045em;margin-top:5px}
+.energy{display:flex;height:23px;border-radius:5px;overflow:hidden;margin:16px 0 12px;gap:1px}
+.pair{display:flex;justify-content:space-between;font-size:13px;margin:8px 0;gap:10px}
+.pair b{font:600 13px/1.55 var(--mono)}
+.pair span{display:flex;align-items:center;gap:8px}
+.tip{font-size:14px;line-height:1.48;color:var(--ink);padding:12px 14px;background:#f7f5eb;border-left:3px solid #d0ad5d;margin-top:16px}
+.compare{margin-top:16px;padding-top:14px;border-top:1px solid var(--border);font-size:14px}
+details{margin-top:16px;border-top:1px solid var(--border);padding-top:13px}
+summary{cursor:pointer;color:var(--ink);font-size:14px;font-weight:600}
+details p{font-size:14px;line-height:1.55;margin-top:11px}
+.table{max-width:100%;overflow:auto}
+table{width:100%;border-spacing:0;border-collapse:collapse;margin:12px 0;font-size:13px;white-space:nowrap}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid #e7ecec;vertical-align:bottom}
+th:first-child,td:first-child{text-align:left}
+th{font-size:10px;color:var(--muted)}
+tbody tr:hover{background:#f6faf8}
+.auditline{margin:16px 0 12px;gap:8px}
+.auditline .cell{flex:1;border-radius:5px;font:600 12px/34px var(--mono);text-align:center;min-width:31px}
+.warn{background:#f8e6e2;color:#933620}
+.neutral{background:#e6edeb;color:#40575d}
+.source{margin:16px 0 0;justify-content:flex-start;font-size:13px;gap:16px}
+code,pre{font:12px/1.45 var(--mono);overflow-wrap:anywhere;white-space:pre-wrap}
+footer{align-items:flex-start;border-top:1px solid var(--border);padding:15px 0 30px}
+footer>span{max-width:720px}
+footer details{margin:0;padding:0;border:0;max-width:100%}
+footer summary{font-weight:500;font-size:13px}
+footer pre{max-width:760px}
+@media (max-width:840px){#frame{padding:0 20px}.card{padding:20px}.grid{grid-template-columns:1fr;gap:16px}.split{min-height:0}.toolbar{align-items:flex-start}.controls{flex-basis:100%}.auditline{display:grid;grid-template-columns:repeat(7,1fr)}}
+@media (max-width:540px){#frame{padding:0 12px}header{height:60px}.brand{font-size:10px;gap:8px;letter-spacing:.05em}.brand svg{width:29px}.hero{padding:22px 4px}.card{padding:16px 13px;border-radius:12px}.seg button{font-size:12px;padding:8px}.fact{min-width:40%}.fact b{font-size:20px}.wave{grid-template-columns:63px 1fr 54px;gap:6px;padding:10px 4px}.wave label,.delta{font-size:11px}.range{margin-left:73px;margin-right:64px}.val{font-size:10px}.legend{gap:10px}.controls{gap:8px}.controls label{flex:1;align-items:flex-start;flex-direction:column}.controls select{width:100%}.fig{margin:12px -4px 8px}.source{gap:8px 14px}.split{padding:16px}.small,.help{font-size:12px}}
+@media print{body{background:white}#frame{padding:0 8px}.card{break-inside:avoid}.language{display:none}.seg,button,.energy,.track,.mark,.cell{-webkit-print-color-adjust:exact;print-color-adjust:exact}a{text-decoration:none}footer{padding-bottom:0}}
+.wave .wname{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:600;font-size:13px}
+.bars{margin-right:51px}
+.val{left:calc(100% + 6px);right:auto;color:var(--ink);text-shadow:none}
+.range{margin-right:132px}
+@media (max-width:540px){.wave .wname{font-size:11px;gap:4px}.range{margin-right:108px}.bars{margin-right:44px}.val{left:calc(100% + 4px)}.swatch{width:7px;height:7px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.track{display:block}
+
+.hero{padding:26px 0}
+h1{font-size:clamp(34px,4vw,48px)}
+.primary,.light{font-size:14px;font-weight:600;line-height:1.3;border-radius:8px;padding:11px 15px}
+.primary{color:white;background:var(--teal)}
+.primary:hover{background:#005e53}
+.light{color:var(--ink);border:1px solid var(--border);background:white}
+.light:hover{background:var(--soft)}
+.scenes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0 12px}
+.pick{border:1px solid var(--border);border-radius:11px;text-align:left;background:#f7f8f6;padding:14px;color:var(--ink)}
+.pick span{display:block;font-size:13px;font-weight:600}
+.pick b{display:block;font-size:clamp(19px,2.1vw,28px);font-weight:620;letter-spacing:-.03em}
+.pick[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+.pick[aria-pressed=true][data-id="2"]{background:var(--teal);border-color:var(--teal)}
+.pick:hover{border-color:var(--teal)}
+.card>.toolbar{border-bottom:0}
+.min{display:flex;align-items:center;gap:14px}
+.min input{font:600 16px var(--mono);border:1px solid #bdc8c9;width:84px;border-radius:6px;padding:6px 5px;text-align:right}
+.grating{display:block;width:100%;margin:16px 0 12px;background:var(--soft);border-radius:12px}
+.where{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:center;min-height:180px}
+.closeup{display:flex;align-items:center;gap:17px}
+.zoom{display:block;width:152px;height:152px;border-radius:12px;border:1px solid var(--border);background:#f4f6f5;flex-shrink:0}
+.result{font-size:17px;font-weight:600;max-width:570px}
+.proof{padding:14px 18px;border-radius:10px;background:var(--wash);font-size:14px}
+.proof.no{background:#f8eae6}
+.proof b{display:block;margin-bottom:3px}
+#msg{color:var(--red)}
+.moves{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;font-family:var(--mono);margin-top:16px}
+.move{border-radius:7px;background:var(--soft);padding:10px 4px;display:grid;grid-gap:4px;text-align:center;align-content:center;font-size:13px}
+.move span{color:var(--teal);font-size:11px;font-weight:600}
+.move strong{font-size:16px}
+.label{padding:2px 6px;border-radius:4px;background:#e8f2f0}
+#busy{display:flex;gap:12px;align-items:center;min-height:120px}
+@media (max-width:900px){.where{grid-template-columns:1fr;gap:12px}.scenes{grid-template-columns:repeat(2,1fr)}.moves{grid-template-columns:repeat(4,1fr)}.zoom{width:128px;height:128px}}
+@media (max-width:540px){.pick{padding:10px}.pick span{font-size:11px}.primary,.light{font-size:13px}.closeup{gap:10px}.zoom{width:96px;height:96px}.closeup h3{font-size:16px}.result{font-size:15px}.move{font-size:11px}.move strong{font-size:14px}.moves{gap:4px}.scenes{gap:7px}.min{gap:6px}.min input{width:74px}.grating{margin:8px 0}.card>.toolbar{gap:6px}.proof{padding:12px}.help{font-size:13px}}
+@media print{.pick{-webkit-print-color-adjust:exact;print-color-adjust:exact}.primary,.light{display:none}}
+</style>
+</head>
+<body>
+<div id="frame">
+<header><div class="brand"><svg viewBox="0 0 42 32" width="42" height="32" aria-hidden="true"><path d="M2 28V4m8 24V4m8 24V4m8 24V4" stroke="currentColor" stroke-width="4"/><path d="M34 28V4" stroke="#087e73" stroke-width="8"/></svg><span id="brand"></span></div><div class="seg language" role="group" aria-label="Language · Idioma"><button data-op="lang" data-id="0">EN</button><button data-op="lang" data-id="1">ES</button></div></header>
+<noscript>JavaScript is required for this local solver. Este cálculo local requiere JavaScript.</noscript>
+<main id="panel"></main>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<footer id="foot"></footer>
+</div>
+<script id="engine">/* Exact spacing of a periodic eight-cell row on a 5 nm lattice.
+   This independent JavaScript implementation uses integer squared distances.
+   No network, external code or optical field approximation is required. */
+const GapEngine=(()=>{
+'use strict';
+const P=80, N=8, F=6, INF=1e6;
+const assert=(ok,code)=>{if(!ok)throw new Error(code)};
+const index=(x,y)=>x*P+y;
+const same=(a,b)=>a.length===b.length&&a.every((e,j)=>e===b[j]);
+const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+const atZero=(a,b)=>Math.max(a,Math.min(b,0));
+const steps=(a,b)=>range(a,b).sort((x,y)=>Math.abs(x)-Math.abs(y)||x-y);
+const squared=(x,y)=>x*x+y*y;
+
+// Samples are synthetic. All dimensions below are integer pixels.
+function example(id){
+ const widths=id===0?[44,42,42,62,46,54,40,44]:[21,26,32,35,39,46,57,68];
+ const heights=id===0?[38,36,37,42,47,38,44,40]:[21,26,32,40,48,54,60,68];
+ return widths.map((w,i)=>{
+   const h=heights[i], c=new Uint8Array(P*P);
+   const x0=id===0?(i%2===0?P-F-w:F):Math.floor((P-w)/2);
+   const y0=Math.floor((P-h)/2);
+   for(let x=0;x<w;x++)for(let y=0;y<h;y++){
+     const a=Math.max(0,Math.abs(x+.5-w/2)-w/2+6);
+     const b=Math.max(0,Math.abs(y+.5-h/2)-h/2+6);
+     const keep=id===0?squared(a,b)<=36:squared((2*x+1)/w-1,(2*y+1)/h-1)<=1;
+     if(keep)c[index(x+x0,y+y0)]=1;
+   }
+   return c;
+ });
+}
+function record(text){
+ assert(typeof text==='string'&&text.length<=1000000,'size');
+ const doc=JSON.parse(text);
+ let cells;
+ if(Array.isArray(doc?.cells)){
+   assert(doc.cells.length===N,'shape');
+   if(doc.pixel_nm!==undefined)assert(doc.pixel_nm===5,'units');
+   if(doc.pitch_nm!==undefined)assert(doc.pitch_nm===400,'units');
+   cells=doc.cells.map(a=>{
+     assert(Array.isArray(a)&&a.length===P,'shape');
+     const c=new Uint8Array(P*P);
+     for(let x=0;x<P;x++){
+       assert(Array.isArray(a[x])&&a[x].length===P,'shape');
+       for(let y=0;y<P;y++){
+         const v=a[x][y];assert(v===0||v===1||v===true||v===false,'binary');
+         c[index(x,y)]=Number(v);
+       }
+     }
+     return c;
+   });
+ }else{
+   const a=doc?.density?.[1]?.array?.[1];
+   assert(Array.isArray(a?.shape)&&same(a.shape,[8,80,80]),'shape');
+   const bytes=a.dtype==='float32'?4:a.dtype==='float64'?8:0;
+   assert(bytes!==0&&typeof a.bytes==='string','encoding');
+   const octets=Uint8Array.from(atob(a.bytes),t=>t.charCodeAt(0));
+   assert(octets.length===N*P*P*bytes,'shape');
+   const data=new DataView(octets.buffer,octets.byteOffset,octets.byteLength);
+   cells=range(0,N-1).map(j=>{
+     const c=new Uint8Array(P*P);
+     for(let i=0;i<c.length;i++){
+       const k=(j*P*P+i)*bytes;
+       const v=bytes===4?data.getFloat32(k,true):data.getFloat64(k,true);
+       assert(v===0||v===1,'binary');
+       c[i]=v;
+     }
+     return c;
+   });
+ }
+ cells.forEach(shadow);
+ const s=Array.isArray(doc?.cells)?null:doc?.density?.[1]?.minimum_spacing;
+ const target_nm=Number.isInteger(s)&&s>0&&s<=P?5*s:null;
+ return {cells,target_nm};
+}
+function parse(text){return record(text).cells;}
+function orient(cells,index){
+ assert(Number.isInteger(index)&&index>=0&&index<128,'orientation');
+ return cells.map((v,i)=>rotate(v,(index>>i)&1));
+}
+function moves(plan,index){
+ assert(Number.isInteger(index)&&index>=0&&index<128,'orientation');
+ return plan.map(([q,x,y],i)=>[(q+((index>>i)&1))%4,x,y]);
+}
+function rotate(c,q){
+ let m=c;
+ for(let k=0;k<q;k++){
+   const u=new Uint8Array(P*P);
+   for(let x=0;x<P;x++)for(let y=0;y<P;y++)u[index(P-1-y,x)]=m[index(x,y)];
+   m=u;
+ }
+ return m;
+}
+function place(c,plan){
+ const a=rotate(c,plan[0]),b=new Uint8Array(P*P);
+ for(let x=0;x<P;x++)for(let y=0;y<P;y++)if(a[index(x,y)]){
+   const u=x+plan[1],v=y+plan[2];
+   assert(u>=F&&u<P-F&&v>=F&&v<P-F,'guard');
+   b[index(u,v)]=1;
+ }
+ return b;
+}
+function shadow(c){
+ assert(c.length===P*P,'shape');
+ let xmin=P,xmax=0,ymin=P,ymax=0,pixels=0;
+ const left=new Int16Array(P).fill(1000),right=new Int16Array(P).fill(-1000);
+ const bottom=new Int16Array(P).fill(1000),top=new Int16Array(P).fill(-1000);
+ for(let x=0;x<P;x++)for(let y=0;y<P;y++){
+   const v=c[index(x,y)];
+   assert(v===0||v===1,'binary');
+   if(v===0)continue;
+   assert(x>=F&&x<P-F&&y>=F&&y<P-F,'guard');
+   xmin=Math.min(xmin,x);xmax=Math.max(xmax,x);
+   ymin=Math.min(ymin,y);ymax=Math.max(ymax,y);pixels++;
+   for(let k=0;k<=1;k++){
+     left[y+k]=Math.min(left[y+k],x);right[y+k]=Math.max(right[y+k],x+1);
+     bottom[x+k]=Math.min(bottom[x+k],y);top[x+k]=Math.max(top[x+k],y+1);
+   }
+ }
+ assert(pixels>0,'empty');
+ let vert={d2:INF};
+ for(let i=xmin;i<=xmax+1;i++)for(let j=xmin;j<=xmax+1;j++){
+   const d=squared(i-j,P+bottom[j]-top[i]);
+   if(d<vert.d2)vert={d2:d,a:[i,top[i]],b:[j,P+bottom[j]],repeat:[0,P]};
+ }
+ return {pixels,left,right,vert,lx:F-xmin,hx:P-F-1-xmax,ly:F-ymin,hy:P-F-1-ymax};
+}
+function measure(cells){
+ assert(cells.length===N,'shape');
+ const shape=cells.map(shadow);
+ let witness={d2:INF};
+ for(let i=0;i<N;i++){
+   const j=(i+1)%N, a=shape[i], b=shape[j];
+   if(a.vert.d2<witness.d2)witness={...a.vert,i,j:i};
+   for(let y=0;y<P;y++)if(a.right[y]>=0)for(let v=0;v<P;v++)if(b.left[v]<P){
+     const dy=(v-y+P+P/2)%P-P/2;
+     const d=squared(P+b.left[v]-a.right[y],dy);
+     if(d<witness.d2)witness={d2:d,i,j,a:[a.right[y],y],b:[P+b.left[v],y+dy],repeat:[P,y+dy-v]};
+   }
+ }
+ return witness;
+}
+function possibilities(cell,turns){
+ const variants=[],states=[];
+ for(const q of turns){
+   const m=rotate(cell,q);
+   if(variants.some(s=>same(s.m,m)))continue;
+   const o=variants.length,h=shadow(m);
+   variants.push({q,m,h});
+   for(const y of steps(h.ly,h.hy))states.push({q,y,o,lo:h.lx,hi:h.hx,cap:h.vert.d2});
+ }
+ const count=states.reduce((total,x)=>total+x.hi-x.lo+1,0);
+ return {variants,states,count,cap:Math.max(...variants.map(x=>x.h.vert.d2))};
+}
+// At a fixed vertical difference only the rightmost and leftmost corners can
+// minimize the gap. Spans are relative to the cells before their translations.
+function edgeSpans(A,B){
+ return A.variants.map(a=>B.variants.map(b=>{
+   const span=new Int16Array(P).fill(-1000);
+   for(let y=0;y<P;y++)if(a.h.right[y]>=0)for(let v=0;v<P;v++)if(b.h.left[v]<P){
+     const d=(y-v+P)%P;
+     span[d]=Math.max(span[d],a.h.right[y]-b.h.left[v]);
+   }
+   return span;
+ }));
+}
+function jump(span,t){
+ const values=new Int16Array(P);
+ for(let d=0;d<P;d++){
+   const w=Math.min(d,P-d);
+   values[d]=w*w>=t?-1000:Math.ceil(Math.sqrt(t-w*w));
+ }
+ return span.map(row=>row.map(s=>{
+   const r=new Int16Array(P);
+   for(let offset=0;offset<P;offset++){
+     let bound=-P;
+     for(let d=0;d<P;d++)bound=Math.max(bound,s[d]+values[(d-offset+P)%P]-P);
+     r[offset]=bound;
+   }
+   return r;
+ }));
+}
+const difference=(table,u,v)=>table[u.o][v.o][(v.y-u.y+P)%P];
+function applyPlan(cells,plan){
+ const moved=cells.map((c,i)=>place(c,plan[i]));
+ const witness=measure(moved);
+ return {plan,witness,gap2:witness.d2};
+}
+function cost(plan){
+ return plan.reduce((v,[q,x,y])=>v+10*(Math.abs(x)+Math.abs(y))+Math.min(q,4-q),0);
+}
+function pick(a,b){return a.gap2>b.gap2||a.gap2===b.gap2&&cost(a.plan)<=cost(b.plan)?a:b;}
+function optimize(cells,turns,incumbent){
+ let rows=cells.map(c=>possibilities(c,turns));
+ const cap=Math.min(...rows.map(s=>s.cap));
+ if(incumbent.gap2===cap)return {...incumbent,cap,probes:0};
+ assert(incumbent.gap2<cap,'invariant');
+ let start=0,probes=0;
+ for(let i=1;i<N;i++)if(rows[i].count<rows[start].count)start=i;
+ rows=rows.slice(start).concat(rows.slice(0,start));
+ const spans=rows.map((r,i)=>edgeSpans(r,rows[(i+1)%N]));
+ function solve(t){
+   probes++;
+   const states=rows.map(r=>r.states.filter(v=>v.cap>=t));
+   if(states.some(s=>!s.length))return null;
+   const table=spans.map(s=>jump(s,t));
+   const rise=states.map((row,i)=>{
+      const next=states[(i+1)%N];
+      return next.map(v=>Int16Array.from(row,u=>difference(table[i],u,v)));
+   });
+   // Anchor one complete starting placement. For any state (angle and y)
+   // each legal x greater than the least feasible value only tightens all
+   // constraints on the next cell. Thus one predecessor per state suffices.
+   for(let a=0;a<states[0].length;a++)for(const firstX of steps(states[0][a].lo,states[0][a].hi)){
+     let prev=new Int32Array(states[0].length).fill(INF);
+     prev[a]=firstX;
+     const traces=[];
+     for(let i=1;i<N;i++){
+       const dest=states[i],next=new Int32Array(dest.length).fill(INF);
+       const pred=new Int16Array(dest.length);
+       let reachable=false;
+       for(let v=0;v<dest.length;v++){
+         let min=INF,best=-1;
+         const z=dest[v],r=rise[i-1][v];
+         for(let u=0;u<prev.length;u++){
+           if(prev[u]===INF)continue;
+           const x=prev[u]+r[u];
+           if(x<min){min=x;best=u;if(x<=z.lo)break;}
+         }
+         if(min<=z.hi){reachable=true;next[v]=Math.max(min,z.lo);pred[v]=best;}
+       }
+       if(!reachable)break;
+       traces.push({prev,pred});prev=next;
+     }
+     if(traces.length!==N-1)continue;
+     let end=-1;
+     for(let u=0;u<prev.length;u++)if(prev[u]+rise[N-1][a][u]<=firstX){end=u;break;}
+     if(end===-1)continue;
+     const plan=new Array(N);
+     for(let i=N-1;i>=0;i--){
+       plan[i]={...states[i][end],x:prev[end]};
+       if(i){end=traces[i-1].pred[end];prev=traces[i-1].prev;}
+     }
+     // Cosmetic secondary choice. Reduce movement wherever possible without
+     // weakening any required gap. This does not claim optimal shift cost.
+     for(let k=0;k<8;k++){
+       let change=false;
+       for(let i=0;i<N;i++){
+         const back=(i+N-1)%N,fwd=(i+1)%N,l=plan[back],r=plan[fwd];
+         const penalty=z=>10*(Math.abs(z.x)+Math.abs(z.y))+Math.min(z.q,4-z.q);
+         for(const z of states[i]){
+           const lo=Math.max(z.lo,l.x+difference(table[back],l,z));
+           const hi=Math.min(z.hi,r.x-difference(table[i],z,r));
+           if(lo>hi)continue;
+           const v={...z,x:atZero(lo,hi)};
+           if(penalty(v)<penalty(plan[i])){plan[i]=v;change=true;}
+         }
+       }
+       if(!change)break;
+     }
+     const result=range(0,N-1).map(i=>plan[(i-start+N)%N]).map(z=>[z.q,z.x,z.y]);
+     const checked=applyPlan(cells,result);
+     assert(checked.gap2>=t,'invariant');
+     return checked;
+   }
+   return null;
+ }
+ let best=solve(cap);
+ if(!best){
+   let lo=incumbent.gap2,hi=cap;
+   best=incumbent;
+   while(hi-lo>1){
+     const t=(hi+lo)>>1;
+     const found=solve(t);
+     if(found){lo=found.gap2;best=pick(best,found);}
+     else hi=t;
+   }
+ }
+ assert(best.gap2<=cap,'invariant');
+ return {...best,cap,probes};
+}
+function solve(cells){
+ const stored=applyPlan(cells,range(0,N-1).map(()=>[0,0,0]));
+ const turned=applyPlan(cells,range(0,N-1).map(()=>[1,0,0]));
+ const original=optimize(cells,[0,2],stored);
+ const common=optimize(cells,[1,3],turned);
+ const tied=pick(original,common);
+ const free=optimize(cells,[0,1,2,3],tied);
+ assert(free.gap2>=tied.gap2,'invariant');
+ return {stored,turned,tied,free,limits:[original.cap,common.cap,free.cap],
+         checks:original.probes+common.probes+free.probes};
+}
+return {solve,measure,parse,record,orient,moves,example,place,rotate,shadow};
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=GapEngine;
+</script>
+<script>'use strict';
+const app={lang:0,example:0,mode:2,goal:120,index:0,target:null,busy:false,error:''};
+let cells=GapEngine.example(0),result=GapEngine.solve(cells),worker=null;
+let source=cells;
+const keys=['stored','turned','tied','free'];
+const T=(en,es)=>app.lang?es:en;
+const num=(x,d=2)=>Number(x).toFixed(d).replace('.',T('.',','));
+const gap=z=>5*Math.sqrt(z.gap2);
+const measure=z=>num(gap(z))+' nm';
+const signed=x=>x>0?'+'+x:x<0?'−'+(-x):'0';
+const modes=()=>[app.index?T('Selected index','Índice elegido'):T('As supplied','Original'),T('All cells +90°','Giro de 90°'),T('Preserve local score','Misma puntuación local'),T('Any quarter-turn','Giros independientes')];
+const line=(a,b,c,width)=>`<path d="M${a.join(' ')}L${b.join(' ')}" fill="none" stroke="${c}" stroke-width="${width}" stroke-linecap="round"/>`;
+function path(c){
+ let d='';
+ for(let x=0;x<80;x++){
+   let start=-1;
+   for(let y=0;y<=80;y++){
+     const set=y<80&&c[80*x+y]===1;
+     if(set&&start<0)start=y;
+     if(!set&&start>=0){d+=`M${x} ${80-y}h1v${y-start}h-1Z`;start=-1;}
+   }
+ }
+ return d;
+}
+function drawing(r){
+ const a=r.witness,i=a.i,j=a.j,paths=r.plan.map((v,k)=>path(GapEngine.place(cells[k],v)));
+ const shape=(k,x,y,fill)=>`<path shape-rendering="crispEdges" fill="${fill}" transform="translate(${x} ${y})" d="${paths[k]}"/>`;
+ const main=paths.map((d,k)=>{
+    const hi=k===i||k===j;
+    return `<rect x="${80*k}" y="0" width="80" height="80" fill="${hi?'#f7e9e3':'#e6ebeb'}" stroke="#bcc8ca" stroke-dasharray="2 2" stroke-width=".6"/>
+     ${shape(k,80*k,0,hi?'#086f62':'#405b6a')}
+     <text x="${80*k+40}" y="94" fill="#435b63" font-size="9" text-anchor="middle" font-family="Consolas,monospace">${k+1}</text>`;
+ }).join('');
+ const g=[a.a[0],80-a.a[1]],h=[a.b[0],80-a.b[1]];
+ const dx=a.repeat[0],dy=-a.repeat[1];
+ const arrow=line(g,h,'#b24529',1.8);
+ const w=Math.max(50,Math.sqrt(a.d2)*1.8+22),x=(g[0]+h[0]-w)/2,y=(g[1]+h[1]-w)/2;
+ const scope=T('Closest edge pair shown at larger scale','Detalle de la separación mínima');
+ const zoom=`<svg aria-label="${scope}" role="img" class="zoom" viewBox="${x} ${y} ${w} ${w}">
+ ${shape(i,0,0,'#086f62')}${shape(j,dx,dy,'#405b6a')}
+ ${line(g,h,'#b24529',w/70)}
+ ${[g,h].map(([u,v])=>`<circle cx="${u}" cy="${v}" r="${w/49}" fill="#b24529" stroke="#fff" stroke-width="${w/150}"/>`).join('')}</svg>`;
+ const row=`<svg class="grating" role="img" aria-label="${T('Eight-cell top view','Vista superior de las ocho celdas')}" viewBox="-8 -14 656 114">
+ ${main}<g transform="translate(${80*i} 0)">${dy||j===0?shape(j,dx,dy,'#a8c9c4'):''}${arrow}</g></svg>`;
+ return {row,zoom};
+}
+function diagnosis(){
+ if(!result||app.busy)return;
+ const choice=result[keys[app.mode]],target=Number(app.goal);
+ const status=document.getElementById('goal');
+ if(!(target>0&&target<=400)){status.textContent=T('Enter a spacing from 0 to 400 nm.','Indica una separación de 0 a 400 nm.');return;}
+ const ok=gap(choice)>=target;
+ status.className='proof'+(ok?'':' no');
+ let action='';
+ if(ok)action=T('This arrangement meets the requested intercell spacing. Other feature and process limits require separate checks.','Esta disposición alcanza la separación solicitada entre celdas. Aún hay que comprobar las demás dimensiones y el proceso.');
+ else if(gap(result.tied)>=target)action=T('The same local score can meet the target after rearrangement.','La reorganización con la misma puntuación local alcanza el objetivo.');
+ else if(gap(result.free)>=target)action=T('Only independent quarter-turns can reach this target in the tested classes. Check their optical score separately.','Solo los giros independientes alcanzan este objetivo en las clases evaluadas. Comprueba su respuesta óptica por separado.');
+ else action=T('No allowed placement reaches this target. A change to the shape, pitch, guard or lattice is needed.','Ninguna colocación permitida alcanza el objetivo. Para lograrlo hay que modificar la forma, el paso, el margen o la retícula.');
+ status.innerHTML=`<b>${ok?T('Target met · ','Objetivo alcanzado · '):T('Short by ','Faltan ')}${num(Math.abs(gap(choice)-target))} nm${ok?T(' spare',' de margen'):''}</b>${action}`;
+}
+function results(){
+ if(app.busy)return `<div id="busy"><span>${T('Checking legal placements…','Comprobando posiciones posibles…')}</span><button class="light" data-op="cancel">${T('Cancel','Cancelar')}</button></div>`;
+ const r=result[keys[app.mode]],v=r.witness,details=drawing(r);
+ const delta=gap(r)-gap(result.stored);
+ const title=v.i===v.j?T('Cell ','Celda ')+(v.i+1)+T(' and its repeat',' y su réplica'):T('Cells ','Celdas ')+(v.i+1)+T(' and ',' y ')+(v.j+1);
+ const info=app.mode===0?(app.index?T('Selected initial orientation with the supplied positions.','Orientación elegida en las ubicaciones originales.'):T('No changes to the supplied shapes or positions.','Se conservan las formas y ubicaciones originales.')):
+   app.mode===1?T('All eight shapes turn 90° in place. The row stays fixed.','Las ocho piezas giran 90° en su sitio. La fila permanece fija.'):
+   app.mode===2?T('A common quarter-turn, independent half-turns and integer shifts preserve the isolated-cell score at normal incidence.','El giro común, los giros individuales de 180° y los desplazamientos enteros conservan la puntuación del modelo local a incidencia normal.'):
+   T('Each cell can turn independently in 90° steps. The fixed-arrangement optical response can change.','Cada pieza admite giros independientes de 90°. La respuesta óptica de esta disposición puede cambiar.');
+ return `<div class="scenes" role="group" aria-label="${T('Allowed moves','Movimientos permitidos')}">
+  ${modes().map((name,k)=>`<button class="pick" data-op="mode" data-id="${k}" aria-pressed="${app.mode===k}"><span>${name}</span><b>${measure(result[keys[k]])}</b></button>`).join('')}
+ </div><p class="help">${info}</p>
+ ${details.row}
+ <div class="where">
+  <div class="closeup">${details.zoom}<div><span class="eyebrow">${T('Closest edges','Bordes más próximos')}</span>
+    <h3>${title}</h3><div class="result">${measure(r)}</div>
+    <p class="help">${delta===0?T('Same minimum as the input.','El mínimo coincide con el original.'):num(Math.abs(delta))+T(delta>0?' nm more than supplied.':' nm less than supplied.',delta>0?' nm más que el original.':' nm menos que el original.')}</p>
+  </div></div>
+  <div><label class="min">${T('Required gap','Separación requerida')}<input id="minimum" type="number" step=".1" min=".1" max="400" value="${Number(app.goal)}"> nm</label><div id="goal" class="proof" aria-live="polite"></div></div>
+ </div>
+ <div class="toolbar"><h3>${T('Placement instructions','Instrucciones de colocación')}</h3><button data-op="download" class="light">${T('Save moves as JSON','Guardar movimientos en JSON')}</button></div>
+ <div class="moves">${GapEngine.moves(r.plan,app.index).map(([q,x,y],k)=>`<div class="move"><span>${T('CELL','CELDA')} ${k+1}</span><strong>${q*90}°</strong><div>x ${signed(5*x)}</div><div>y ${signed(5*y)}</div></div>`).join('')}</div>
+ <p class="help">${T('Start from the original file or example. Rotate each cell counterclockwise about its center, then move by the listed nanometers. Positive x points right and positive y points up.','Parte del archivo o ejemplo original. Gira cada celda en sentido antihorario alrededor de su centro. Después aplica los desplazamientos indicados en nanómetros. El eje x apunta a la derecha y el eje y hacia arriba.')}</p>`;
+}
+function selector(){
+ if(app.busy)return '';
+ const known=app.target!==null;
+ const target=known?T('This file requests a local spacing of ','El archivo pide una separación local de ')+app.target+T(' nm. The required gap below starts at that value.',' nm. Ese valor se usa como separación inicial en la casilla de abajo.'):'';
+ return `${known?' <p class="help">'+target+'</p>':''}<details id="selector"><summary>${T('Initial rotation index','Índice de giro inicial')} · ${app.index}</summary>
+ <p class="help">${T('Use an index from the optical evaluator if available. The file alone may omit it. Set bits rotate corresponding cells by 90°, starting with the lowest bit for cell 1. Index 0 keeps the supplied orientation. This tool evaluates spacing only. It never simulates or selects the optical index.','Si conoces el índice del evaluador óptico, puedes introducirlo aquí. A veces no figura en el archivo. Cada bit activo gira 90° la celda asociada, empezando por el bit de menor peso para la celda 1. El índice 0 mantiene la orientación original. Esta herramienta solo calcula separaciones. No simula ni elige el índice óptico.')}</p>
+ <div class="toolbar"><label class="min">${T('Index','Índice')}<input id="rotation" type="number" step="1" min="0" max="127" value="${app.index}"></label>
+ <button class="light" data-op="rotate">${T('Apply index','Aplicar índice')}</button></div>
+ </details>`;
+}
+function docs(){
+ return `<section class="card">
+ <span class="eyebrow">${T('Assumptions','Supuestos')}</span>
+ <h2>${T('What this calculation establishes','Qué garantiza este cálculo')}</h2>
+ <p class="compare">${T('Eight 400 nm cells repeat as a 3.2 µm by 0.4 µm grating. Each contains 80 × 80 binary squares, 5 nm per side, with a 30 nm empty frame. The solver maximizes the smallest distance between material in distinct cells, including every periodic copy. Cell order and all shapes are fixed.','Ocho celdas de 400 nm forman una red periódica de 3,2 µm por 0,4 µm. Cada una tiene 80 × 80 píxeles binarios de 5 nm de lado y un margen vacío de 30 nm. El programa maximiza la separación mínima entre materiales de celdas distintas, incluidas las réplicas periódicas. Mantiene el orden y las formas.')}</p>
+ <p class="help">${T('Gap values are exact on this integer grid and rounded for display. Internal gaps, solid width, lithographic bias, mechanical stability, etch yield and assembled optical power need separate checks. No fabrication result is implied.','Las distancias son exactas para esta retícula entera y se redondean al mostrarlas. Hay que comprobar aparte los huecos internos, la anchura del material, la litografía, la estabilidad, el grabado y la potencia óptica del conjunto. No se garantiza el resultado de fabricación.')}</p>
+ <p class="help">${T('Every valid input has at least 60 nm between distinct cells because both edges retain 30 nm. A file’s own spacing request applies locally. Reusing that number for the assembled gap is an additional design choice. Moves keep this frame and may alter the original centered mirror symmetry.','Todo diseño admitido tiene al menos 60 nm entre celdas, pues ambos bordes conservan 30 nm. La separación indicada en un archivo es local. Exigir ese mismo valor al conjunto es una decisión adicional. Los movimientos mantienen el margen y pueden cambiar la simetría especular inicial respecto al centro.')}</p>
+ <details id="format"><summary>${T('Supported local files','Archivos locales compatibles')}</summary>
+ <p>${T('Choose an invrs-gym library solution with binary density, or a JSON object with a cells field containing eight 80 × 80 arrays ordered by x then y. Each entry must be 0 or 1. The optional pixel_nm and pitch_nm values must be 5 and 400. Each outer six-pixel frame must be empty. Maximum file size 1 MB.','Usa una solución de invrs-gym con densidad binaria o un objeto JSON con el campo cells y ocho matrices de 80 × 80 ordenadas por x y después y. Cada elemento debe ser 0 o 1. Los campos opcionales pixel_nm y pitch_nm deben valer 5 y 400. El margen exterior de seis píxeles debe estar vacío. Tamaño máximo de 1 MB.')}</p>
+ <p>${T('The file stays in this tab. The saved plan contains moves and a geometric witness. No source pixels are included in the exported plan.','El archivo permanece en esta pestaña. El plan guardado incluye los movimientos y un par de puntos que verifican la distancia. No exporta los píxeles originales.')}</p>
+ </details>
+ <details id="proof"><summary>${T('How optimality is checked','Cómo se comprueba el óptimo')}</summary>
+ <p>${T('First measure each shape against its own copy one period above. No translation can alter this distance. Then try a candidate gap. For each adjacent orientation and pair of vertical positions, the closest rows determine a lower bound on the next horizontal offset. The guard keeps the two shapes ordered from left to right.','Primero se mide cada pieza respecto a su réplica del período superior. Ninguna traslación cambia esta distancia. Después se prueba una separación. Para cada par de orientaciones y alturas vecinas, las filas más próximas fijan una cota inferior para la siguiente posición horizontal. El margen garantiza que las formas se ordenen de izquierda a derecha.')}</p>
+ <p>${T('Fix one legal starting placement. At each step keep the leftmost feasible x for every orientation and y. Moving further right can only make the following constraint harder. Check the closing edge back to the start. Repeating this test for every legal start decides feasibility. Binary search over integer squared distances locates the largest attainable gap. A final direct edge check verifies a witness. The returned moves are one optimum and need not be the shortest moves.','Se fija una posición inicial válida. En cada paso se conserva la menor x factible para cada orientación y altura. Moverse a la derecha solo endurece la siguiente restricción. Se verifica el cierre del ciclo y se repite la prueba para cada posición inicial. Una búsqueda binaria sobre distancias cuadradas enteras encuentra la mayor separación alcanzable. La distancia se comprueba directamente entre los bordes. Los movimientos pueden no ser los más cortos posibles.')}</p>
+ </details></section>`;
+}
+function problem(key){
+ const errors={
+  size:T('The input exceeds 1 MB.','El archivo supera 1 MB.'),
+  units:T('Use 5 nm pixels and a 400 nm pitch.','Usa píxeles de 5 nm y un paso de 400 nm.'),
+  binary:T('A pixel is fractional or invalid. No automatic rounding was applied.','Hay un píxel fraccionario o inválido. No se redondeó automáticamente.'),
+  shape:T('Expected eight cells of 80 × 80 pixels.','Se necesitan ocho celdas de 80 × 80 píxeles.'),
+  guard:T('Each outer six-pixel frame must be empty.','El margen de seis píxeles de cada celda tiene que estar vacío.'),
+  empty:T('Each cell must contain material.','Cada celda debe contener material.'),
+  orientation:T('Choose an integer index between 0 and 127.','Elige un índice entero entre 0 y 127.'),
+  encoding:T('Only float32 and float64 source arrays are supported.','Solo se admiten matrices originales float32 y float64.'),
+  solve:T('The local calculation could not finish. Previous results remain visible.','El cálculo local no terminó. Se conservan los resultados anteriores.')
+ };
+ return errors[key]||T('Invalid file. Check the supported format.','Archivo inválido. Comprueba el formato admitido.');
+}
+function render(){
+ const focus=document.activeElement,open=[...document.querySelectorAll('details[open]')].map(e=>e.id);
+ document.documentElement.lang=T('en','es');
+ document.title=T('How much room can a mask leave?','¿Cuánto espacio puede dejar una máscara?');
+ document.getElementById('brand').textContent=T('Optics  /  Spacing','Óptica  /  Separaciones');
+ document.getElementById('foot').textContent=T('Offline geometric solver · No network access · Five-nanometer lattice','Cálculo geométrico local · Sin conexión a la red · Retícula de cinco nanómetros');
+ document.querySelectorAll('[data-op="lang"]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.id===app.lang)));
+ document.getElementById('panel').innerHTML=`<section class="hero"><h1>${document.title}</h1>
+ <p>${T('Find the largest possible gap between neighboring elements without reshaping them. Try a synthetic example or open a binary design on this device.','Calcula la mayor separación entre piezas vecinas sin cambiar su forma. Prueba un ejemplo sintético o abre un diseño binario en este dispositivo.')}</p></section>
+ <section class="card"><div class="head"><div><span class="eyebrow">${app.example===-1?T('Local file','Archivo local'):T('Synthetic example','Ejemplo sintético')}</span>
+ <div role="group" class="seg" aria-label="${T('Example','Ejemplo')}">${[T('Room to move','Con margen'),T('Fixed limit','Límite fijo')].map((v,i)=>`<button data-op="example" data-id="${i}" aria-pressed="${app.example===i}">${v}</button>`).join('')}</div></div>
+ <button class="primary" data-op="open">${T('Open local JSON','Abrir JSON local')}</button></div>
+ <p id="msg" role="status">${app.error?problem(app.error):''}</p>${selector()}${results()}</section>${docs()}`;
+ for(const id of open)if(document.getElementById(id))document.getElementById(id).open=true;
+ diagnosis();
+ const action=focus?.dataset?.op;
+ if(action){
+   const code=focus.dataset.id;
+   document.querySelector(`[data-op="${action}"]`+(code?`[data-id="${code}"]`:''))?.focus({preventScroll:true});
+ }
+}
+function stop(){if(worker)worker.terminate();worker=null;app.busy=false;}
+function run(original,id,index=0,target=null,keepGoal=false){
+ stop();app.error='';
+ const a=GapEngine.orient(original,index);
+ const commit=r=>{
+   result=r;cells=a;source=original;app.example=id;app.index=index;app.target=target;
+   if(!keepGoal)app.goal=target??120;
+ };
+ if(id>=0){commit(GapEngine.solve(a));render();return;}
+ app.busy=true;render();
+ try{
+   const program=document.getElementById('engine').textContent+'\nself.onmessage=e=>{try{self.postMessage({result:GapEngine.solve(e.data)})}catch(err){self.postMessage({error:err.message})}}';
+   const url=URL.createObjectURL(new Blob([program],{type:'text/javascript'}));
+   worker=new Worker(url);URL.revokeObjectURL(url);
+   worker.onmessage=e=>{
+     stop();
+     if(e.data.error)app.error=e.data.error;
+     else commit(e.data.result);
+     render();
+   };
+   worker.onerror=()=>{stop();app.error='solve';render();};
+   worker.postMessage(a);
+ }catch(e){stop();app.error='solve';render();}
+}
+function download(){
+ const r=result[keys[app.mode]];
+ const report={pitch_nm:400,pixel_nm:5,frame_nm:30,choice:keys[app.mode],example:app.example,
+   rotation_index:app.index,local_file_spacing_target_nm:app.target,required_gap_nm:app.goal>0&&app.goal<=400?app.goal:null,
+   gap_nm:gap(r),squared_gap_pixels:r.gap2,
+   instructions_from_original_input:GapEngine.moves(r.plan,app.index).map(([q,x,y],i)=>({cell:i+1,ccw_degrees:90*q,x_nm:5*x,y_nm:5*y})),
+   witness_zero_based_cells_in_first_cell_pixel_frame:r.witness};
+ const u=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));
+ const a=document.createElement('a');a.href=u;a.download='placement-'+keys[app.mode]+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-op]');if(!b)return;
+ const op=b.dataset.op,n=Number(b.dataset.id);
+ if(op==='lang'||op==='mode'){app[op]=n;render();}
+ else if(op==='example')run(GapEngine.example(n),n);
+ else if(op==='rotate'){
+   const k=document.getElementById('rotation').valueAsNumber;
+   if(!Number.isInteger(k)||k<0||k>=128){app.error='orientation';render();return;}
+   run(source,app.example,k,app.target,true);
+ }
+ else if(op==='open')document.getElementById('file').click();
+ else if(op==='cancel'){stop();render();}
+ else if(op==='download')download();
+});
+document.addEventListener('input',e=>{if(e.target.id==='minimum'){app.goal=Number(e.target.value);diagnosis();}});
+document.getElementById('file').addEventListener('change',async e=>{
+ const file=e.target.files[0];e.target.value='';if(!file)return;
+ stop();
+ try{
+   if(file.size>1000000)throw new Error('size');
+   const r=GapEngine.record(await file.text());run(r.cells,-1,0,r.target_nm);
+ }catch(err){app.error=err.message||'bad';render();}
+});
+render();
+</script>
+</body>
+</html>

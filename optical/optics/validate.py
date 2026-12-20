@@ -1,0 +1,121 @@
+"""Verify numerical receipts and protocol hashes without downloading data."""
+from pathlib import Path
+import math,csv,json,hashlib
+BASE=Path('runs/Optics')
+def load(p):return json.loads((BASE/p).read_text(encoding='utf8'))
+def digest(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def csv_rows(name):
+    with (BASE/name).open(encoding='utf8') as f:return list(csv.DictReader(f))
+def close(a,b,tol=1e-9):
+    if not math.isclose(a,b,abs_tol=tol,rel_tol=0):raise AssertionError((a,b))
+def mean(v):return sum(v)/len(v)
+def power(m,n):
+    a=m['absolute'];r=m['relative']
+    assert len(a)==len(r)==n and all(len(x)==2 for x in a+r)
+    assert all(0<=z<=1 for row in a+r for z in row)
+    close(min(min(x) for x in r),m['min_rel'])
+    close(mean([mean(x) for x in a]),m['mean_abs'])
+    close(mean([mean(x) for x in r]),m['mean_rel'])
+    close(min(mean(x) for x in a),m['unpol_min_abs'])
+def check():
+    if not __debug__:raise RuntimeError('do not use Python -O for receipt checks')
+    locked=0
+    for name in ['O3_lock.json','O5_lock.json','O6_lock.json','O7_lock.json','O8_split.json']:
+        if not (BASE/name).exists():continue
+        d=load(name)
+        for k in ('plan','assignment'):
+            if k in d:d=d[k]
+        for path,sha in d['files'].items():
+            if path.startswith('cache/') and not Path(path).exists():continue
+            assert digest(path)==sha,path
+            locked+=1
+    assert load('O0_checks.json')['passed']
+    o1=load('O1_score.json');pairs=[o1['pairs'][i] for i in [0,3,4]]
+    for i,(u,v) in enumerate(pairs):
+        for row in (u,v):power(row,3)
+        assert not u['all90'] and v['all90']
+        close(o1['summary']['red_gain'][i],mean(v['absolute'][-1])-mean(u['absolute'][-1]))
+        close(o1['summary']['relative_gain'][i],v['min_rel']-u['min_rel'])
+    assert o1['summary']['passed'] and pairs[-1][0]['terms']==1207
+    f=load('O4b_score.json')
+    assert f['passed'] and f['max_error']<=.001 and f['rotation_error']<=.0001
+    local=[load(f'O4b_24_{q}.json') for q in (0,1)]
+    for q,r in enumerate(local):
+        power(r,11)
+        assert r['mask']==0 and r['layout']==pairs[-1][q]['layout_sha256']
+        assert r['max_error']<.001
+    g=load('O3_score.json');rows=csv_rows('O3_rows.csv');all_rows=csv_rows('O3c_rows.csv')
+    hi=[r for r in rows if float(r['nominal'])>=70]
+    assert len(rows)==len({r['sha256'] for r in rows})==33 and len(hi)==14 and len(g['missing'])==6
+    assert sum(float(r['deficit'])>=10 for r in hi)==12 and sum(float(r['global_deficit'])>=10 for r in hi)==11
+    assert all(float(r['stored_gap'])>=60 for r in rows)
+    b=[r for r in all_rows if r['development']=='False' and float(r['minimum'])>=70]
+    assert len(b)==14
+    assert sum(float(r['minimum'])-float(r['upper'])>=10 for r in b)==8
+    assert sum(float(r['minimum'])-float(r['unrestricted'])>=10 for r in b)==9
+    for r in all_rows:
+        i=r['idx'];d=load(f'O3c/{i}.json')
+        for q in [*d['per_turn'],d['unrestricted']]:
+            assert q['score']<=q['cap']
+            close(q['exact_nm'],5*math.sqrt(q['score']))
+            close(q['witness']['gap_nm'],q['exact_nm'])
+            dx,dy=(a-b for a,b in zip(q['witness']['corner_a'],q['witness']['corner_b']))
+            assert dx*dx+dy*dy==q['score']
+        close(float(r['certificate']),max(x['exact_nm'] for x in d['per_turn']))
+        close(float(r['unrestricted']),d['unrestricted']['exact_nm'])
+    reports=['O1','O3','O3b','O3c','O4b']
+    if (BASE/'O3e_score.json').exists():
+        reports.append('O3e')
+        target=csv_rows('O3e_rows.csv')
+        files=csv_rows('Public-artifacts.csv')
+        metadata=[json.loads(line) for line in (BASE/'O3e_sources.jsonl').read_text().splitlines()]
+        expected=hashlib.sha256(bytes(1 if min(x,79-x,y,79-y)<6 else 0 for x in range(80) for y in range(80))).hexdigest()
+        assert len(target)==len(files)==len(metadata)==42
+        by_idx={v['idx']:v for v in all_rows}
+        for i,(r,f,m) in enumerate(zip(target,files,metadata)):
+            assert i==int(r['idx'])==int(f['index'])==m['idx']
+            assert m['fixed_void']['hash']==expected and m['periodic']==[False,False]
+            assert m['source_sha256']==f['artifact_sha256'] and m['bytes']==int(f['source_bytes'])
+            tw,ts=(int(r[k+'_target_nm']) for k in ('width','space'))
+            assert tw==5*m['width_px'] and ts==5*m['space_px']
+            assert (float(r['local_width_nm'])>=tw and float(r['local_space_nm'])>=ts)==(r['local_met']=='True')
+            if r['binary']=='True':
+                assert r['local_met']=='True'
+                o=by_idx[r['idx']]
+                for k,v in [('stored','stored'),('tied','certificate'),('free','unrestricted')]:
+                    close(float(r['direct_'+k+'_nm']),float(o[v]))
+                    assert (float(o[v])>=ts)==(r[k+'_met']=='True')
+                assert (float(r['stored_width_nm'])>=tw and float(r['stored_space_nm'])>=ts)==(r['periodic_met']=='True')
+        above=[r for r in target if r['binary']=='True' and r['development']=='False' and int(r['space_target_nm'])>60]
+        assert len(above)==13
+        results=load('O3e_score.json')['summary']['held_above_guard']
+        for k,w in dict(local=13,stored=1,either=1,simple=1,previous=4,tied=4,free=4,periodic=1,periodic_either=3).items():
+            assert sum(r[k+'_met']=='True' for r in above)==results[k+'_met']==w
+        assert sum(r['impossible_self']=='True' for r in above)==8
+        assert sum(r['local_met']=='True' for r in target)==36
+    if (BASE/'O2b_score.json').exists():
+        yd=load('O2b_score.json');reports.append('O2b')
+        for row in yd['data']:
+            p=[load(f"O2b_{row['mesh']}_{a}_{q}.json") for q in (0,1) for a in (0,1)]
+            for r in p:
+                assert r['energy_error']<=.015 and r['drift']<=.005 and r['unexpected']<=.001
+                assert r['mask']==pairs[-1][r['turn']]['layout_sha256']
+            close(row['effect'],mean([y['target'] for y in p[2:]])-mean([y['target'] for y in p[:2]]))
+        close(yd['reference'],o1['summary']['red_gain'][-1])
+    if (BASE/'O5_score.json').exists():
+        full=load('O5_score.json');reports.append('O5')
+        for i,pair in enumerate(full['pairs']['nominal']):
+            for q,row in enumerate(pair):
+                power(row,11)
+                assert [row['absolute'][k] for k in (0,5,10)]==pairs[i][q]['absolute']
+                assert row['layout_sha256']==pairs[i][q]['layout_sha256']
+    if (BASE/'O3d_score.json').exists():
+        v=load('O3d_score.json')['summary']
+        assert v['n']==v['global_certified']==v['all_rotations_certified']==33
+        reports.append('O3d')
+    for f in ['O3f_score.json','O5b_score.json','O6_score.json','O6_high.json','O7_score.json','O7_high.json']:
+        if (BASE/f).exists():load(f);reports.append(Path(f).stem)
+    return dict(locked_references=locked,reports=reports,layout_count=len(all_rows),held_count=len(rows),
+        red_incident_change=o1['summary']['red_gain'][-1])
+if __name__=="__main__":print(json.dumps(check(),indent=2))
+

@@ -1,0 +1,428 @@
+{
+  "when": "2026-12-20T21:44:23.935616+00:00",
+  "summary": {
+    "idx": 9,
+    "sha256": "8b48764ed7bec8832aa2165f4b9a1bad23d73fea2112a2a9723fefb67343f9f4",
+    "height_nm": 606.0564020178539,
+    "half_symmetries": 0,
+    "nominal": 50.0,
+    "local": 50,
+    "stored": 50,
+    "turned": 50,
+    "global_best": 50,
+    "center_best": 50,
+    "shift_best": 50,
+    "chosen": "full0",
+    "placed": 50,
+    "deficit": 0.0,
+    "global_deficit": 0.0,
+    "gain": 0,
+    "shift_gain": 0,
+    "stored_gap": 70.0,
+    "control_gap": 70.0,
+    "placed_gap": 70.0,
+    "gap_gain": 0.0
+  },
+  "nominal": [
+    50.0,
+    50.0
+  ],
+  "local": [
+    50,
+    50
+  ],
+  "variants": {
+    "stored0": {
+      "sha256": "8b48764ed7bec8832aa2165f4b9a1bad23d73fea2112a2a9723fefb67343f9f4",
+      "witness": {
+        "gap_nm": 70.0,
+        "cell": 6,
+        "other": 6,
+        "offset": [
+          0,
+          1
+        ],
+        "corner_a": [
+          61,
+          73
+        ],
+        "corner_b": [
+          61,
+          87
+        ]
+      },
+      "solid": 50,
+      "void": 50,
+      "minimum": 50,
+      "plan": {
+        "delta": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "half": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cost": 0,
+        "quarter": 0,
+        "lower_nm": 70
+      }
+    },
+    "center0": {
+      "sha256": "8f5180148dcbdc7b0a87149c0bc5f02047158845ddd3ee3fc332604b7c67c6f4",
+      "witness": {
+        "gap_nm": 70.0,
+        "cell": 6,
+        "other": 6,
+        "offset": [
+          0,
+          1
+        ],
+        "corner_a": [
+          58,
+          73
+        ],
+        "corner_b": [
+          58,
+          87
+        ]
+      },
+      "solid": 50,
+      "void": 50,
+      "minimum": 50,
+      "plan": {
+        "delta": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          -4,
+          -3,
+          0
+        ],
+        "half": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cost": 7002,
+        "quarter": 0,
+        "lower_nm": 70
+      }
+    },
+    "shift0": {
+      "sha256": "8b48764ed7bec8832aa2165f4b9a1bad23d73fea2112a2a9723fefb67343f9f4",
+      "witness": {
+        "gap_nm": 70.0,
+        "cell": 6,
+        "other": 6,
+        "offset": [
+          0,
+          1
+        ],
+        "corner_a": [
+          61,
+          73
+        ],
+        "corner_b": [
+          61,
+          87
+        ]
+      },
+      "solid": 50,
+      "void": 50,
+      "minimum": 50,
+      "plan": {
+        "bound": 14,
+        "cost": 0,
+        "half": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "delta": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "quarter": 0,
+        "lower_nm": 70
+      }
+    },
+    "full0": {
+      "sha256": "8b48764ed7bec8832aa2165f4b9a1bad23d73fea2112a2a9723fefb67343f9f4",
+      "witness": {
+        "gap_nm": 70.0,
+        "cell": 6,
+        "other": 6,
+        "offset": [
+          0,
+          1
+        ],
+        "corner_a": [
+          61,
+          73
+        ],
+        "corner_b": [
+          61,
+          87
+        ]
+      },
+      "solid": 50,
+      "void": 50,
+      "minimum": 50,
+      "plan": {
+        "bound": 14,
+        "cost": 0,
+        "half": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "delta": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "quarter": 0,
+        "lower_nm": 70
+      }
+    },
+    "stored1": {
+      "sha256": "71df5eb29d44ee6a0844aa6332709e7f5dd5b19fd3d2cffead1df85b817f0f68",
+      "witness": {
+        "gap_nm": 70.0,
+        "cell": 3,
+        "other": 3,
+        "offset": [
+          0,
+          1
+        ],
+        "corner_a": [
+          38,
+          73
+        ],
+        "corner_b": [
+          38,
+          87
+        ]
+      },
+      "solid": 50,
+      "void": 50,
+      "minimum": 50,
+      "plan": {
+        "delta": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "half": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cost": 0,
+        "quarter": 1,
+        "lower_nm": 70
+      }
+    },
+    "center1": {
+      "sha256": "7d26dd63b2647ca44329f5cecb589fce1028c65735a9c150cf9c63d724c5c243",
+      "witness": {
+        "gap_nm": 70.0,
+        "cell": 3,
+        "other": 3,
+        "offset": [
+          0,
+          1
+        ],
+        "corner_a": [
+          44,
+          73
+        ],
+        "corner_b": [
+          44,
+          87
+        ]
+      },
+      "solid": 50,
+      "void": 50,
+      "minimum": 50,
+      "plan": {
+        "delta": [
+          0,
+          0,
+          -2,
+          6,
+          0,
+          0,
+          0,
+          0
+        ],
+        "half": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cost": 8002,
+        "quarter": 1,
+        "lower_nm": 70
+      }
+    },
+    "shift1": {
+      "sha256": "71df5eb29d44ee6a0844aa6332709e7f5dd5b19fd3d2cffead1df85b817f0f68",
+      "witness": {
+        "gap_nm": 70.0,
+        "cell": 3,
+        "other": 3,
+        "offset": [
+          0,
+          1
+        ],
+        "corner_a": [
+          38,
+          73
+        ],
+        "corner_b": [
+          38,
+          87
+        ]
+      },
+      "solid": 50,
+      "void": 50,
+      "minimum": 50,
+      "plan": {
+        "bound": 14,
+        "cost": 0,
+        "half": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "delta": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "quarter": 1,
+        "lower_nm": 70
+      }
+    },
+    "full1": {
+      "sha256": "71df5eb29d44ee6a0844aa6332709e7f5dd5b19fd3d2cffead1df85b817f0f68",
+      "witness": {
+        "gap_nm": 70.0,
+        "cell": 3,
+        "other": 3,
+        "offset": [
+          0,
+          1
+        ],
+        "corner_a": [
+          38,
+          73
+        ],
+        "corner_b": [
+          38,
+          87
+        ]
+      },
+      "solid": 50,
+      "void": 50,
+      "minimum": 50,
+      "plan": {
+        "bound": 14,
+        "cost": 0,
+        "half": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "delta": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "quarter": 1,
+        "lower_nm": 70
+      }
+    }
+  },
+  "source_blob": "1c72d0d960940706b731a88733de4b53bef2935f",
+  "seconds": 3.007674799999222,
+  "cpu": 2.96875,
+  "memory": 87142400
+}

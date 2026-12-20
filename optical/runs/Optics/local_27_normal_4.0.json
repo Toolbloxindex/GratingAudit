@@ -1,0 +1,72 @@
+{
+  "relative": [
+    [
+      0.7963191418686301,
+      0.7963191418686278
+    ],
+    [
+      0.9794653561910589,
+      0.9794653561910597
+    ],
+    [
+      0.928182633226558,
+      0.9281826332265684
+    ]
+  ],
+  "absolute": [
+    [
+      0.38379836172076565,
+      0.38379836172076903
+    ],
+    [
+      0.7471825808182212,
+      0.7471825808182229
+    ],
+    [
+      0.9028234980745655,
+      0.9028234980745778
+    ]
+  ],
+  "min_rel": 0.7963191418686278,
+  "mean_rel": 0.9013223770954172,
+  "min_abs": 0.38379836172076565,
+  "mean_abs": 0.6779348135378537,
+  "unpol_min_abs": 0.3837983617207673,
+  "unpol_mean_abs": 0.6779348135378537,
+  "mask": 114,
+  "term_count": 49,
+  "balance": 4.551914400963142e-14,
+  "tie_error": 0.0,
+  "gap": 1.655730012128931e-05,
+  "when": "2026-12-20T21:04:26.296530+00:00",
+  "layout": {
+    "i": 27,
+    "rec": {
+      "path": "challenges/meta_atom_library/solutions/241024_mfschubert_a522d59bd3da6f788398482bf559d58ef86530bf8ed491b602087d2d64ac6c86.json",
+      "eval_metric": "0.9513925529655229",
+      "minimum_width": "10.0",
+      "minimum_spacing": "11.0",
+      "binarization_degree": "1.0",
+      "metagrating_average_efficiency": "0.784097606096837",
+      "metagrating_average_relative_efficiency": "0.9738399752079235"
+    },
+    "sha": "132eaa30cd3e5abc682c23078d7f34d6b942bab9",
+    "shape": [
+      8,
+      80,
+      80
+    ],
+    "symmetries": [
+      "reflection_n_s"
+    ],
+    "thickness": 0.6249898812779331,
+    "mask_sha256": "aea249975477c5b5b53a88806164c8d9997374dddc047bf4b4f1aaac383bfadd"
+  },
+  "idx": 27,
+  "radius": 4.0,
+  "method": "normal",
+  "official": 0.9513925529655229,
+  "cpu": 0.53125,
+  "seconds": 0.5380939999595284,
+  "peak": 69791744
+}

@@ -1,0 +1,2510 @@
+{
+  "summary": {
+    "when": "2026-12-20T22:47:46.281570+00:00",
+    "n": 33,
+    "global_certified": 33,
+    "all_rotations_certified": 33,
+    "cpu": 4.359375
+  },
+  "results": [
+    {
+      "idx": 0,
+      "cases": [
+        {
+          "used": 144,
+          "turns": [
+            0,
+            2
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 0
+        },
+        {
+          "used": 144,
+          "turns": [
+            1,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 0
+        },
+        {
+          "used": 144,
+          "turns": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 0
+        }
+      ],
+      "global_certified": true,
+      "unrestricted_certified": true,
+      "cpu": 0.109375,
+      "development": true
+    },
+    {
+      "idx": 27,
+      "cases": [
+        {
+          "used": 196,
+          "turns": [
+            0,
+            2
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        },
+        {
+          "used": 196,
+          "turns": [
+            1,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        },
+        {
+          "used": 196,
+          "turns": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        }
+      ],
+      "global_certified": true,
+      "unrestricted_certified": true,
+      "cpu": 0.09375,
+      "development": true
+    },
+    {
+      "idx": 24,
+      "cases": [
+        {
+          "used": 169,
+          "turns": [
+            0,
+            2
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        },
+        {
+          "used": 144,
+          "turns": [
+            1,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        },
+        {
+          "used": 169,
+          "turns": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        }
+      ],
+      "global_certified": true,
+      "unrestricted_certified": true,
+      "cpu": 0.078125,
+      "development": true
+    },
+    {
+      "idx": 7,
+      "cases": [
+        {
+          "used": 144,
+          "turns": [
+            0,
+            2
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 2
+        },
+        {
+          "used": 144,
+          "turns": [
+            1,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 1
+        },
+        {
+          "used": 144,
+          "turns": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 2
+        }
+      ],
+      "global_certified": true,
+      "unrestricted_certified": true,
+      "cpu": 0.078125,
+      "development": false
+    },
+    {
+      "idx": 8,
+      "cases": [
+        {
+          "used": 324,
+          "turns": [
+            0,
+            2
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 6
+        },
+        {
+          "used": 196,
+          "turns": [
+            1,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        },
+        {
+          "used": 400,
+          "turns": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        }
+      ],
+      "global_certified": true,
+      "unrestricted_certified": true,
+      "cpu": 0.09375,
+      "development": false
+    },
+    {
+      "idx": 9,
+      "cases": [
+        {
+          "used": 196,
+          "turns": [
+            0,
+            2
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 6
+        },
+        {
+          "used": 196,
+          "turns": [
+            1,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 3
+        },
+        {
+          "used": 256,
+          "turns": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        }
+      ],
+      "global_certified": true,
+      "unrestricted_certified": true,
+      "cpu": 0.109375,
+      "development": false
+    },
+    {
+      "idx": 10,
+      "cases": [
+        {
+          "used": 196,
+          "turns": [
+            0,
+            2
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        },
+        {
+          "used": 144,
+          "turns": [
+            1,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 6
+        },
+        {
+          "used": 196,
+          "turns": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        }
+      ],
+      "global_certified": true,
+      "unrestricted_certified": true,
+      "cpu": 0.09375,
+      "development": false
+    },
+    {
+      "idx": 11,
+      "cases": [
+        {
+          "used": 256,
+          "turns": [
+            0,
+            2
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 5
+        },
+        {
+          "used": 256,
+          "turns": [
+            1,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        },
+        {
+          "used": 256,
+          "turns": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        }
+      ],
+      "global_certified": true,
+      "unrestricted_certified": true,
+      "cpu": 0.09375,
+      "development": false
+    },
+    {
+      "idx": 12,
+      "cases": [
+        {
+          "used": 144,
+          "turns": [
+            0,
+            2
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        },
+        {
+          "used": 256,
+          "turns": [
+            1,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        },
+        {
+          "used": 256,
+          "turns": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        }
+      ],
+      "global_certified": true,
+      "unrestricted_certified": true,
+      "cpu": 0.078125,
+      "development": false
+    },
+    {
+      "idx": 13,
+      "cases": [
+        {
+          "used": 144,
+          "turns": [
+            0,
+            2
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        },
+        {
+          "used": 144,
+          "turns": [
+            1,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        },
+        {
+          "used": 144,
+          "turns": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        }
+      ],
+      "global_certified": true,
+      "unrestricted_certified": true,
+      "cpu": 0.109375,
+      "development": false
+    },
+    {
+      "idx": 14,
+      "cases": [
+        {
+          "used": 289,
+          "turns": [
+            0,
+            2
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        },
+        {
+          "used": 324,
+          "turns": [
+            1,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        },
+        {
+          "used": 324,
+          "turns": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        }
+      ],
+      "global_certified": true,
+      "unrestricted_certified": true,
+      "cpu": 0.078125,
+      "development": false
+    },
+    {
+      "idx": 15,
+      "cases": [
+        {
+          "used": 256,
+          "turns": [
+            0,
+            2
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 5
+        },
+        {
+          "used": 144,
+          "turns": [
+            1,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        },
+        {
+          "used": 324,
+          "turns": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        }
+      ],
+      "global_certified": true,
+      "unrestricted_certified": true,
+      "cpu": 0.078125,
+      "development": false
+    },
+    {
+      "idx": 16,
+      "cases": [
+        {
+          "used": 196,
+          "turns": [
+            0,
+            2
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 5
+        },
+        {
+          "used": 196,
+          "turns": [
+            1,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        },
+        {
+          "used": 196,
+          "turns": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        }
+      ],
+      "global_certified": true,
+      "unrestricted_certified": true,
+      "cpu": 0.078125,
+      "development": false
+    },
+    {
+      "idx": 17,
+      "cases": [
+        {
+          "used": 256,
+          "turns": [
+            0,
+            2
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        },
+        {
+          "used": 256,
+          "turns": [
+            1,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        },
+        {
+          "used": 256,
+          "turns": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        }
+      ],
+      "global_certified": true,
+      "unrestricted_certified": true,
+      "cpu": 0.078125,
+      "development": false
+    },
+    {
+      "idx": 18,
+      "cases": [
+        {
+          "used": 144,
+          "turns": [
+            0,
+            2
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 6
+        },
+        {
+          "used": 305,
+          "turns": [
+            1,
+            3
+          ],
+          "optimal": true,
+          "kind": "pair",
+          "cell": 6,
+          "probes": [
+            {
+              "cell": 0,
+              "other": 1,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 6724,
+              "example": [
+                1,
+                1,
+                115,
+                0
+              ]
+            },
+            {
+              "cell": 1,
+              "other": 2,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 3844,
+              "example": [
+                1,
+                1,
+                105,
+                0
+              ]
+            },
+            {
+              "cell": 2,
+              "other": 3,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 1764,
+              "example": [
+                1,
+                1,
+                90,
+                0
+              ]
+            },
+            {
+              "cell": 3,
+              "other": 4,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 1417,
+              "example": [
+                1,
+                1,
+                96,
+                0
+              ]
+            },
+            {
+              "cell": 4,
+              "other": 5,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 1444,
+              "example": [
+                1,
+                1,
+                93,
+                0
+              ]
+            },
+            {
+              "cell": 5,
+              "other": 6,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 676,
+              "example": [
+                1,
+                1,
+                88,
+                0
+              ]
+            },
+            {
+              "cell": 6,
+              "other": 7,
+              "trials": 64,
+              "possible": false,
+              "max2_seen": 305,
+              "example": [
+                1,
+                1,
+                82,
+                -9
+              ]
+            }
+          ]
+        },
+        {
+          "used": 305,
+          "turns": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "optimal": true,
+          "kind": "pair",
+          "cell": 6,
+          "probes": [
+            {
+              "cell": 0,
+              "other": 1,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 7056,
+              "example": [
+                0,
+                0,
+                117,
+                0
+              ]
+            },
+            {
+              "cell": 1,
+              "other": 2,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 4225,
+              "example": [
+                0,
+                0,
+                106,
+                0
+              ]
+            },
+            {
+              "cell": 2,
+              "other": 3,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 2500,
+              "example": [
+                0,
+                0,
+                99,
+                0
+              ]
+            },
+            {
+              "cell": 3,
+              "other": 4,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 1769,
+              "example": [
+                0,
+                0,
+                94,
+                0
+              ]
+            },
+            {
+              "cell": 4,
+              "other": 5,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 1024,
+              "example": [
+                0,
+                0,
+                90,
+                0
+              ]
+            },
+            {
+              "cell": 5,
+              "other": 6,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 484,
+              "example": [
+                0,
+                1,
+                85,
+                0
+              ]
+            },
+            {
+              "cell": 6,
+              "other": 7,
+              "trials": 64,
+              "possible": false,
+              "max2_seen": 305,
+              "example": [
+                1,
+                1,
+                82,
+                -9
+              ]
+            }
+          ]
+        }
+      ],
+      "global_certified": true,
+      "unrestricted_certified": true,
+      "cpu": 0.28125,
+      "development": false
+    },
+    {
+      "idx": 19,
+      "cases": [
+        {
+          "used": 169,
+          "turns": [
+            0,
+            2
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        },
+        {
+          "used": 256,
+          "turns": [
+            1,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 6
+        },
+        {
+          "used": 293,
+          "turns": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "optimal": true,
+          "kind": "pair",
+          "cell": 6,
+          "probes": [
+            {
+              "cell": 0,
+              "other": 1,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 7225,
+              "example": [
+                0,
+                0,
+                117,
+                0
+              ]
+            },
+            {
+              "cell": 1,
+              "other": 2,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 4761,
+              "example": [
+                0,
+                0,
+                108,
+                0
+              ]
+            },
+            {
+              "cell": 2,
+              "other": 3,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 2601,
+              "example": [
+                0,
+                0,
+                99,
+                0
+              ]
+            },
+            {
+              "cell": 3,
+              "other": 4,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 2309,
+              "example": [
+                0,
+                0,
+                98,
+                0
+              ]
+            },
+            {
+              "cell": 4,
+              "other": 5,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 1936,
+              "example": [
+                0,
+                0,
+                96,
+                0
+              ]
+            },
+            {
+              "cell": 5,
+              "other": 6,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 900,
+              "example": [
+                0,
+                0,
+                89,
+                0
+              ]
+            },
+            {
+              "cell": 6,
+              "other": 7,
+              "trials": 64,
+              "possible": false,
+              "max2_seen": 293,
+              "example": [
+                0,
+                3,
+                82,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "global_certified": true,
+      "unrestricted_certified": true,
+      "cpu": 0.1875,
+      "development": false
+    },
+    {
+      "idx": 20,
+      "cases": [
+        {
+          "used": 256,
+          "turns": [
+            0,
+            2
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        },
+        {
+          "used": 144,
+          "turns": [
+            1,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        },
+        {
+          "used": 256,
+          "turns": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        }
+      ],
+      "global_certified": true,
+      "unrestricted_certified": true,
+      "cpu": 0.09375,
+      "development": false
+    },
+    {
+      "idx": 21,
+      "cases": [
+        {
+          "used": 361,
+          "turns": [
+            0,
+            2
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        },
+        {
+          "used": 324,
+          "turns": [
+            1,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 5
+        },
+        {
+          "used": 400,
+          "turns": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        }
+      ],
+      "global_certified": true,
+      "unrestricted_certified": true,
+      "cpu": 0.078125,
+      "development": false
+    },
+    {
+      "idx": 22,
+      "cases": [
+        {
+          "used": 144,
+          "turns": [
+            0,
+            2
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        },
+        {
+          "used": 144,
+          "turns": [
+            1,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 6
+        },
+        {
+          "used": 144,
+          "turns": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        }
+      ],
+      "global_certified": true,
+      "unrestricted_certified": true,
+      "cpu": 0.09375,
+      "development": false
+    },
+    {
+      "idx": 23,
+      "cases": [
+        {
+          "used": 144,
+          "turns": [
+            0,
+            2
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 6
+        },
+        {
+          "used": 256,
+          "turns": [
+            1,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        },
+        {
+          "used": 293,
+          "turns": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        }
+      ],
+      "global_certified": true,
+      "unrestricted_certified": true,
+      "cpu": 0.125,
+      "development": false
+    },
+    {
+      "idx": 25,
+      "cases": [
+        {
+          "used": 196,
+          "turns": [
+            0,
+            2
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 5
+        },
+        {
+          "used": 256,
+          "turns": [
+            1,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        },
+        {
+          "used": 289,
+          "turns": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        }
+      ],
+      "global_certified": true,
+      "unrestricted_certified": true,
+      "cpu": 0.0625,
+      "development": false
+    },
+    {
+      "idx": 26,
+      "cases": [
+        {
+          "used": 200,
+          "turns": [
+            0,
+            2
+          ],
+          "optimal": true,
+          "kind": "pair",
+          "cell": 6,
+          "probes": [
+            {
+              "cell": 0,
+              "other": 1,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 6889,
+              "example": [
+                0,
+                0,
+                116,
+                0
+              ]
+            },
+            {
+              "cell": 1,
+              "other": 2,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 5776,
+              "example": [
+                0,
+                0,
+                112,
+                0
+              ]
+            },
+            {
+              "cell": 2,
+              "other": 3,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 4900,
+              "example": [
+                0,
+                0,
+                109,
+                0
+              ]
+            },
+            {
+              "cell": 3,
+              "other": 4,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 3604,
+              "example": [
+                0,
+                0,
+                103,
+                0
+              ]
+            },
+            {
+              "cell": 4,
+              "other": 5,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 2116,
+              "example": [
+                0,
+                0,
+                98,
+                0
+              ]
+            },
+            {
+              "cell": 5,
+              "other": 6,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 676,
+              "example": [
+                0,
+                0,
+                87,
+                0
+              ]
+            },
+            {
+              "cell": 6,
+              "other": 7,
+              "trials": 92,
+              "possible": false,
+              "max2_seen": 200,
+              "example": [
+                0,
+                0,
+                80,
+                -16
+              ]
+            }
+          ]
+        },
+        {
+          "used": 144,
+          "turns": [
+            1,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 6
+        },
+        {
+          "used": 200,
+          "turns": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "optimal": true,
+          "kind": "pair",
+          "cell": 6,
+          "probes": [
+            {
+              "cell": 0,
+              "other": 1,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 6889,
+              "example": [
+                0,
+                0,
+                116,
+                0
+              ]
+            },
+            {
+              "cell": 1,
+              "other": 2,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 5776,
+              "example": [
+                0,
+                0,
+                112,
+                0
+              ]
+            },
+            {
+              "cell": 2,
+              "other": 3,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 4900,
+              "example": [
+                0,
+                0,
+                109,
+                0
+              ]
+            },
+            {
+              "cell": 3,
+              "other": 4,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 3604,
+              "example": [
+                0,
+                0,
+                103,
+                0
+              ]
+            },
+            {
+              "cell": 4,
+              "other": 5,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 2116,
+              "example": [
+                0,
+                0,
+                98,
+                0
+              ]
+            },
+            {
+              "cell": 5,
+              "other": 6,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 676,
+              "example": [
+                0,
+                0,
+                87,
+                0
+              ]
+            },
+            {
+              "cell": 6,
+              "other": 7,
+              "trials": 92,
+              "possible": false,
+              "max2_seen": 200,
+              "example": [
+                0,
+                0,
+                80,
+                -16
+              ]
+            }
+          ]
+        }
+      ],
+      "global_certified": true,
+      "unrestricted_certified": true,
+      "cpu": 0.3125,
+      "development": false
+    },
+    {
+      "idx": 28,
+      "cases": [
+        {
+          "used": 144,
+          "turns": [
+            0,
+            2
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 6
+        },
+        {
+          "used": 144,
+          "turns": [
+            1,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 3
+        },
+        {
+          "used": 144,
+          "turns": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "optimal": true,
+          "kind": "pair",
+          "cell": 6,
+          "probes": [
+            {
+              "cell": 0,
+              "other": 1,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 5776,
+              "example": [
+                0,
+                0,
+                112,
+                0
+              ]
+            },
+            {
+              "cell": 1,
+              "other": 2,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 2401,
+              "example": [
+                0,
+                0,
+                98,
+                0
+              ]
+            },
+            {
+              "cell": 2,
+              "other": 3,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 484,
+              "example": [
+                0,
+                0,
+                85,
+                0
+              ]
+            },
+            {
+              "cell": 3,
+              "other": 4,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 801,
+              "example": [
+                0,
+                0,
+                86,
+                0
+              ]
+            },
+            {
+              "cell": 4,
+              "other": 5,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 784,
+              "example": [
+                0,
+                0,
+                88,
+                0
+              ]
+            },
+            {
+              "cell": 5,
+              "other": 6,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 400,
+              "example": [
+                0,
+                1,
+                82,
+                0
+              ]
+            },
+            {
+              "cell": 6,
+              "other": 7,
+              "trials": 48,
+              "possible": false,
+              "max2_seen": 144,
+              "example": [
+                1,
+                1,
+                80,
+                0
+              ]
+            }
+          ]
+        }
+      ],
+      "global_certified": true,
+      "unrestricted_certified": true,
+      "cpu": 0.171875,
+      "development": false
+    },
+    {
+      "idx": 29,
+      "cases": [
+        {
+          "used": 144,
+          "turns": [
+            0,
+            2
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 6
+        },
+        {
+          "used": 144,
+          "turns": [
+            1,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        },
+        {
+          "used": 144,
+          "turns": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "optimal": true,
+          "kind": "pair",
+          "cell": 6,
+          "probes": [
+            {
+              "cell": 0,
+              "other": 1,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 5476,
+              "example": [
+                0,
+                0,
+                111,
+                0
+              ]
+            },
+            {
+              "cell": 1,
+              "other": 2,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 1936,
+              "example": [
+                0,
+                0,
+                96,
+                0
+              ]
+            },
+            {
+              "cell": 2,
+              "other": 3,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 576,
+              "example": [
+                0,
+                0,
+                85,
+                0
+              ]
+            },
+            {
+              "cell": 3,
+              "other": 4,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 730,
+              "example": [
+                0,
+                0,
+                89,
+                0
+              ]
+            },
+            {
+              "cell": 4,
+              "other": 5,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 788,
+              "example": [
+                0,
+                0,
+                88,
+                0
+              ]
+            },
+            {
+              "cell": 5,
+              "other": 6,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 361,
+              "example": [
+                0,
+                1,
+                83,
+                0
+              ]
+            },
+            {
+              "cell": 6,
+              "other": 7,
+              "trials": 44,
+              "possible": false,
+              "max2_seen": 144,
+              "example": [
+                1,
+                0,
+                80,
+                0
+              ]
+            }
+          ]
+        }
+      ],
+      "global_certified": true,
+      "unrestricted_certified": true,
+      "cpu": 0.171875,
+      "development": false
+    },
+    {
+      "idx": 30,
+      "cases": [
+        {
+          "used": 256,
+          "turns": [
+            0,
+            2
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 6
+        },
+        {
+          "used": 196,
+          "turns": [
+            1,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 6
+        },
+        {
+          "used": 256,
+          "turns": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 6
+        }
+      ],
+      "global_certified": true,
+      "unrestricted_certified": true,
+      "cpu": 0.09375,
+      "development": false
+    },
+    {
+      "idx": 31,
+      "cases": [
+        {
+          "used": 144,
+          "turns": [
+            0,
+            2
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        },
+        {
+          "used": 324,
+          "turns": [
+            1,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        },
+        {
+          "used": 324,
+          "turns": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        }
+      ],
+      "global_certified": true,
+      "unrestricted_certified": true,
+      "cpu": 0.078125,
+      "development": false
+    },
+    {
+      "idx": 32,
+      "cases": [
+        {
+          "used": 324,
+          "turns": [
+            0,
+            2
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        },
+        {
+          "used": 324,
+          "turns": [
+            1,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        },
+        {
+          "used": 324,
+          "turns": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        }
+      ],
+      "global_certified": true,
+      "unrestricted_certified": true,
+      "cpu": 0.09375,
+      "development": false
+    },
+    {
+      "idx": 33,
+      "cases": [
+        {
+          "used": 256,
+          "turns": [
+            0,
+            2
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 6
+        },
+        {
+          "used": 324,
+          "turns": [
+            1,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        },
+        {
+          "used": 324,
+          "turns": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        }
+      ],
+      "global_certified": true,
+      "unrestricted_certified": true,
+      "cpu": 0.109375,
+      "development": false
+    },
+    {
+      "idx": 34,
+      "cases": [
+        {
+          "used": 265,
+          "turns": [
+            0,
+            2
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        },
+        {
+          "used": 144,
+          "turns": [
+            1,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        },
+        {
+          "used": 265,
+          "turns": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        }
+      ],
+      "global_certified": true,
+      "unrestricted_certified": true,
+      "cpu": 0.109375,
+      "development": false
+    },
+    {
+      "idx": 35,
+      "cases": [
+        {
+          "used": 144,
+          "turns": [
+            0,
+            2
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        },
+        {
+          "used": 144,
+          "turns": [
+            1,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        },
+        {
+          "used": 144,
+          "turns": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        }
+      ],
+      "global_certified": true,
+      "unrestricted_certified": true,
+      "cpu": 0.125,
+      "development": false
+    },
+    {
+      "idx": 36,
+      "cases": [
+        {
+          "used": 144,
+          "turns": [
+            0,
+            2
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 6
+        },
+        {
+          "used": 256,
+          "turns": [
+            1,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        },
+        {
+          "used": 256,
+          "turns": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        }
+      ],
+      "global_certified": true,
+      "unrestricted_certified": true,
+      "cpu": 0.078125,
+      "development": false
+    },
+    {
+      "idx": 37,
+      "cases": [
+        {
+          "used": 196,
+          "turns": [
+            0,
+            2
+          ],
+          "optimal": true,
+          "kind": "pair",
+          "cell": 6,
+          "probes": [
+            {
+              "cell": 0,
+              "other": 1,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 7056,
+              "example": [
+                0,
+                0,
+                116,
+                0
+              ]
+            },
+            {
+              "cell": 1,
+              "other": 2,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 3969,
+              "example": [
+                0,
+                0,
+                105,
+                0
+              ]
+            },
+            {
+              "cell": 2,
+              "other": 3,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 1681,
+              "example": [
+                0,
+                0,
+                96,
+                0
+              ]
+            },
+            {
+              "cell": 3,
+              "other": 4,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 1613,
+              "example": [
+                0,
+                0,
+                92,
+                0
+              ]
+            },
+            {
+              "cell": 4,
+              "other": 5,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 1444,
+              "example": [
+                0,
+                0,
+                93,
+                0
+              ]
+            },
+            {
+              "cell": 5,
+              "other": 6,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 576,
+              "example": [
+                0,
+                0,
+                86,
+                0
+              ]
+            },
+            {
+              "cell": 6,
+              "other": 7,
+              "trials": 40,
+              "possible": false,
+              "max2_seen": 196,
+              "example": [
+                0,
+                0,
+                81,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "used": 144,
+          "turns": [
+            1,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 6
+        },
+        {
+          "used": 196,
+          "turns": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "optimal": true,
+          "kind": "pair",
+          "cell": 6,
+          "probes": [
+            {
+              "cell": 0,
+              "other": 1,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 7056,
+              "example": [
+                0,
+                0,
+                116,
+                0
+              ]
+            },
+            {
+              "cell": 1,
+              "other": 2,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 3969,
+              "example": [
+                0,
+                0,
+                105,
+                0
+              ]
+            },
+            {
+              "cell": 2,
+              "other": 3,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 1681,
+              "example": [
+                0,
+                0,
+                96,
+                0
+              ]
+            },
+            {
+              "cell": 3,
+              "other": 4,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 1613,
+              "example": [
+                0,
+                0,
+                92,
+                0
+              ]
+            },
+            {
+              "cell": 4,
+              "other": 5,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 1444,
+              "example": [
+                0,
+                0,
+                93,
+                0
+              ]
+            },
+            {
+              "cell": 5,
+              "other": 6,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 576,
+              "example": [
+                0,
+                0,
+                86,
+                0
+              ]
+            },
+            {
+              "cell": 6,
+              "other": 7,
+              "trials": 40,
+              "possible": false,
+              "max2_seen": 196,
+              "example": [
+                0,
+                0,
+                81,
+                0
+              ]
+            }
+          ]
+        }
+      ],
+      "global_certified": true,
+      "unrestricted_certified": true,
+      "cpu": 0.203125,
+      "development": false
+    },
+    {
+      "idx": 38,
+      "cases": [
+        {
+          "used": 225,
+          "turns": [
+            0,
+            2
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        },
+        {
+          "used": 144,
+          "turns": [
+            1,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        },
+        {
+          "used": 225,
+          "turns": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        }
+      ],
+      "global_certified": true,
+      "unrestricted_certified": true,
+      "cpu": 0.125,
+      "development": false
+    },
+    {
+      "idx": 39,
+      "cases": [
+        {
+          "used": 169,
+          "turns": [
+            0,
+            2
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        },
+        {
+          "used": 144,
+          "turns": [
+            1,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 6
+        },
+        {
+          "used": 185,
+          "turns": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "optimal": true,
+          "kind": "pair",
+          "cell": 6,
+          "probes": [
+            {
+              "cell": 0,
+              "other": 1,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 6084,
+              "example": [
+                0,
+                0,
+                112,
+                0
+              ]
+            },
+            {
+              "cell": 1,
+              "other": 2,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 2601,
+              "example": [
+                0,
+                0,
+                100,
+                0
+              ]
+            },
+            {
+              "cell": 2,
+              "other": 3,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 1024,
+              "example": [
+                0,
+                0,
+                90,
+                0
+              ]
+            },
+            {
+              "cell": 3,
+              "other": 4,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 1061,
+              "example": [
+                0,
+                0,
+                88,
+                0
+              ]
+            },
+            {
+              "cell": 4,
+              "other": 5,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 841,
+              "example": [
+                0,
+                0,
+                89,
+                0
+              ]
+            },
+            {
+              "cell": 5,
+              "other": 6,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 441,
+              "example": [
+                0,
+                0,
+                84,
+                0
+              ]
+            },
+            {
+              "cell": 6,
+              "other": 7,
+              "trials": 32,
+              "possible": false,
+              "max2_seen": 185,
+              "example": [
+                0,
+                3,
+                81,
+                5
+              ]
+            }
+          ]
+        }
+      ],
+      "global_certified": true,
+      "unrestricted_certified": true,
+      "cpu": 0.171875,
+      "development": false
+    },
+    {
+      "idx": 40,
+      "cases": [
+        {
+          "used": 196,
+          "turns": [
+            0,
+            2
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        },
+        {
+          "used": 144,
+          "turns": [
+            1,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        },
+        {
+          "used": 196,
+          "turns": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        }
+      ],
+      "global_certified": true,
+      "unrestricted_certified": true,
+      "cpu": 0.109375,
+      "development": false
+    },
+    {
+      "idx": 41,
+      "cases": [
+        {
+          "used": 144,
+          "turns": [
+            0,
+            2
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 6
+        },
+        {
+          "used": 196,
+          "turns": [
+            1,
+            3
+          ],
+          "optimal": true,
+          "kind": "self",
+          "cell": 7
+        },
+        {
+          "used": 289,
+          "turns": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "optimal": true,
+          "kind": "pair",
+          "cell": 6,
+          "probes": [
+            {
+              "cell": 0,
+              "other": 1,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 5929,
+              "example": [
+                0,
+                0,
+                113,
+                0
+              ]
+            },
+            {
+              "cell": 1,
+              "other": 2,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 2809,
+              "example": [
+                0,
+                0,
+                103,
+                0
+              ]
+            },
+            {
+              "cell": 2,
+              "other": 3,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 841,
+              "example": [
+                0,
+                1,
+                86,
+                0
+              ]
+            },
+            {
+              "cell": 3,
+              "other": 4,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 873,
+              "example": [
+                1,
+                0,
+                87,
+                0
+              ]
+            },
+            {
+              "cell": 4,
+              "other": 5,
+              "trials": 1,
+              "possible": true,
+              "max2_seen": 676,
+              "example": [
+                0,
+                0,
+                87,
+                0
+              ]
+            },
+            {
+              "cell": 5,
+              "other": 6,
+              "trials": 18,
+              "possible": true,
+              "max2_seen": 400,
+              "example": [
+                0,
+                3,
+                82,
+                0
+              ]
+            },
+            {
+              "cell": 6,
+              "other": 7,
+              "trials": 48,
+              "possible": false,
+              "max2_seen": 289,
+              "example": [
+                1,
+                0,
+                81,
+                0
+              ]
+            }
+          ]
+        }
+      ],
+      "global_certified": true,
+      "unrestricted_certified": true,
+      "cpu": 0.234375,
+      "development": false
+    }
+  ]
+}

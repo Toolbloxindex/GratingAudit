@@ -1,0 +1,8 @@
+# O2b. Longer tapered red-light check
+
+20 December 2026, 21:38 UTC. Exploratory follow-up after the O2 energy stop. The original 20 nm grating had an energy residual of −0.053 for the turned y input and pronounced late ringing. The same grating was used to explore seven observation lengths and three starts of a raised-cosine taper. At taper start 15 µm/c, end 60 to 75 µm/c, the target shifted by 0.00351 with final energy residual −0.00615. Longer lengths 90 to 120 µm/c showed continuing drift of 0.00333. This records the sensitivity. The 10 nm grating remains unevaluated.
+
+Retain the two independent windows 15 to 60 and 15 to 75 µm/c for both grids and both inputs at both orientations. Average power, never fields, across the two polarizations. Run the same flat and uniform limits with this convention. Use all previous O2 tolerances plus undesired incoming power on both sides below 0.001 of incident power. Screen 20 nm first. On the finer grid perform the previously least stable case first. If final energy exceeds 0.015 or drift exceeds 0.005 on a finer-grid case, stop for diagnosis. Name these measurements O2b and keep the original O2 records.
+
+The short 10 nm run extrapolates to 539 CPU seconds per case. Check resource use with an instrumented short simulation under the new measurement code before the long runs. Limit predicted individual cases to 600 CPU seconds and 1.8 GB. All computation remains local, one thread. Record raw full-wave power and confidence limits in the sense of numerical convergence only. No confidence interval over a population of designs and no claim of an independent fabricated device.
+
