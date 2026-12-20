@@ -187,22 +187,31 @@ def main():
         from optics import official11 as solver
 
         assert solver.n > 270 and np.allclose(np.array(solver.WAVES) * 1000, WAVES)
-        assert solver.fm.__version__ == "1.7.1"
+        assert solver.fm.__version__.removeprefix("v") == "1.7.1"
     for i in TARGETS:
         path = args.out / f"select-{i}.json"
         started = data.stamp()
         t = time.perf_counter()
         cpu = time.process_time()
-        if args.check:
+        if args.check or path.exists():
             d = json.loads(path.read_bytes())
             js = np.array(d["real"]) + 1j * np.array(d["imag"])
             out = choose(i, js)
             assert json.loads(json.dumps(out)) == d["decision"]
-        elif path.exists():
-            raise FileExistsError(path)
         else:
             ms, h, _ = get(i)
             js = solver.response(ms, h)
+            save(
+                OUT / "cache" / f"checkpoint-{i}.json",
+                {
+                    "real": js.real.tolist(),
+                    "imag": js.imag.tolist(),
+                    "cpu_s": time.process_time() - cpu,
+                    "started": started,
+                    "elapsed": time.perf_counter() - t,
+                    "peak": solver.peak(),
+                },
+            )
             out = choose(i, js)
             assert solver.grade(js)["mask"] == out["targets"]["original0"]["mask"]
             save(
