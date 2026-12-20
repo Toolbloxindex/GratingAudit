@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GratingAudit · Pitch and power</title>
+<style>@@CSS@@</style>
+</head>
+<body>
+<header>
+ <div class="page mast">
+  <div class="brand"><svg viewBox="0 0 42 32" width="42" height="32" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" aria-hidden="true"><path d="M4 23V9m7-5v24m7-17v10m7-15v20m7-13v6m7-12v18"/></svg><b>Grating<span>Audit</span></b></div>
+  <div class="cap mastnote">Public designs · Local analysis</div>
+  <nav aria-label="Studies"><a href="#geometry">Spacing</a><a href="#power">Power</a><a href="#methods">Evidence</a></nav>
+ </div>
+</header>
+<main class="page">
+ <section id="geometry" aria-labelledby="heading">
+  <div class="titleline">
+   <div><p class="cap">01 &nbsp; / &nbsp; Periodic clearance</p>
+   <h1 id="heading">How far apart must the rows be?</h1>
+   <p class="intro">All 36 binary layouts clear the common 60 nm gap. Explore what changes when the larger gaps requested inside individual cells must also hold between neighbors.</p></div>
+   <button id="save" class="outline">Export placement <span aria-hidden="true">↓</span></button>
+  </div>
+  <div class="instrument">
+    <div class="chooser">
+      <label>Library row<select id="row"></select></label>
+      <label>Allowed motion<select id="motion">
+        <option value="0">As supplied</option>
+        <option value="1">Padding + common turn</option>
+        <option value="2">Small shifts up to 5 nm</option>
+        <option value="3" selected>Shifts up to 10 nm + half turns</option>
+        <option value="4">Independent cardinal turns</option>
+      </select></label>
+      <label for="pitch"><span>Transverse pitch <output id="py" for="pitch"></output></span>
+       <input id="pitch" type="range" min="400" max="445" step="5" value="440"></label>
+    </div>
+    <div class="optical">
+      <div class="row"><p class="cap" id="drawingLabel"></p><span id="badge"></span></div>
+      <svg id="layout" viewBox="-70 -63 780 218" role="img" aria-labelledby="imgTitle imgText"></svg>
+      <div class="row annotation"><span id="gapPair"></span><span>Longitudinal repeat &nbsp; 3,200 nm</span></div>
+    </div>
+    <div class="metrics" aria-live="polite">
+      <div><p>Target clearance</p><b id="need"></b></div>
+      <div><p>Gap shown</p><b id="gap"></b></div>
+      <div><p>Smallest pitch</p><b id="first"></b></div>
+      <div><p>Cells changed</p><b id="moved"></b></div>
+    </div>
+    <div class="scenario">
+      <div class="row"><h2>Feasible at each pitch</h2><button class="textAction" id="jump">Use smallest pitch →</button></div>
+      <div class="buttons" id="options" aria-label="Transverse pitch in nm"></div>
+      <p class="caption" id="story"></p>
+      <details class="moves"><summary>Show the eight transformations</summary>
+       <div id="motions"></div><p class="caption">Quarter turns follow the two array axes. Offsets in nanometers are relative to the original cell origin. A common shift of the entire row has no effect on distance.</p>
+      </details>
+    </div>
+  </div>
+  <p class="fineprint">The solid row repeats into the faded copies. Contours are simplified for display. Every gap was computed from the original 5 nm squares. This study applies each file’s local spacing rule between cells. All 36 binary layouts already clear the benchmark’s standard 60 nm boundary.</p>
+  <div class="split">
+    <div>
+     <p class="cap">Nine known spacing failures</p><h2 class="head2">Eight can fit after a change</h2>
+     <p>Widening the row with at most a common 90° turn recovers four. Allowing 5 nm shifts along the row recovers seven. Only row 11 needs the additional motion in this comparison.</p>
+     <p>Full two-dimensional shifts with the same orientation rule never reduced a minimum pitch here. Independent quarter turns saved 5 nm on row 25. Row 40 stayed infeasible.</p>
+     <p class="hint">Select a row in the table to inspect its smallest pitch. A dash means infeasible through 445 nm.</p>
+    </div>
+    <div class="tableWrap"><table class="matrix">
+     <caption>Minimum pitch in nm</caption>
+     <thead><tr><th>Row</th><th>Gap</th><th>Pad</th><th>±5</th><th>±10¹</th><th>Free</th></tr></thead>
+     <tbody id="matrix"></tbody></table>
+     <p class="caption">¹ Also allows individual half turns. Free allows independent quarter turns and any legal integer shift.</p>
+    </div>
+  </div>
+ </section>
+ <section id="power" aria-labelledby="powerTitle">
+  <p class="cap">02 &nbsp; / &nbsp; Optical cost</p>
+  <h2 class="head2" id="powerTitle">How much light reaches the intended angle?</h2>
+  <p class="intro">These are separate, precomputed comparisons. Rotating cells or increasing the row spacing can change the useful light even when the target angle stays the same.</p>
+  <div id="powerPanel"></div>
+ </section>
+ <section id="methods">
+  <p class="cap">03 &nbsp; / &nbsp; Evidence</p>
+  <h2 class="head2">What the audit establishes</h2>
+  <div class="notes">
+   <div><h3>One public collection</h3><p>Of 42 designs credited to M. F. Schubert, 36 have binary pixels. Three were used during development. Of the 33 others, 13 request local gaps of 80 to 120 nm. The between-cell requirement here is an extra design assumption. One already meets that distance between cells as supplied. Four can meet it at 400 nm pitch after repositioning. The nine failures form the table above. This is a finite collection from one source.</p></div>
+   <div><h3>Physical clearance</h3><p>Each cell is repeated with 30 nm blank margins. Distance includes adjacent cells, diagonal copies, the end-to-start edge and each cell’s own vertical repeat. A feasible placement gives a lower bound. Independently checked upper bounds rule out every better fixed-pitch gap and every smaller tested transverse pitch in the full motion classes, even with real shifts.</p></div>
+   <div><h3>What still needs testing</h3><p>Neither local widths nor an image-based morphology measurement is the physical distance between different cells. A designer must supply the actual fabrication rules. The 5 nm pitch increments apply only to this study. Changes in period can open substrate diffraction orders. Simulations assume lossless materials, normal incidence and perfect repeated geometry.</p></div>
+  </div>
+  <details><summary>Inspect the source and verify the result</summary>
+   <p>Rows are numbered from zero in the pinned invrs-io list. Select a row above to show its immutable URL and digests. Diagrams are simplified. Distances use the full masks. This page makes no network requests.</p>
+   <pre id="origin"></pre>
+   <p>After downloading the numbered inputs, run these checks from the extracted GratingAudit folder with Python. The geometric certificate checks need only the standard library.</p>
+   <pre>python continuous/verify.py --raw cache/raw
+python continuous/verify_pitch.py --raw cache/raw
+python continuous/control_pitch.py --raw cache/raw
+python viewer/check_export.py GA-row11-pitch440.json --raw cache/raw</pre>
+   <p>The last command checks a JSON export. Replace its filename with your own. Without the raw data, omit <code>--raw cache/raw</code> to check an export against the saved results alone.</p>
+   <p>The numerical report, assumptions and failed controls are in the accompanying private package. See pitch/README.md, continuous/PITCH_CHECK.md, power/PLAN.md and optical/notes/SOURCES.md.</p>
+  </details>
+  <details><summary>Attribution and layout license</summary><p>Display contours are approximate, derived from the open library. The source credit includes designs initialized from work by Chen and colleagues.</p><pre>@@LICENSE@@</pre></details>
+ </section>
+</main>
+<footer class="page"><span>GratingAudit</span><span>Offline research demonstration · Numerical evidence only</span></footer>
+<script id="data" type="application/json">@@JSON@@</script>
+<script>@@JS@@</script>
+</body>
+</html>
