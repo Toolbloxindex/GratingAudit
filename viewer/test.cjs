@@ -82,3 +82,34 @@ assert.equal(gains[9].toFixed(2),"14.43");
 assert.equal(gains[10].toFixed(2),"-6.86");
 assert.equal(((Math.min(...b.relative)-Math.min(...a.relative))*100).toFixed(2),"5.50");
 if(!process.argv.includes("--stream"))console.log({total,passes,failed,spectra:data.power.length,invalid:8});
+const repairs=require('./repairs.js');
+const repairScore=JSON.parse(fs.readFileSync(path.resolve(__dirname,'..','optical','runs','Optics','O12b_score.json'),'utf8'));
+let checked=0;
+for(const row of ["31","15"])for(const grid of [885,1207])for(const series of ["all","new","repeated"]){
+ const s=repairs.select(data.repairs,row,series,grid);
+ const exact=repairScore.results[row][grid===885?"6":"7"][series];
+ assert.deepEqual(s.waves,exact.colors);
+ assert.equal(s.totals.length,3);
+ assert(!/undefined|NaN/.test(repairs.table(s)));
+ for(const [k,key] of ["template","x_area","x_cheap"].entries()){
+   const baseline=exact.measurements[key];
+   assert.deepEqual(s.totals[k].values,baseline.absolute);
+   assert(Math.abs(s.totals[k].eff-baseline.mean_abs*100)<1e-8);
+   assert(Math.abs(s.totals[k].rms-baseline.damage.rmse*100)<1e-8);
+ }
+ for(const wave of s.waves){
+   const fragment=repairs.detail(s,+wave);
+   assert.equal(fragment.split("\n").length,3);
+   for(const compact of [false,true]){
+    const svg=repairs.chart(s,wave,compact);
+    assert(!/undefined|NaN|Infinity|<script/.test(svg));
+    assert.equal(svg.split('<title>').length,1+2*s.waves.length);
+    checked++;
+   }
+ }
+}
+assert.equal(checked,176);
+assert.throws(()=>repairs.select(data.repairs,15,"train",885));
+assert.throws(()=>repairs.select(data.repairs,36,"all",1207));
+assert.throws(()=>repairs.select(data.repairs,31,"new",900));
+if(!process.argv.includes("--stream"))console.log("PASS",checked,"repair plots across all 12 summaries and 88 color readings");

@@ -155,5 +155,6 @@ if(typeof document!=="undefined") {
    setTimeout(()=>URL.revokeObjectURL(url),1200);
  };
  show();
+ GratingRepair.show(data.repairs);
  /*POWER*/
 }

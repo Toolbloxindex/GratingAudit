@@ -56,3 +56,18 @@ if(run('Boolean(data.band)')){
 const R=run('data.pair[2].map(x=>unpol(x,2))');
 assert.ok(Math.abs(R[1]-R[0]+.0686315)<.00001);
 console.log(n,'interactive states checked, two action handlers, energy and fine-grid red contrast verified.');
+if(run('Boolean(data.extra)')){
+  let probes=0;
+  for(let lang=0;lang<2;lang++)for(let q=0;q<2;q++)for(let probe=0;probe<4;probe++)for(let m=0;m<3;m++)for(let p=0;p<3;p++)for(let unit=0;unit<2;unit++){
+    const v=run('Object.assign(state,'+JSON.stringify({lang,q,probe,m,p,unit})+'); render(); extraPoint()');
+    assert.ok(v.w>v.lo&&v.w<v.hi);
+    assert.ok(Math.abs(v.delta-(v.observed-v.prediction))<1e-12);
+    if(probe===0&&q===1&&p===0&&unit===0)assert.ok(Math.abs(v.delta+run('data.extra.miss[state.m]'))<1.e-10);
+    const x=components.panel.innerHTML;
+    assert.ok(!/(NaN|undefined|Infinity|@@|\[object Object\])/.test(x));
+    assert.ok(x.includes(run('points(extraPoint().delta)')));
+    assert.ok(x.includes(lang?'Sensibilidad al proceso':'Process sensitivity'));
+    probes++;
+  }
+  console.log(probes+' additional wavelength controls, stress rows and interpolation deficits checked.');
+}

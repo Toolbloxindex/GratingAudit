@@ -1,0 +1,403 @@
+{
+  "utc": "2026-12-21T01:03:37.228047+00:00",
+  "files": {
+    "optics/o12b.py": "a63bf2de57e0ef553bda58cefb3260e1177df61bf65bd8690b7e27258f55a2f9",
+    "optics/o12.py": "a74aae357d90b22ffae14fb75ab8efa999b5b211587fa1382a01a85be65d610d",
+    "optics/o1.py": "5599735a3560d892a505350cb67ec0b2b520e1d7271f597679774c803cdb1d54",
+    "optics/data.py": "cb5304be0a83af249d3a86ee1a353f4c1180a08936016bf081d71a4fa070dbc7",
+    "optics/o0.py": "09c0fecc7bc6b570be980e1ae229d8f0e606d07dfc5a373c5ad48a1310d467e8",
+    "optics/benchmark.py": "5577805f4ac24652f171a7560a5b570f4da7d17177ad0d47fe9b1ee363385e28",
+    "optics/modal.py": "012b6174d792f5ec959e9e13a6e47fce5966477a863b0daf8b2425bb6632f599",
+    "optics/o3.py": "119dc3317c4aca17c7e608c97dce21fbc90b1f7bd740cb1a9e2e92df55f185d0",
+    "optics/place.py": "cc837548159c4c3ce578979d7264113b78844735ea4cfe0bde7947ba4f22a3b7",
+    "optics/placement2d.py": "0c26f3311787ee1741a49172f5ec5dfe26c0fb42bab5b60f5b56e27e92ddefdc",
+    "runs/Optics/O12b.md": "47e51017c3db34bb6241178911c282c19fdd9cc6a1cfc84b15b34de50e17a6a0",
+    "runs/Optics/O12.md": "ac615067150161f1541b8d762565760a23a211a7b65b70b79500589ddeb6ee12",
+    "runs/Optics/O12_lock.json": "26a86923942ed8899d088c8d26b15640e1f6768dbe25388bf4441f99c2b19db2",
+    "runs/Optics/O12_score.json": "32e53750844397e84a5f3b4b7bbc4499849f529d1fa5950d1ff179ebe57edb49",
+    "runs/Optics/O11_zero.json": "ee24bf7f97cd3220a806fe3baa50df6a990bdda578d627734185af67363bc4cd",
+    "runs/Optics/O3e_rows.csv": "1abf42d5d264b6d216b4b77790053083ae93bc8a1f0594536dd78009c7f0a57e"
+  },
+  "waves": [
+    450,
+    470,
+    490,
+    510,
+    530,
+    550,
+    570,
+    590,
+    610,
+    630,
+    650
+  ],
+  "repeated": [
+    450,
+    550,
+    630,
+    650
+  ],
+  "fresh": [
+    470,
+    490,
+    510,
+    530,
+    570,
+    590,
+    610
+  ],
+  "cases": [
+    {
+      "idx": 15,
+      "height": 0.5743438950957344,
+      "starting_template": "base",
+      "local": {
+        "width_target_nm": 80.0,
+        "space_target_nm": 80.0,
+        "local_width_nm": 85.0,
+        "local_space_nm": 80.0
+      },
+      "masks": {
+        "template": {
+          "turn": 0,
+          "layout_sha256": "79078138c47067b4927e15892d1c9721c602de635adb205b929e8f8a0ffe3d32",
+          "gap_nm": 65.0,
+          "periodic_nm": [
+            85,
+            65
+          ],
+          "plan": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "changed_template": 0,
+          "changed_supplied": 0,
+          "occupied": 14430
+        },
+        "x_area": {
+          "turn": 0,
+          "layout_sha256": "11210fe21280d8d84f5f70a52fc32b96b9e122eafa46f0542327be4fedea5232",
+          "gap_nm": 80.0,
+          "periodic_nm": [
+            85,
+            80
+          ],
+          "plan": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              -3,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "changed_template": 372,
+          "changed_supplied": 372,
+          "occupied": 14430
+        },
+        "x_cheap": {
+          "turn": 0,
+          "layout_sha256": "d956061641785a518f81797a9fb12516fd8c07db8acd06a37af5254b7417af4e",
+          "gap_nm": 80.0,
+          "periodic_nm": [
+            85,
+            80
+          ],
+          "plan": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "changed_template": 1624,
+          "changed_supplied": 1624,
+          "occupied": 14430
+        }
+      },
+      "direction": 1
+    },
+    {
+      "idx": 31,
+      "height": 0.5433071716998518,
+      "starting_template": "turned",
+      "local": {
+        "width_target_nm": 80.0,
+        "space_target_nm": 80.0,
+        "local_width_nm": 85.0,
+        "local_space_nm": 105.0
+      },
+      "masks": {
+        "template": {
+          "turn": 1,
+          "layout_sha256": "0b7c223c473f8cc993d3035f327c1c86425207a2915ad31bb1f2c19060ddf997",
+          "gap_nm": 74.33034373659252,
+          "periodic_nm": [
+            85,
+            80
+          ],
+          "plan": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "changed_template": 0,
+          "changed_supplied": 3102,
+          "occupied": 13350
+        },
+        "x_area": {
+          "turn": 1,
+          "layout_sha256": "c111c452cec30490f4d1bb48433d0c6b4f6f6bb481f93f315b06b68a11a36e9e",
+          "gap_nm": 80.15609770940699,
+          "periodic_nm": [
+            85,
+            85
+          ],
+          "plan": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              -1,
+              0
+            ],
+            [
+              3,
+              0,
+              0
+            ]
+          ],
+          "changed_template": 164,
+          "changed_supplied": 3082,
+          "occupied": 13350
+        },
+        "x_cheap": {
+          "turn": 1,
+          "layout_sha256": "cd8940d83bf5a5b3ddcd708fc7ff3a31a45669ef1fd4c91384ef0cdc5f0f4a2a",
+          "gap_nm": 80.0,
+          "periodic_nm": [
+            85,
+            80
+          ],
+          "plan": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "changed_template": 1352,
+          "changed_supplied": 3102,
+          "occupied": 13350
+        }
+      },
+      "direction": 1
+    }
+  ]
+}

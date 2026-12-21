@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="428" viewBox="0 0 1060 428" role="img" aria-labelledby="name desc">
+<title id="name">Effect of two spacing repairs on useful light</title>
+<desc id="desc">The 440 nanometer pitch repair on row 11 loses 4.66 percentage points on average. The 410 nanometer pitch repair on row 32 loses 0.58. These are wavelength samples in coupled simulations.</desc>
+<rect width="1060" height="428" rx="20" fill="#102f42"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="35" y="49" font-weight="700" fill="#f3f5f4" font-size="24">Change in useful light</text>
+<text x="1023" y="48" text-anchor="end" fill="#b9d1db" font-size="16">SIMULATION   /   885 MODES</text>
+<text x="35" y="81" font-size="16" fill="#c1d9e3">Percentage points of incident power in the +1 order</text>
+<path d="M66 108H737" fill="none" stroke="#305163"/><text x="50" y="114" fill="#b9d1db" text-anchor="end" font-size="15">6</text>
+<path d="M66 136H737" fill="none" stroke="#305163"/><text x="50" y="142" fill="#b9d1db" text-anchor="end" font-size="15">4</text>
+<path d="M66 164H737" fill="none" stroke="#305163"/><text x="50" y="170" fill="#b9d1db" text-anchor="end" font-size="15">2</text>
+<path d="M66 192H737" fill="none" stroke="#9bb6c3"/><text x="50" y="198" fill="#b9d1db" text-anchor="end" font-size="15">0</text>
+<path d="M66 220H737" fill="none" stroke="#305163"/><text x="50" y="226" fill="#b9d1db" text-anchor="end" font-size="15">-2</text>
+<path d="M66 248H737" fill="none" stroke="#305163"/><text x="50" y="254" fill="#b9d1db" text-anchor="end" font-size="15">-4</text>
+<path d="M66 276H737" fill="none" stroke="#305163"/><text x="50" y="282" fill="#b9d1db" text-anchor="end" font-size="15">-6</text>
+<path d="M66 304H737" fill="none" stroke="#305163"/><text x="50" y="310" fill="#b9d1db" text-anchor="end" font-size="15">-8</text>
+<path d="M66 332H737" fill="none" stroke="#305163"/><text x="50" y="338" fill="#b9d1db" text-anchor="end" font-size="15">-10</text>
+<text x="93" y="360" text-anchor="middle" fill="#d2e7ec" font-size="16">450</text>
+<text x="155" y="360" text-anchor="middle" fill="#d2e7ec" font-size="16">470</text>
+<text x="217" y="360" text-anchor="middle" fill="#d2e7ec" font-size="16">490</text>
+<text x="279" y="360" text-anchor="middle" fill="#d2e7ec" font-size="16">510</text>
+<text x="341" y="360" text-anchor="middle" fill="#d2e7ec" font-size="16">530</text>
+<text x="403" y="360" text-anchor="middle" fill="#d2e7ec" font-size="16">550</text>
+<text x="465" y="360" text-anchor="middle" fill="#d2e7ec" font-size="16">570</text>
+<text x="527" y="360" text-anchor="middle" fill="#d2e7ec" font-size="16">590</text>
+<text x="589" y="360" text-anchor="middle" fill="#d2e7ec" font-size="16">610</text>
+<text x="651" y="360" text-anchor="middle" fill="#d2e7ec" font-size="16">630</text>
+<text x="713" y="360" text-anchor="middle" fill="#d2e7ec" font-size="16">650</text>
+<text x="400" y="400" fill="#d2e7ec" text-anchor="middle" font-size="16">Wavelength (nm)</text>
+<rect x="73" y="192.000" width="18" height="56.369" fill="#ffb381"><title>450 nm, row 11, -4.026 points</title></rect>
+<rect x="135" y="192.000" width="18" height="55.689" fill="#ffb381"><title>470 nm, row 11, -3.978 points</title></rect>
+<rect x="197" y="192.000" width="18" height="107.153" fill="#ffb381"><title>490 nm, row 11, -7.654 points</title></rect>
+<rect x="259" y="192.000" width="18" height="92.585" fill="#ffb381"><title>510 nm, row 11, -6.613 points</title></rect>
+<rect x="321" y="192.000" width="18" height="75.998" fill="#ffb381"><title>530 nm, row 11, -5.428 points</title></rect>
+<rect x="383" y="192.000" width="18" height="102.022" fill="#ffb381"><title>550 nm, row 11, -7.287 points</title></rect>
+<rect x="445" y="192.000" width="18" height="58.267" fill="#ffb381"><title>570 nm, row 11, -4.162 points</title></rect>
+<rect x="507" y="192.000" width="18" height="19.603" fill="#ffb381"><title>590 nm, row 11, -1.400 points</title></rect>
+<rect x="569" y="192.000" width="18" height="120.713" fill="#ffb381"><title>610 nm, row 11, -8.622 points</title></rect>
+<rect x="631" y="130.730" width="18" height="61.270" fill="#ffb381"><title>630 nm, row 11, 4.376 points</title></rect>
+<rect x="693" y="192.000" width="18" height="91.271" fill="#ffb381"><title>650 nm, row 11, -6.519 points</title></rect>
+<g transform="translate(787 136)"><circle r="6" cx="4" cy="-6" fill="#ffb381"/><text x="22" font-size="17" font-weight="700" fill="#ffffff">Row 11 · 440 nm</text><text x="0" y="43" font-size="36" font-weight="700" fill="#ffb381">-4.66 pt</text><text x="0" y="69" fill="#bad5dd" font-size="15">Mean over 11 samples</text></g>
+<rect x="95" y="192.000" width="18" height="13.690" fill="#65e0d1"><title>450 nm, row 32, -0.978 points</title></rect>
+<rect x="157" y="192.000" width="18" height="29.778" fill="#65e0d1"><title>470 nm, row 32, -2.127 points</title></rect>
+<rect x="219" y="192.000" width="18" height="11.222" fill="#65e0d1"><title>490 nm, row 32, -0.802 points</title></rect>
+<rect x="281" y="192.000" width="18" height="4.839" fill="#65e0d1"><title>510 nm, row 32, -0.346 points</title></rect>
+<rect x="343" y="192.000" width="18" height="9.999" fill="#65e0d1"><title>530 nm, row 32, -0.714 points</title></rect>
+<rect x="405" y="192.000" width="18" height="9.579" fill="#65e0d1"><title>550 nm, row 32, -0.684 points</title></rect>
+<rect x="467" y="190.543" width="18" height="1.457" fill="#65e0d1"><title>570 nm, row 32, 0.104 points</title></rect>
+<rect x="529" y="192.000" width="18" height="41.103" fill="#65e0d1"><title>590 nm, row 32, -2.936 points</title></rect>
+<rect x="591" y="147.476" width="18" height="44.524" fill="#65e0d1"><title>610 nm, row 32, 3.180 points</title></rect>
+<rect x="653" y="192.000" width="18" height="20.768" fill="#65e0d1"><title>630 nm, row 32, -1.483 points</title></rect>
+<rect x="715" y="186.731" width="18" height="5.269" fill="#65e0d1"><title>650 nm, row 32, 0.376 points</title></rect>
+<g transform="translate(787 261)"><circle r="6" cx="4" cy="-6" fill="#65e0d1"/><text x="22" font-size="17" font-weight="700" fill="#ffffff">Row 32 · 410 nm</text><text x="0" y="43" font-size="36" font-weight="700" fill="#65e0d1">-0.58 pt</text><text x="0" y="69" fill="#bad5dd" font-size="15">Mean over 11 samples</text></g>
+</g></svg>

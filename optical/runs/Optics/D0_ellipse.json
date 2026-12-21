@@ -1,0 +1,253 @@
+{
+  "utc": "2026-12-20T23:44:00.336996+00:00",
+  "commit": "ea91d4fb45684cd4ea3e5b7652ebe25d39c1e637",
+  "library": "ellipse",
+  "bytes": 31560054,
+  "sha256": "55850205b94f2e3eb46b89feb0732de4f66f6242c32ebc897beafc834c09f049",
+  "loader_sha256": "c3a9235e5aac1a2c1e9cf49eaffde64382c5e5508d67e1ae8d81f90d628dc3d9",
+  "names": [
+    [
+      "lenx",
+      [
+        49,
+        1
+      ],
+      "double"
+    ],
+    [
+      "leny",
+      [
+        49,
+        1
+      ],
+      "double"
+    ],
+    [
+      "phase",
+      [
+        2,
+        49,
+        49,
+        441
+      ],
+      "double"
+    ],
+    [
+      "transmission",
+      [
+        2,
+        49,
+        49,
+        441
+      ],
+      "double"
+    ],
+    [
+      "wavelength_m",
+      [
+        441,
+        1
+      ],
+      "double"
+    ]
+  ],
+  "materials": {
+    "TiO2": {
+      "bytes": 23832,
+      "sha256": "16cdcab4f32fa86611ab02cc31625bd91b8eed98c3472a885f88ca893058a084",
+      "wavelength_nm": {
+        "shape": [
+          441
+        ],
+        "dtype": "float64",
+        "finite": 441,
+        "n": 441,
+        "range": [
+          310.0,
+          750.0
+        ]
+      },
+      "real_index": {
+        "shape": [
+          441
+        ],
+        "dtype": "float64",
+        "finite": 441,
+        "n": 441,
+        "range": [
+          2.3135567954887932,
+          3.3520987140931986
+        ]
+      },
+      "imag_index": {
+        "shape": [
+          441
+        ],
+        "dtype": "float64",
+        "finite": 441,
+        "n": 441,
+        "range": [
+          -0.6723994514367844,
+          0.0
+        ]
+      },
+      "band_real": [
+        2.341273442100481,
+        2.500295688008222
+      ],
+      "band_imag": [
+        0.0,
+        0.0
+      ]
+    },
+    "SiO2": {
+      "bytes": 23832,
+      "sha256": "61aa166b67beed0e09bea6b48f7cfee8a54c9ee9b002d803a1d4d1692aff6bda",
+      "wavelength_nm": {
+        "shape": [
+          441
+        ],
+        "dtype": "float64",
+        "finite": 441,
+        "n": 441,
+        "range": [
+          310.0,
+          750.0
+        ]
+      },
+      "real_index": {
+        "shape": [
+          441
+        ],
+        "dtype": "float64",
+        "finite": 441,
+        "n": 441,
+        "range": [
+          1.4542445912331146,
+          1.4852116328578062
+        ]
+      },
+      "imag_index": {
+        "shape": [
+          441
+        ],
+        "dtype": "float64",
+        "finite": 441,
+        "n": 441,
+        "range": [
+          0.0,
+          0.0
+        ]
+      },
+      "band_real": [
+        1.4565400134311328,
+        1.4655853964434262
+      ],
+      "band_imag": [
+        0.0,
+        0.0
+      ]
+    },
+    "cutoff_nm": 511.6006962398193
+  },
+  "arrays": {
+    "lenx": {
+      "shape": [
+        49,
+        1
+      ],
+      "dtype": "float64",
+      "finite": 49,
+      "n": 49,
+      "range": [
+        6.000000000000001e-08,
+        3.0000000000000004e-07
+      ]
+    },
+    "leny": {
+      "shape": [
+        49,
+        1
+      ],
+      "dtype": "float64",
+      "finite": 49,
+      "n": 49,
+      "range": [
+        6.000000000000001e-08,
+        3.0000000000000004e-07
+      ]
+    },
+    "phase": {
+      "shape": [
+        2,
+        49,
+        49,
+        441
+      ],
+      "dtype": "float64",
+      "finite": 2117682,
+      "n": 2117682,
+      "range": [
+        4.0058926548125484e-07,
+        6.283183606751622
+      ]
+    },
+    "transmission": {
+      "shape": [
+        2,
+        49,
+        49,
+        441
+      ],
+      "dtype": "float64",
+      "finite": 2117682,
+      "n": 2117682,
+      "range": [
+        6.098635961310914e-07,
+        1.0210026721600225
+      ]
+    },
+    "wavelength_m": {
+      "shape": [
+        441,
+        1
+      ],
+      "dtype": "float64",
+      "finite": 441,
+      "n": 441,
+      "range": [
+        3.1e-07,
+        7.5e-07
+      ]
+    }
+  },
+  "wavelength_step_nm": [
+    0.9999999999998863,
+    1.0000000000001137
+  ],
+  "all": {
+    "n": 2117682,
+    "negative": 0,
+    "above_one": 461892,
+    "range": [
+      6.098635961310914e-07,
+      1.0210026721600225
+    ],
+    "finite": 2117682
+  },
+  "band": {
+    "n": 965202,
+    "negative": 0,
+    "above_one": 290823,
+    "range": [
+      6.393272064870351e-05,
+      1.0210026721600225
+    ],
+    "finite": 965202
+  },
+  "absolute_rotation_error": {
+    "max": 0.029039673800146437,
+    "median": 1.7107121819126547e-07,
+    "q99": 0.0004112984816872607
+  }
+}

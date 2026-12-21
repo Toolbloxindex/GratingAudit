@@ -106,3 +106,14 @@ footer pre{max-width:760px}
 .allwaves .track{height:11px}
 .allwaves .val{top:-3px}
 @media(min-width:841px){.allwaves .split{position:sticky;top:10px}}
+.extra{border:1px solid var(--border);border-radius:13px;background:#f7faf9;padding:18px 22px;margin-top:24px}
+.extra-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:26px;margin-top:9px}
+.extra-grid .pair{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;border-bottom:1px solid #d5dedc}
+.extra-grid .pair b{white-space:nowrap;font-family:var(--mono)}
+.extra-value{font-size:clamp(24px,3.8vw,33px);font-weight:620;letter-spacing:-.03em;line-height:1.15;margin:13px 0 6px;font-variant-numeric:tabular-nums}
+.interp{display:block;width:100%;height:auto;overflow:visible}
+.interp text{font:13px system-ui,sans-serif;font-variant-numeric:tabular-nums;fill:#37505d}
+.interp text[font-weight]{fill:var(--ink);font-weight:700}
+.probes button{white-space:nowrap}
+@media(max-width:840px){.extra-grid{grid-template-columns:1fr;gap:6px}.extra-grid svg{max-width:530px;justify-self:center}}
+@media(max-width:540px){.extra{padding:14px 12px}.extra .probes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:3px}.extra-grid .pair{font-size:13px}.interp text{font-size:15px}.extra .eyebrow{font-size:10px}}

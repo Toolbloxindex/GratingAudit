@@ -12,7 +12,7 @@
  <div class="page mast">
   <div class="brand"><svg viewBox="0 0 42 32" width="42" height="32" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" aria-hidden="true"><path d="M4 23V9m7-5v24m7-17v10m7-15v20m7-13v6m7-12v18"/></svg><b>Grating<span>Audit</span></b></div>
   <div class="cap mastnote">Public designs · Local analysis</div>
-  <nav aria-label="Studies"><a href="#geometry">Spacing</a><a href="#power">Power</a><a href="#methods">Evidence</a></nav>
+  <nav aria-label="Studies"><a href="#geometry">Spacing</a><a href="#power">Power</a><a href="#repairs">Repairs</a><a href="#methods">Evidence</a></nav>
  </div>
 </header>
 <main class="page">
@@ -78,8 +78,35 @@
   <p class="intro">The 410 nm repair met the pilot limits on the grid. The 440 nm repair lost too much useful light. Compare these two fixed layouts separately from the geometry controls above.</p>
   <div id="powerPanel"></div>
  </section>
+ <section id="repairs" aria-labelledby="repairsTitle">
+  <p class="cap">03 &nbsp; / &nbsp; Same pitch, two objectives</p>
+  <h2 class="head2" id="repairsTitle">Preserve the spectrum or send more light?</h2>
+  <p class="intro">Keep the pitch at 400 nm and apply an extra 80 nm spacing rule. One repair displaces the least occupied area. The other changes the fewest cells, then minimizes movement. Both pass the spacing check.</p>
+  <div class="repairCard">
+   <div class="chooser">
+    <label>Starting design<select id="repRow"><option value="31">31 · Quarter turn</option><option value="15">15 · Supplied</option></select></label>
+    <label>Sampled wavelengths<select id="repSet"><option value="all">All eleven</option><option value="new">Seven new colors</option><option value="repeated">Four earlier colors</option></select></label>
+    <label>Fourier resolution<select id="repGrid"><option value="1207">1,207 modes</option><option value="885">885 modes</option></select></label>
+   </div>
+   <div class="repBody">
+    <p id="repDecision" role="status"></p>
+    <div class="rpTable">
+     <table><caption class="srOnly">Same-pitch designs and simulated optical outcomes</caption>
+      <thead><tr><th>Design</th><th>Gap<br>nm</th><th>Displaced<br>area</th><th>RMS change<br>points</th><th>Mean<br>efficiency</th></tr></thead>
+      <tbody id="repTotals"></tbody></table>
+    </div>
+    <p class="caption">The root mean square (RMS) change compares each color and circular input against the starting template. A lower value means a closer match. Efficiency is the share of incident power in the intended diffraction order.</p>
+    <h3>Change from the starting spectrum</h3>
+    <div class="repLegend"><span>● &nbsp;Least area</span><span>◆ &nbsp;Fewest cells</span><small>Mean of both inputs · percentage points</small></div>
+    <div id="repPlot"></div>
+    <p class="caption">The two input changes can cancel in the chart. The RMS calculation above counts them separately. Select a wavelength below for both simulated efficiencies.</p>
+    <div class="repInputs"><label>Wavelength<select id="repWave"></select></label><p id="repChannels" aria-live="polite"></p></div>
+   </div>
+  </div>
+  <p class="fineprint">These two numerical comparisons are the cases where the repairs differed. Row 36 gave the same geometry for both. Area is counted against the chosen starting template. The extra spacing rule goes beyond the nominal 60 nm boundary.</p>
+ </section>
  <section id="methods">
-  <p class="cap">03 &nbsp; / &nbsp; Evidence</p>
+  <p class="cap">04 &nbsp; / &nbsp; Evidence</p>
   <h2 class="head2">What the audit establishes</h2>
   <div class="notes">
    <div><h3>One public collection</h3><p>Of 42 designs credited to M. F. Schubert, 36 have binary pixels. Three were used during development. Of the 33 others, 13 request local gaps of 80 to 120 nm. The between-cell requirement here is an extra design assumption. One already meets that distance between cells as supplied. Four can meet it at 400 nm pitch after repositioning. The nine failures form the table above. This is a finite collection from one source.</p></div>
@@ -95,7 +122,7 @@ python continuous/verify_pitch.py --raw cache/raw
 python continuous/control_pitch.py --raw cache/raw
 python viewer/check_export.py GA-row11-pitch440.json --raw cache/raw</pre>
    <p>The last command checks a JSON export. Replace its filename with your own. Without the raw data, omit <code>--raw cache/raw</code> to check an export against the saved results alone.</p>
-   <p>The numerical report, assumptions and failed controls are in the accompanying private package. See pitch/README.md, continuous/PITCH_CHECK.md, power/PLAN.md and optical/notes/SOURCES.md.</p>
+   <p>The numerical report, assumptions and failed controls are in the GratingAudit source repository. See pitch/README.md, continuous/PITCH_CHECK.md, power/PLAN.md, optical/notes/REPAIR.md and optical/notes/SOURCES.md.</p>
   </details>
   <details><summary>Attribution and layout license</summary><p>Display contours are approximate, derived from the open library. The source credit includes designs initialized from work by Chen and colleagues.</p><pre>@@LICENSE@@</pre></details>
  </section>

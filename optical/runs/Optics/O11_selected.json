@@ -1,0 +1,922 @@
+{
+  "utc": "2026-12-21T00:46:38.578389+00:00",
+  "controls": {
+    "use_zero_sha256": "ee24bf7f97cd3220a806fe3baa50df6a990bdda578d627734185af67363bc4cd"
+  },
+  "registered": true,
+  "selection": [
+    {
+      "idx": 15,
+      "index": 0,
+      "selector_gap": 0.0023173026121990903,
+      "max_error": 0.0009267969103798901,
+      "ambiguous": false,
+      "target": 80,
+      "initial": {
+        "gap_nm": 65.0,
+        "width_nm": 85,
+        "spacing_nm": 65,
+        "layout_sha256": "79078138c47067b4927e15892d1c9721c602de635adb205b929e8f8a0ffe3d32",
+        "closest": {
+          "gap_nm": 65.0,
+          "cell": 6,
+          "other": 7,
+          "offset": [
+            1,
+            0
+          ],
+          "corner_a": [
+            73,
+            33
+          ],
+          "corner_b": [
+            86,
+            33
+          ]
+        }
+      },
+      "turned": {
+        "gap_nm": 60.0,
+        "width_nm": 85,
+        "spacing_nm": 60,
+        "layout_sha256": "c4a054233f06c71ca4eea2c294ebbfee336b2d487d04c8f59a47569ba5e9d6b9",
+        "closest": {
+          "gap_nm": 60.0,
+          "cell": 7,
+          "other": 7,
+          "offset": [
+            0,
+            1
+          ],
+          "corner_a": [
+            24,
+            74
+          ],
+          "corner_b": [
+            24,
+            86
+          ]
+        }
+      },
+      "choices": {
+        "half": {
+          "plan": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "gap_nm": 80.0,
+          "width_nm": 85,
+          "spacing_nm": 80,
+          "layout_sha256": "d956061641785a518f81797a9fb12516fd8c07db8acd06a37af5254b7417af4e",
+          "closest": {
+            "gap_nm": 80.0,
+            "cell": 5,
+            "other": 5,
+            "offset": [
+              0,
+              1
+            ],
+            "corner_a": [
+              53,
+              72
+            ],
+            "corner_b": [
+              53,
+              88
+            ]
+          }
+        },
+        "x": {
+          "plan": [
+            [
+              0,
+              -15,
+              0
+            ],
+            [
+              0,
+              -16,
+              0
+            ],
+            [
+              0,
+              -15,
+              0
+            ],
+            [
+              0,
+              -14,
+              0
+            ],
+            [
+              0,
+              -9,
+              0
+            ],
+            [
+              2,
+              -3,
+              0
+            ],
+            [
+              0,
+              -5,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "gap_nm": 80.0,
+          "width_nm": 85,
+          "spacing_nm": 80,
+          "layout_sha256": "58223e0952257123474f404b1e741eb680c5e533a9cbf1ca7a9546854cd2c679",
+          "closest": {
+            "gap_nm": 80.0,
+            "cell": 5,
+            "other": 5,
+            "offset": [
+              0,
+              1
+            ],
+            "corner_a": [
+              15,
+              72
+            ],
+            "corner_b": [
+              15,
+              88
+            ]
+          }
+        },
+        "xy": {
+          "plan": [
+            [
+              0,
+              -15,
+              -19
+            ],
+            [
+              0,
+              -16,
+              17
+            ],
+            [
+              2,
+              -16,
+              -16
+            ],
+            [
+              0,
+              -14,
+              12
+            ],
+            [
+              0,
+              -9,
+              4
+            ],
+            [
+              2,
+              -3,
+              -2
+            ],
+            [
+              0,
+              -5,
+              -3
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "gap_nm": 80.0,
+          "width_nm": 85,
+          "spacing_nm": 80,
+          "layout_sha256": "c71d2954ebdd61b4bcb1e9c2edfc8a8ce4feadd4f4d1ff122a21460084016a5d",
+          "closest": {
+            "gap_nm": 80.0,
+            "cell": 5,
+            "other": 5,
+            "offset": [
+              0,
+              1
+            ],
+            "corner_a": [
+              15,
+              70
+            ],
+            "corner_b": [
+              15,
+              86
+            ]
+          }
+        },
+        "turn_mirror": {
+          "plan": [
+            [
+              0,
+              0,
+              -19
+            ],
+            [
+              0,
+              -16,
+              0
+            ],
+            [
+              0,
+              -15,
+              0
+            ],
+            [
+              0,
+              -14,
+              0
+            ],
+            [
+              0,
+              0,
+              6
+            ],
+            [
+              2,
+              -3,
+              0
+            ],
+            [
+              0,
+              -3,
+              0
+            ],
+            [
+              0,
+              0,
+              -3
+            ]
+          ],
+          "gap_nm": 80.0,
+          "width_nm": 85,
+          "spacing_nm": 80,
+          "layout_sha256": "0cc4e9a32b6a1b4e33f6cd3d384b33e79b454725e0b60fdb481faec1a73edfbe",
+          "closest": {
+            "gap_nm": 80.0,
+            "cell": 5,
+            "other": 5,
+            "offset": [
+              0,
+              1
+            ],
+            "corner_a": [
+              15,
+              72
+            ],
+            "corner_b": [
+              15,
+              88
+            ]
+          }
+        }
+      },
+      "per_class": {
+        "representative": 0,
+        "either": 0,
+        "half": 64,
+        "x": 128,
+        "xy": 128,
+        "turn_mirror": 64,
+        "fixed_mirror": 0
+      }
+    },
+    {
+      "idx": 31,
+      "index": 0,
+      "selector_gap": 0.005683773729831754,
+      "max_error": 0.0007707281645911168,
+      "ambiguous": false,
+      "target": 80,
+      "initial": {
+        "gap_nm": 60.0,
+        "width_nm": 85,
+        "spacing_nm": 60,
+        "layout_sha256": "ed23c7c0d3fdb0963f214618f58cd94773daf049370c8e2f031f0943dade87d7",
+        "closest": {
+          "gap_nm": 60.0,
+          "cell": 7,
+          "other": 7,
+          "offset": [
+            0,
+            1
+          ],
+          "corner_a": [
+            31,
+            74
+          ],
+          "corner_b": [
+            31,
+            86
+          ]
+        }
+      },
+      "turned": {
+        "gap_nm": 74.33034373659252,
+        "width_nm": 85,
+        "spacing_nm": 80,
+        "layout_sha256": "0b7c223c473f8cc993d3035f327c1c86425207a2915ad31bb1f2c19060ddf997",
+        "closest": {
+          "gap_nm": 74.33034373659252,
+          "cell": 6,
+          "other": 7,
+          "offset": [
+            1,
+            0
+          ],
+          "corner_a": [
+            72,
+            25
+          ],
+          "corner_b": [
+            86,
+            30
+          ]
+        }
+      },
+      "choices": {
+        "half": {
+          "plan": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "gap_nm": 80.0,
+          "width_nm": 85,
+          "spacing_nm": 80,
+          "layout_sha256": "cd8940d83bf5a5b3ddcd708fc7ff3a31a45669ef1fd4c91384ef0cdc5f0f4a2a",
+          "closest": {
+            "gap_nm": 80.0,
+            "cell": 6,
+            "other": 7,
+            "offset": [
+              1,
+              0
+            ],
+            "corner_a": [
+              70,
+              35
+            ],
+            "corner_b": [
+              86,
+              35
+            ]
+          }
+        },
+        "x": {
+          "plan": [
+            [
+              1,
+              -15,
+              0
+            ],
+            [
+              1,
+              -17,
+              0
+            ],
+            [
+              1,
+              -15,
+              0
+            ],
+            [
+              1,
+              -13,
+              0
+            ],
+            [
+              1,
+              -11,
+              0
+            ],
+            [
+              1,
+              -5,
+              0
+            ],
+            [
+              1,
+              -4,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "gap_nm": 80.0,
+          "width_nm": 85,
+          "spacing_nm": 80,
+          "layout_sha256": "11ac226c391a1bb07c396591a94175367425c34af45c7983ed172bf86ddfb4b5",
+          "closest": {
+            "gap_nm": 80.0,
+            "cell": 7,
+            "other": 0,
+            "offset": [
+              1,
+              0
+            ],
+            "corner_a": [
+              74,
+              37
+            ],
+            "corner_b": [
+              90,
+              37
+            ]
+          }
+        },
+        "xy": {
+          "plan": [
+            [
+              1,
+              -16,
+              -20
+            ],
+            [
+              1,
+              -17,
+              19
+            ],
+            [
+              1,
+              -15,
+              -17
+            ],
+            [
+              1,
+              -13,
+              16
+            ],
+            [
+              1,
+              -11,
+              -14
+            ],
+            [
+              1,
+              -5,
+              5
+            ],
+            [
+              1,
+              -4,
+              -5
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "gap_nm": 81.39410298049853,
+          "width_nm": 85,
+          "spacing_nm": 90,
+          "layout_sha256": "8402fe5d5a1f101b747862d84667ee8abf2ee0e01831fa67a9072ce6868d5372",
+          "closest": {
+            "gap_nm": 81.39410298049853,
+            "cell": 7,
+            "other": 0,
+            "offset": [
+              1,
+              0
+            ],
+            "corner_a": [
+              73,
+              26
+            ],
+            "corner_b": [
+              89,
+              23
+            ]
+          }
+        },
+        "turn_mirror": {
+          "plan": [
+            [
+              1,
+              0,
+              -20
+            ],
+            [
+              1,
+              -17,
+              0
+            ],
+            [
+              1,
+              -15,
+              0
+            ],
+            [
+              1,
+              0,
+              -16
+            ],
+            [
+              3,
+              -13,
+              0
+            ],
+            [
+              1,
+              0,
+              8
+            ],
+            [
+              1,
+              -4,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "gap_nm": 90.0,
+          "width_nm": 85,
+          "spacing_nm": 90,
+          "layout_sha256": "3ad1e15882f180d69d2a5900093b6d303bcb0bb7b4cb10eeb09a390698fecffe",
+          "closest": {
+            "gap_nm": 90.0,
+            "cell": 7,
+            "other": 7,
+            "offset": [
+              0,
+              1
+            ],
+            "corner_a": [
+              31,
+              71
+            ],
+            "corner_b": [
+              31,
+              89
+            ]
+          }
+        }
+      },
+      "per_class": {
+        "representative": 0,
+        "either": 64,
+        "half": 128,
+        "x": 128,
+        "xy": 128,
+        "turn_mirror": 128,
+        "fixed_mirror": 0
+      }
+    },
+    {
+      "idx": 36,
+      "index": 0,
+      "selector_gap": 0.00017586738261077262,
+      "max_error": 0.0008887147457973255,
+      "ambiguous": false,
+      "target": 80,
+      "initial": {
+        "gap_nm": 60.0,
+        "width_nm": 85,
+        "spacing_nm": 60,
+        "layout_sha256": "8935d44f2e04e76c811fa1f264e89fc7d694f7da3e7e187e611ca08c0f3fe184",
+        "closest": {
+          "gap_nm": 60.0,
+          "cell": 6,
+          "other": 6,
+          "offset": [
+            0,
+            1
+          ],
+          "corner_a": [
+            51,
+            74
+          ],
+          "corner_b": [
+            51,
+            86
+          ]
+        }
+      },
+      "turned": {
+        "gap_nm": 70.178344238091,
+        "width_nm": 85,
+        "spacing_nm": 75,
+        "layout_sha256": "9933aaf98830a8195f87a7dc2e875714704cff1a8411c8f58b625f7c3a0268ad",
+        "closest": {
+          "gap_nm": 70.178344238091,
+          "cell": 6,
+          "other": 7,
+          "offset": [
+            1,
+            0
+          ],
+          "corner_a": [
+            74,
+            51
+          ],
+          "corner_b": [
+            88,
+            50
+          ]
+        }
+      },
+      "choices": {
+        "x": {
+          "plan": [
+            [
+              1,
+              -16,
+              0
+            ],
+            [
+              1,
+              -17,
+              0
+            ],
+            [
+              1,
+              -16,
+              0
+            ],
+            [
+              1,
+              -14,
+              0
+            ],
+            [
+              1,
+              -10,
+              0
+            ],
+            [
+              1,
+              -4,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              2,
+              0
+            ]
+          ],
+          "gap_nm": 80.0,
+          "width_nm": 85,
+          "spacing_nm": 80,
+          "layout_sha256": "b5cc5cc3d94069a16c21d97a99a037321b84987e85001503698c1bf708194670",
+          "closest": {
+            "gap_nm": 80.0,
+            "cell": 7,
+            "other": 0,
+            "offset": [
+              1,
+              0
+            ],
+            "corner_a": [
+              74,
+              35
+            ],
+            "corner_b": [
+              90,
+              35
+            ]
+          }
+        },
+        "xy": {
+          "plan": [
+            [
+              1,
+              -17,
+              20
+            ],
+            [
+              1,
+              -17,
+              -19
+            ],
+            [
+              1,
+              -16,
+              18
+            ],
+            [
+              1,
+              -14,
+              -16
+            ],
+            [
+              1,
+              -10,
+              13
+            ],
+            [
+              1,
+              -4,
+              -4
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              3,
+              2,
+              -2
+            ]
+          ],
+          "gap_nm": 80.0,
+          "width_nm": 85,
+          "spacing_nm": 80,
+          "layout_sha256": "42eaf1ccb5391b8222caae625061eb8003fa7cc3011ff9ea27791e7a9f39be45",
+          "closest": {
+            "gap_nm": 80.0,
+            "cell": 7,
+            "other": 7,
+            "offset": [
+              0,
+              1
+            ],
+            "corner_a": [
+              39,
+              70
+            ],
+            "corner_b": [
+              39,
+              86
+            ]
+          }
+        },
+        "turn_mirror": {
+          "plan": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              19
+            ],
+            [
+              1,
+              0,
+              -17
+            ],
+            [
+              1,
+              -14,
+              0
+            ],
+            [
+              1,
+              0,
+              13
+            ],
+            [
+              1,
+              0,
+              -4
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              2,
+              0
+            ]
+          ],
+          "gap_nm": 80.0,
+          "width_nm": 85,
+          "spacing_nm": 80,
+          "layout_sha256": "8aa57f5a095e8d0af1104228b211baf0691f3a3afd9f2fd845579b2d696132eb",
+          "closest": {
+            "gap_nm": 80.0,
+            "cell": 7,
+            "other": 7,
+            "offset": [
+              0,
+              1
+            ],
+            "corner_a": [
+              30,
+              72
+            ],
+            "corner_b": [
+              30,
+              88
+            ]
+          }
+        }
+      },
+      "per_class": {
+        "representative": 0,
+        "either": 0,
+        "half": 0,
+        "x": 128,
+        "xy": 128,
+        "turn_mirror": 128,
+        "fixed_mirror": 2
+      }
+    }
+  ],
+  "rows": [],
+  "cpu": 0.0,
+  "peak": 112193536
+}

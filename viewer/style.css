@@ -124,3 +124,16 @@ nav{width:100%;justify-content:space-between}.mast{gap:16px}.chooser,#powerPanel
 th,td{font-size:12px;padding:6px 3px}.buttons{gap:4px}#motions{grid-template-columns:repeat(2,1fr)}.metrics p{font-size:12px}.metrics b{font-size:21px}
 }
 @media print{.optical,.buttons button{print-color-adjust:exact;-webkit-print-color-adjust:exact}nav,.outline{display:none}.split,#power{break-inside:avoid}}
+.repairCard{margin-top:24px;border:1px solid var(--line);border-radius:16px;background:white;overflow:hidden}
+.repairCard .chooser{border-radius:0;box-shadow:none;border:0;border-bottom:1px solid var(--line);background:#f8fbfb}
+.repBody{padding:24px 28px}.rpTable{overflow-x:auto;margin:15px 0 8px}
+.rpTable th,.rpTable td{padding:12px 8px}.rpTable tr:nth-child(2){color:#006763}.rpTable tbody tr:nth-child(3){color:#974727}
+.rpTable tbody td:nth-child(4),.rpTable tbody td:nth-child(5){font-weight:655}
+.repBody .srOnly{position:absolute;overflow:hidden;clip-path:inset(50%);width:1px;height:1px}
+#repDecision{font-size:clamp(16px,1.8vw,22px);font-weight:575;max-width:920px;line-height:1.35;letter-spacing:-.02em}
+.repBody h3{margin:28px 0 13px}.repLegend{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;font-size:14px;color:#006763;font-weight:625}
+.repLegend span:nth-child(2){color:#974727}.repLegend small{color:var(--muted);font-weight:450;font-size:13px}
+#repPlot{margin:12px 0 10px}#repPlot svg{width:100%;height:auto;display:block}
+.repInputs{display:grid;grid-template-columns:158px 1fr;gap:23px;margin-top:18px;padding:18px;background:var(--tint);border-radius:9px;align-items:center}
+#repChannels{color:#17454e;white-space:pre-line;font-size:15px;font-variant-numeric:tabular-nums}
+@media(max-width:680px){.repInputs,.repairCard .chooser{grid-template-columns:1fr;gap:12px}.repBody,.repairCard .chooser{padding:14px}.rpTable th,.rpTable td{font-size:12px;padding:7px 3px}.repLegend{font-size:13px}.rpTable th{font-size:11px}}

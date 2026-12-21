@@ -20,7 +20,7 @@ def power(m,n):
 def check():
     if not __debug__:raise RuntimeError('do not use Python -O for receipt checks')
     locked=0
-    for name in ['O3_lock.json','O5_lock.json','O6_lock.json','O7_lock.json','O8_split.json','O9_lock.json','O9a_lock.json','O3f_review_lock.json','O10_lock.json']:
+    for name in ['O3_lock.json','O5_lock.json','O6_lock.json','O7_lock.json','O8_split.json','O9_lock.json','O9a_lock.json','O3f_review_lock.json','O10_lock.json','O9b_lock.json','O11_lock.json','D1_lock.json','O12_lock.json','O12b_lock.json']:
         if not (BASE/name).exists():continue
         d=load(name)
         for k in ('plan','assignment'):
@@ -176,6 +176,67 @@ def check():
             assert (d['limit_nm']>=80)==d['feasible']
             close(d['mean_converted'],r['rows'][0]['mean_converted'])
         reports.append('O9a')
+    if (BASE/'D1_ellipse.json').exists():
+        for key in ['fin','ellipse']:
+            src=load(f'D0_{key}.json')
+            d=load(f'D1_{key}.json')
+            assert d['source_sha256']==src['sha256']
+            assert d['quick_check'] and d['schedule']==load('D1_fin.json')['schedule']
+            for side,n in [('upper',1225),('lower',1176)]:
+                limits=d[side]
+                for cut,entries in limits['results'].items():
+                    init=entries['anchors']
+                    assert len(entries)==25 and init['shapes']==n and float(cut)==init['threshold']
+                    for m,report in entries.items():
+                        assert report['coarse_pass']==init['coarse_pass']
+                        assert report['severe']==init['severe']
+                        assert report['severe']==report['detected']+report['remaining_severe']
+                        assert report['strict_detected']<=report['detected']
+                        assert report['remaining_severe']<=report['uncaught']<=report['false_pass']
+                        assert report['safe_escalation']==report['early_stop']+(190-report['budget'])*report['remaining_pass']
+                        if report['severe']:close(report['recall'],report['detected']/report['severe'])
+                        if report['full_retest']:close(report['escalation_savings'],1-report['safe_escalation']/report['full_retest'])
+                report=limits['results']['0.8']
+                assert report['low_2']['remaining_severe']==0 and report['cutoff_20']['detected']==0
+            assert not d['upper']['bar_met']
+        reports.append('D1')
+    if (BASE/'O5b_geometry.json').exists():
+        d=load('O5b_score.json')
+        geo=load('O5b_geometry.json')['rows']
+        assert len(geo)==8
+        robust=True
+        for key,series in d['pairs'].items():
+            for i,(before,after) in enumerate(series):
+                delta=d['effects'][key][i]
+                for q,v in enumerate([before,after]):
+                    power(v,3)
+                    g=next(r for r in geo if r['case']==key and r['turn']==q)
+                    assert g['layout_sha256']==v['layout_sha256']
+                    close(g['gap_nm'],g['witness']['gap_nm'])
+                close(delta['red'],mean(after['absolute'][-1])-mean(before['absolute'][-1]))
+                close(delta['relative'],after['min_rel']-before['min_rel'])
+                robust=robust and delta['red']<=-.04 and (i==0 or delta['relative']>.02)
+        assert robust==d['verdict']['robust']
+        reports.append('O5b_geometry')
+    if (BASE/'O10_low.json').exists():
+        from optics.check_extra import sampling
+        assert sampling()>=208
+    if (BASE/'O11_zero.json').exists():
+        from optics.check_extra import edits
+        assert edits()>0
+        reports.append('O11')
+    if (BASE/'O12_score.json').exists():
+        from optics.check_field import repairs
+        assert repairs()>0
+        reports.append('O12')
+    if (BASE/'O12b_score.json').exists():
+        from optics.check_field import broadband
+        assert broadband()==156
+        reports.append('O12b')
+    if (BASE/'O9b_score.json').exists():
+        from optics.check_field import order
+        assert order()>0
+        reports.append('O9b')
     for f in ['O10_low.json','O10_high.json','O5b_score.json','O6_score.json','O6_high.json','O7_score.json','O7_high.json']:
         if (BASE/f).exists():load(f);reports.append(Path(f).stem)
     return dict(locked_references=locked,reports=reports,layout_count=len(all_rows),held_count=len(rows),

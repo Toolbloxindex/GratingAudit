@@ -1,6 +1,6 @@
 'use strict';
 const data=JSON.parse(document.getElementById('data').textContent);
-const state={lang:0,q:1,w:2,unit:0,p:0,m:2,full:0};
+const state={lang:0,q:1,w:2,unit:0,p:0,m:2,full:0,probe:0};
 const waves=[450,550,650], inks=['#3c69bb','#349062','#b9503e'];
 const activeWaves=()=>state.full?data.band.waves:waves;
 const localModel=()=>state.full?data.band.local:(data.official||data.anchor);
@@ -105,7 +105,7 @@ function optics(){
    <div class="grid${state.full?' allwaves':''}">${plot(pair)}${energy(pair)}</div>
    <div class="tip">${T('At the finest resolution with unpolarized input, the turn steers more blue and green power but less red. The three-color average changes by just ','Con la resolución más alta y luz sin polarizar, el giro desvía más potencia azul y verde, pero menos roja. La media de los tres colores cambia solo ')}<b>${points(delta)}</b>${T(' of incident power. That tradeoff matters when choosing a design for a specific color.',' de la potencia incidente. Ese equilibrio importa al elegir un diseño para un color concreto.')}</div>
    <p class="help">${T('A relative efficiency of 90% can still produce a dim beam if most of the incident light reflects. The energy split always uses incoming power.','Una eficiencia relativa del 90% puede dejar un haz débil si se refleja la mayor parte de la luz. El reparto de energía siempre se refiere a la potencia incidente.')}</p>
-   ${spectrumNote()}${validation()}
+   ${spectrumNote()}${betweenColors()}${validation()}
   </section>`;
 }
 function spectrumNote(){
@@ -114,6 +114,59 @@ function spectrumNote(){
   const avg=delta.reduce((x,y)=>x+y,0)/delta.length,lower=relMin(best[1])-relMin(best[0]);
   return `<p class="compare">${T('At 1,207 modes the unpolarized change in incident power sent to +1 is ','Con 1207 modos y luz sin polarizar, el cambio de potencia incidente desviada al orden +1 es de ')}<b>${points(delta[9])}</b> ${T('at 630 nm and ','a 630 nm y de ')}<b>${points(delta[10])}</b> ${T('at 650 nm.','a 650 nm.')}</p>
   <p class="help">${T('Over the eleven sampled colors the mean incident-power change is ','En los once colores simulados, la variación media de potencia incidente es de ')}${points(avg)}. ${T('The minimum relative efficiency over all 22 circular inputs changes by ','La eficiencia relativa mínima de las 22 entradas circulares cambia en ')}${points(lower)}. ${T('These samples alone cannot establish performance between them.','Estas muestras por sí solas no determinan el rendimiento entre ellas.')}</p>`;
+}
+function extraPoint(){
+  const row=data.band.pairs[state.m][state.q],point=data.extra.pairs[state.m][state.q];
+  const w=data.extra.waves[state.probe],i=Math.floor((w-450)/20),lo=450+i*20,hi=lo+20;
+  const left=ev(row,i).value,right=ev(row,i+1).value,observed=ev(point,state.probe).value;
+  const phase=(w-lo)/20,prediction=left+(right-left)*phase;
+  return {w,lo,hi,left,right,phase,prediction,observed,delta:observed-prediction};
+}
+function betweenColors(){
+  if(!data.extra)return '';
+  const c=extraPoint(),values=[c.left,c.right,c.observed];
+  const bottom=Math.max(0,Math.floor((Math.min(...values)-.012)*20)/20);
+  const top=Math.min(1,Math.ceil((Math.max(...values)+.012)*20)/20);
+  const y=v=>18+145*(top-v)/(top-bottom);
+  const x=56+344*c.phase,cy=y(c.observed),py=y(c.prediction);
+  const color=c.delta<0?'#ab452e':'#086f62';
+  const ticks=[0,1,2,3].map(i=>bottom+i*(top-bottom)/3);
+  const anchor=(x,v,w)=>`<circle cx="${x}" cy="${y(v)}" r="4" fill="#28495a"/>
+    <text x="${x}" y="185" text-anchor="middle">${w}</text>`;
+  const name=w=>Number.isInteger(w)?String(w):fmt(w,w===522.25522409?2:1);
+  const orientation=state.q?T('Turned','Girada'):T('As supplied','Original');
+  const label=T('Calculated power','Potencia calculada')+' '+pct(c.observed)+', '+T('linear estimate','estimación lineal')+' '+pct(c.prediction);
+  return `<div class="extra">
+   <div class="head"><div><span class="eyebrow">${T('Between samples','Entre muestras')}</span>
+   <h3>${T('What a straight line misses','Lo que oculta una recta')}</h3></div>
+   ${choose('probe',data.extra.waves.map(w=>name(w)+' nm'),T('Extra wavelength','Longitud adicional'),'probes')}</div>
+   <p class="help">${orientation} · ${[T('Unpolarized','Sin polarizar'),T('Right circular','Circular derecha'),T('Left circular','Circular izquierda')][state.p]} · ${data.pair[state.m][0].terms} ${T('modes','modos')} · ${state.unit?T('relative to transmission','respecto a la luz transmitida'):T('relative to incoming power','respecto a la luz incidente')}</p>
+   <div class="extra-grid">
+   <svg class="interp" viewBox="0 0 442 200" role="img" aria-label="${label}">
+   ${ticks.map(v=>`<path d="M56 ${y(v)} H400" stroke="#d3dddb"/><text x="44" y="${y(v)+4}" text-anchor="end">${pct(v,1)}</text>`).join('')}
+   <path d="M56 ${y(c.left)} L400 ${y(c.right)}" fill="none" stroke="#738e9b" stroke-dasharray="6 4" stroke-width="2.1"/>
+   ${anchor(56,c.left,c.lo)}${anchor(400,c.right,c.hi)}
+   <path d="M${x} ${py} V${cy}" stroke="${color}" stroke-width="2.25"/>
+   <circle cx="${x}" cy="${py}" r="5.2" fill="#fff" stroke="#617c89" stroke-width="2"/>
+   <circle cx="${x}" cy="${cy}" r="5.7" fill="${color}" stroke="#fff" stroke-width="1.5"/>
+   <text x="${x}" y="185" fill="${color}" font-weight="700" text-anchor="middle">${name(c.w)} nm</text>
+   </svg>
+   <div>
+   <div class="pair"><span>${T('Linear estimate','Estimación lineal')}</span><b>${pct(c.prediction)}</b></div>
+   <div class="pair"><span>${T('Calculated at ','Cálculo a ')}${name(c.w)} nm</span><b>${pct(c.observed)}</b></div>
+   <div class="extra-value" style="color:${color}">${points(c.delta)}</div>
+   <p class="small">${T('Calculated minus estimated at the selected wavelength. Both neighboring dots come from the eleven-color run.','Potencia calculada menos estimada en la longitud elegida. Los puntos vecinos proceden de las once muestras iniciales.')}</p>
+   </div></div>
+   <p class="help">${T('At 600 nm a simple midpoint catches a dip in the turned layout. Probing near diffraction cutoffs alone missed this feature. The samples do not certify a continuous spectrum.','A 600 nm, el punto medio revela una caída en la disposición girada. El muestreo junto a los umbrales de difracción pasó por alto este efecto. Las muestras no certifican un espectro continuo.')}</p>
+  </div>`;
+}
+function stressNote(){
+  if(!data.extra)return '';
+  const rowNames=[T('10 nm shorter','10 nm menos de altura'),T('10 nm taller','10 nm más de altura'),T('5 nm erosion','Erosión de 5 nm'),T('5 nm dilation','Dilatación de 5 nm')];
+  return `<h3>${T('Process sensitivity','Sensibilidad al proceso')}</h3>
+   <p>${T('The nominal effect fails the stress test. Removing one edge pixel reverses the relative advantage. Adding one pixel reduces the two guards to 25 nm each. The corresponding 55 and 50 nm gaps fall outside the nominal 60 nm guarantee.','El efecto nominal no supera la prueba. Eliminar un píxel del borde invierte la ventaja relativa. Añadir uno reduce cada margen a 25 nm. Las separaciones resultantes de 55 y 50 nm quedan fuera de la garantía nominal de 60 nm.')}</p>
+   ${table([T('Perturbation','Perturbación'),T('Red, absolute','Rojo, absoluta'),T('Worst relative','Mínima relativa')],data.extra.stress.map((v,i)=>[rowNames[i],points(v[0]),points(v[1])]))}
+   <p class="small">${T('Turned minus supplied at 885 modes and three wavelengths. The edge changes use a four-neighbor pixel grid. These are digital perturbations with no measured manufacturing probability.','Girada menos original, con 885 modos y tres longitudes de onda. Se modifican los cuatro vecinos de cada píxel. Estas pruebas digitales no estiman probabilidades de fabricación.')}</p>`;
 }
 function validation(){
   const head=[T('Modes','Modos'),'450 nm','550 nm','650 nm',T('Worst relative','Mínima relativa')];
@@ -136,6 +189,7 @@ function validation(){
    <p>${T('Normal incidence from fused silica into air. The array repeats every 3.2 µm along the deflection axis and 0.4 µm across it. Each coupled result uses lossless materials and a 5 nm binary mask, with SPECTRA-RCWA in complex double precision at 615 and 885 modes and complex single precision at 1,207.','Incidencia normal desde sílice fundida hacia el aire. La matriz se repite cada 3,2 µm en el eje de desviación y cada 0,4 µm en el transversal. El cálculo acoplado usa materiales sin pérdidas y una máscara binaria de 5 nm, con SPECTRA-RCWA en doble precisión compleja a 615 y 885 modos y en precisión simple compleja a 1207.')}</p>
    <p>${T('At 615 modes, changing precision shifted any channel by at most ','Con 615 modos, cambiar la precisión alteró cada canal como máximo ')}${fmt(summary.precision*100,4)} pp. ${T('Subdividing the same pixels to 2.5 nm changed the orientation contrast by at most ','Al subdividir los mismos píxeles a 2,5 nm, la diferencia entre orientaciones cambió como máximo ')}${fmt(summary.pixel*100,3)} pp.</p>
    <p>${check}</p>
+   ${stressNote()}
    <p>${T('This is a selected numerical example. It does not show measured hardware performance, superiority at every wavelength or an improvement to the published leaderboard. The other development cases had less stable effects.','Este ejemplo numérico fue seleccionado. No demuestra el rendimiento de un dispositivo fabricado, superioridad en cada longitud de onda ni una mejora de la clasificación publicada. Los demás ejemplos iniciales mostraron efectos menos estables.')}</p>
   </details>`;
 }

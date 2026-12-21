@@ -1,0 +1,4588 @@
+{
+  "utc": "2026-12-21T00:04:55.067374+00:00",
+  "controls": {
+    "synthetic_masks": 24,
+    "comparisons": 864,
+    "real_pose_checks": [
+      {
+        "idx": 15,
+        "common": 0,
+        "cell": 6,
+        "n_poses": 98
+      },
+      {
+        "idx": 15,
+        "common": 1,
+        "cell": 6,
+        "n_poses": 98
+      },
+      {
+        "idx": 31,
+        "common": 0,
+        "cell": 3,
+        "n_poses": 1782
+      },
+      {
+        "idx": 31,
+        "common": 1,
+        "cell": 1,
+        "n_poses": 2730
+      },
+      {
+        "idx": 36,
+        "common": 0,
+        "cell": 7,
+        "n_poses": 50
+      },
+      {
+        "idx": 36,
+        "common": 1,
+        "cell": 6,
+        "n_poses": 10
+      }
+    ]
+  },
+  "registered": false,
+  "selection": null,
+  "rows": [
+    {
+      "idx": 15,
+      "index": 0,
+      "ordered_layout": "79078138c47067b4927e15892d1c9721c602de635adb205b929e8f8a0ffe3d32",
+      "occupied": 14430,
+      "largest_squared": 256,
+      "baselines": [
+        {
+          "common": 0,
+          "witness": {
+            "gap_nm": 65.0,
+            "cell": 6,
+            "other": 7,
+            "offset": [
+              1,
+              0
+            ],
+            "corner_a": [
+              73,
+              33
+            ],
+            "corner_b": [
+              86,
+              33
+            ]
+          },
+          "layout_sha256": "79078138c47067b4927e15892d1c9721c602de635adb205b929e8f8a0ffe3d32",
+          "periodic_nm": [
+            85,
+            65
+          ]
+        },
+        {
+          "common": 1,
+          "witness": {
+            "gap_nm": 60.0,
+            "cell": 7,
+            "other": 7,
+            "offset": [
+              0,
+              1
+            ],
+            "corner_a": [
+              24,
+              74
+            ],
+            "corner_b": [
+              24,
+              86
+            ]
+          },
+          "layout_sha256": "c4a054233f06c71ca4eea2c294ebbfee336b2d487d04c8f59a47569ba5e9d6b9",
+          "periodic_nm": [
+            85,
+            60
+          ]
+        }
+      ],
+      "tests": {
+        "supplied": {
+          "common_area": null,
+          "rot_area": {
+            "cost": 1624,
+            "plan": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "common": 0,
+            "lower_bound": {
+              "bound": 1624,
+              "base": 0,
+              "extra": 1624,
+              "edge_extra_original_order": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1624,
+                0
+              ]
+            },
+            "exact_from_bound": true,
+            "witness": {
+              "gap_nm": 80.0,
+              "cell": 5,
+              "other": 5,
+              "offset": [
+                0,
+                1
+              ],
+              "corner_a": [
+                53,
+                72
+              ],
+              "corner_b": [
+                53,
+                88
+              ]
+            },
+            "layout_sha256": "d956061641785a518f81797a9fb12516fd8c07db8acd06a37af5254b7417af4e",
+            "periodic_nm": [
+              85,
+              80
+            ],
+            "target_squared": 256,
+            "actual_squared": 256,
+            "motion": "rot",
+            "rule": "area",
+            "free": false,
+            "as_supplied": {
+              "h": 1624,
+              "moved": 812,
+              "fraction": 0.05627165627165627,
+              "changed_cells": 1,
+              "per_cell_h": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1624,
+                0
+              ]
+            },
+            "after_switch": {
+              "h": 1624,
+              "moved": 812,
+              "fraction": 0.05627165627165627,
+              "changed_cells": 1,
+              "per_cell_h": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1624,
+                0
+              ]
+            },
+            "translation_l1_px": 0,
+            "extra_halfturns": 1,
+            "altered_parameters": 1,
+            "ruler_pass": true,
+            "small_change": false,
+            "per_common": [
+              {
+                "common": 0,
+                "cost": 1624,
+                "lower_bound": 1624
+              },
+              null
+            ]
+          },
+          "x_area": {
+            "cost": 372,
+            "plan": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                -3,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "common": 0,
+            "lower_bound": {
+              "bound": 372,
+              "base": 0,
+              "extra": 372,
+              "edge_extra_original_order": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                372,
+                0
+              ]
+            },
+            "exact_from_bound": true,
+            "witness": {
+              "gap_nm": 80.0,
+              "cell": 5,
+              "other": 5,
+              "offset": [
+                0,
+                1
+              ],
+              "corner_a": [
+                53,
+                72
+              ],
+              "corner_b": [
+                53,
+                88
+              ]
+            },
+            "layout_sha256": "11210fe21280d8d84f5f70a52fc32b96b9e122eafa46f0542327be4fedea5232",
+            "periodic_nm": [
+              85,
+              80
+            ],
+            "target_squared": 256,
+            "actual_squared": 256,
+            "motion": "x",
+            "rule": "area",
+            "free": false,
+            "as_supplied": {
+              "h": 372,
+              "moved": 186,
+              "fraction": 0.01288981288981289,
+              "changed_cells": 1,
+              "per_cell_h": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                372,
+                0
+              ]
+            },
+            "after_switch": {
+              "h": 372,
+              "moved": 186,
+              "fraction": 0.01288981288981289,
+              "changed_cells": 1,
+              "per_cell_h": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                372,
+                0
+              ]
+            },
+            "translation_l1_px": 3,
+            "extra_halfturns": 0,
+            "altered_parameters": 1,
+            "ruler_pass": true,
+            "small_change": true,
+            "per_common": [
+              {
+                "common": 0,
+                "cost": 372,
+                "lower_bound": 372
+              },
+              null
+            ]
+          },
+          "x_cheap": {
+            "cost": 11530,
+            "plan": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "common": 0,
+            "lower_bound": {
+              "bound": 11530,
+              "base": 0,
+              "extra": 11530,
+              "edge_extra_original_order": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                11530,
+                0
+              ]
+            },
+            "exact_from_bound": true,
+            "witness": {
+              "gap_nm": 80.0,
+              "cell": 5,
+              "other": 5,
+              "offset": [
+                0,
+                1
+              ],
+              "corner_a": [
+                53,
+                72
+              ],
+              "corner_b": [
+                53,
+                88
+              ]
+            },
+            "layout_sha256": "d956061641785a518f81797a9fb12516fd8c07db8acd06a37af5254b7417af4e",
+            "periodic_nm": [
+              85,
+              80
+            ],
+            "target_squared": 256,
+            "actual_squared": 256,
+            "motion": "x",
+            "rule": "cheap",
+            "free": false,
+            "as_supplied": {
+              "h": 1624,
+              "moved": 812,
+              "fraction": 0.05627165627165627,
+              "changed_cells": 1,
+              "per_cell_h": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1624,
+                0
+              ]
+            },
+            "after_switch": {
+              "h": 1624,
+              "moved": 812,
+              "fraction": 0.05627165627165627,
+              "changed_cells": 1,
+              "per_cell_h": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1624,
+                0
+              ]
+            },
+            "translation_l1_px": 0,
+            "extra_halfturns": 1,
+            "altered_parameters": 1,
+            "ruler_pass": true,
+            "small_change": false,
+            "per_common": [
+              {
+                "common": 0,
+                "cost": 11530,
+                "lower_bound": 11530
+              },
+              null
+            ]
+          },
+          "xy_area": {
+            "cost": 372,
+            "plan": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                -3,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "common": 0,
+            "lower_bound": {
+              "bound": 372,
+              "base": 0,
+              "extra": 372,
+              "edge_extra_original_order": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                372,
+                0
+              ]
+            },
+            "exact_from_bound": true,
+            "witness": {
+              "gap_nm": 80.0,
+              "cell": 5,
+              "other": 5,
+              "offset": [
+                0,
+                1
+              ],
+              "corner_a": [
+                53,
+                72
+              ],
+              "corner_b": [
+                53,
+                88
+              ]
+            },
+            "layout_sha256": "11210fe21280d8d84f5f70a52fc32b96b9e122eafa46f0542327be4fedea5232",
+            "periodic_nm": [
+              85,
+              80
+            ],
+            "target_squared": 256,
+            "actual_squared": 256,
+            "motion": "xy",
+            "rule": "area",
+            "free": false,
+            "as_supplied": {
+              "h": 372,
+              "moved": 186,
+              "fraction": 0.01288981288981289,
+              "changed_cells": 1,
+              "per_cell_h": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                372,
+                0
+              ]
+            },
+            "after_switch": {
+              "h": 372,
+              "moved": 186,
+              "fraction": 0.01288981288981289,
+              "changed_cells": 1,
+              "per_cell_h": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                372,
+                0
+              ]
+            },
+            "translation_l1_px": 3,
+            "extra_halfturns": 0,
+            "altered_parameters": 1,
+            "ruler_pass": true,
+            "small_change": true,
+            "per_common": [
+              {
+                "common": 0,
+                "cost": 372,
+                "lower_bound": 372
+              },
+              null
+            ]
+          },
+          "xy_cheap": {
+            "cost": 11530,
+            "plan": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "common": 0,
+            "lower_bound": {
+              "bound": 11530,
+              "base": 0,
+              "extra": 11530,
+              "edge_extra_original_order": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                11530,
+                0
+              ]
+            },
+            "exact_from_bound": true,
+            "witness": {
+              "gap_nm": 80.0,
+              "cell": 5,
+              "other": 5,
+              "offset": [
+                0,
+                1
+              ],
+              "corner_a": [
+                53,
+                72
+              ],
+              "corner_b": [
+                53,
+                88
+              ]
+            },
+            "layout_sha256": "d956061641785a518f81797a9fb12516fd8c07db8acd06a37af5254b7417af4e",
+            "periodic_nm": [
+              85,
+              80
+            ],
+            "target_squared": 256,
+            "actual_squared": 256,
+            "motion": "xy",
+            "rule": "cheap",
+            "free": false,
+            "as_supplied": {
+              "h": 1624,
+              "moved": 812,
+              "fraction": 0.05627165627165627,
+              "changed_cells": 1,
+              "per_cell_h": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1624,
+                0
+              ]
+            },
+            "after_switch": {
+              "h": 1624,
+              "moved": 812,
+              "fraction": 0.05627165627165627,
+              "changed_cells": 1,
+              "per_cell_h": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1624,
+                0
+              ]
+            },
+            "translation_l1_px": 0,
+            "extra_halfturns": 1,
+            "altered_parameters": 1,
+            "ruler_pass": true,
+            "small_change": false,
+            "per_common": [
+              {
+                "common": 0,
+                "cost": 11530,
+                "lower_bound": 11530
+              },
+              null
+            ]
+          },
+          "y_gain": 0.0,
+          "meaningful": false,
+          "frontier": [
+            {
+              "t": 256,
+              "cost": 372,
+              "winner": "xy_area"
+            }
+          ]
+        },
+        "adjusted": {
+          "common_area": null,
+          "rot_area": {
+            "cost": 1624,
+            "plan": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "common": 0,
+            "lower_bound": {
+              "bound": 1624,
+              "base": 0,
+              "extra": 1624,
+              "edge_extra_original_order": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1624,
+                0
+              ]
+            },
+            "exact_from_bound": true,
+            "witness": {
+              "gap_nm": 80.0,
+              "cell": 5,
+              "other": 5,
+              "offset": [
+                0,
+                1
+              ],
+              "corner_a": [
+                53,
+                72
+              ],
+              "corner_b": [
+                53,
+                88
+              ]
+            },
+            "layout_sha256": "d956061641785a518f81797a9fb12516fd8c07db8acd06a37af5254b7417af4e",
+            "periodic_nm": [
+              85,
+              80
+            ],
+            "target_squared": 256,
+            "actual_squared": 256,
+            "motion": "rot",
+            "rule": "area",
+            "free": true,
+            "as_supplied": {
+              "h": 1624,
+              "moved": 812,
+              "fraction": 0.05627165627165627,
+              "changed_cells": 1,
+              "per_cell_h": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1624,
+                0
+              ]
+            },
+            "after_switch": {
+              "h": 1624,
+              "moved": 812,
+              "fraction": 0.05627165627165627,
+              "changed_cells": 1,
+              "per_cell_h": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1624,
+                0
+              ]
+            },
+            "translation_l1_px": 0,
+            "extra_halfturns": 1,
+            "altered_parameters": 1,
+            "ruler_pass": true,
+            "small_change": false,
+            "per_common": [
+              {
+                "common": 0,
+                "cost": 1624,
+                "lower_bound": 1624
+              },
+              null
+            ]
+          },
+          "x_area": {
+            "cost": 372,
+            "plan": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                -3,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "common": 0,
+            "lower_bound": {
+              "bound": 372,
+              "base": 0,
+              "extra": 372,
+              "edge_extra_original_order": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                372,
+                0
+              ]
+            },
+            "exact_from_bound": true,
+            "witness": {
+              "gap_nm": 80.0,
+              "cell": 5,
+              "other": 5,
+              "offset": [
+                0,
+                1
+              ],
+              "corner_a": [
+                53,
+                72
+              ],
+              "corner_b": [
+                53,
+                88
+              ]
+            },
+            "layout_sha256": "11210fe21280d8d84f5f70a52fc32b96b9e122eafa46f0542327be4fedea5232",
+            "periodic_nm": [
+              85,
+              80
+            ],
+            "target_squared": 256,
+            "actual_squared": 256,
+            "motion": "x",
+            "rule": "area",
+            "free": true,
+            "as_supplied": {
+              "h": 372,
+              "moved": 186,
+              "fraction": 0.01288981288981289,
+              "changed_cells": 1,
+              "per_cell_h": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                372,
+                0
+              ]
+            },
+            "after_switch": {
+              "h": 372,
+              "moved": 186,
+              "fraction": 0.01288981288981289,
+              "changed_cells": 1,
+              "per_cell_h": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                372,
+                0
+              ]
+            },
+            "translation_l1_px": 3,
+            "extra_halfturns": 0,
+            "altered_parameters": 1,
+            "ruler_pass": true,
+            "small_change": true,
+            "per_common": [
+              {
+                "common": 0,
+                "cost": 372,
+                "lower_bound": 372
+              },
+              null
+            ]
+          },
+          "x_cheap": {
+            "cost": 11530,
+            "plan": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "common": 0,
+            "lower_bound": {
+              "bound": 11530,
+              "base": 0,
+              "extra": 11530,
+              "edge_extra_original_order": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                11530,
+                0
+              ]
+            },
+            "exact_from_bound": true,
+            "witness": {
+              "gap_nm": 80.0,
+              "cell": 5,
+              "other": 5,
+              "offset": [
+                0,
+                1
+              ],
+              "corner_a": [
+                53,
+                72
+              ],
+              "corner_b": [
+                53,
+                88
+              ]
+            },
+            "layout_sha256": "d956061641785a518f81797a9fb12516fd8c07db8acd06a37af5254b7417af4e",
+            "periodic_nm": [
+              85,
+              80
+            ],
+            "target_squared": 256,
+            "actual_squared": 256,
+            "motion": "x",
+            "rule": "cheap",
+            "free": true,
+            "as_supplied": {
+              "h": 1624,
+              "moved": 812,
+              "fraction": 0.05627165627165627,
+              "changed_cells": 1,
+              "per_cell_h": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1624,
+                0
+              ]
+            },
+            "after_switch": {
+              "h": 1624,
+              "moved": 812,
+              "fraction": 0.05627165627165627,
+              "changed_cells": 1,
+              "per_cell_h": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1624,
+                0
+              ]
+            },
+            "translation_l1_px": 0,
+            "extra_halfturns": 1,
+            "altered_parameters": 1,
+            "ruler_pass": true,
+            "small_change": false,
+            "per_common": [
+              {
+                "common": 0,
+                "cost": 11530,
+                "lower_bound": 11530
+              },
+              null
+            ]
+          },
+          "xy_area": {
+            "cost": 372,
+            "plan": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                -3,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "common": 0,
+            "lower_bound": {
+              "bound": 372,
+              "base": 0,
+              "extra": 372,
+              "edge_extra_original_order": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                372,
+                0
+              ]
+            },
+            "exact_from_bound": true,
+            "witness": {
+              "gap_nm": 80.0,
+              "cell": 5,
+              "other": 5,
+              "offset": [
+                0,
+                1
+              ],
+              "corner_a": [
+                53,
+                72
+              ],
+              "corner_b": [
+                53,
+                88
+              ]
+            },
+            "layout_sha256": "11210fe21280d8d84f5f70a52fc32b96b9e122eafa46f0542327be4fedea5232",
+            "periodic_nm": [
+              85,
+              80
+            ],
+            "target_squared": 256,
+            "actual_squared": 256,
+            "motion": "xy",
+            "rule": "area",
+            "free": true,
+            "as_supplied": {
+              "h": 372,
+              "moved": 186,
+              "fraction": 0.01288981288981289,
+              "changed_cells": 1,
+              "per_cell_h": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                372,
+                0
+              ]
+            },
+            "after_switch": {
+              "h": 372,
+              "moved": 186,
+              "fraction": 0.01288981288981289,
+              "changed_cells": 1,
+              "per_cell_h": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                372,
+                0
+              ]
+            },
+            "translation_l1_px": 3,
+            "extra_halfturns": 0,
+            "altered_parameters": 1,
+            "ruler_pass": true,
+            "small_change": true,
+            "per_common": [
+              {
+                "common": 0,
+                "cost": 372,
+                "lower_bound": 372
+              },
+              null
+            ]
+          },
+          "xy_cheap": {
+            "cost": 11530,
+            "plan": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "common": 0,
+            "lower_bound": {
+              "bound": 11530,
+              "base": 0,
+              "extra": 11530,
+              "edge_extra_original_order": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                11530,
+                0
+              ]
+            },
+            "exact_from_bound": true,
+            "witness": {
+              "gap_nm": 80.0,
+              "cell": 5,
+              "other": 5,
+              "offset": [
+                0,
+                1
+              ],
+              "corner_a": [
+                53,
+                72
+              ],
+              "corner_b": [
+                53,
+                88
+              ]
+            },
+            "layout_sha256": "d956061641785a518f81797a9fb12516fd8c07db8acd06a37af5254b7417af4e",
+            "periodic_nm": [
+              85,
+              80
+            ],
+            "target_squared": 256,
+            "actual_squared": 256,
+            "motion": "xy",
+            "rule": "cheap",
+            "free": true,
+            "as_supplied": {
+              "h": 1624,
+              "moved": 812,
+              "fraction": 0.05627165627165627,
+              "changed_cells": 1,
+              "per_cell_h": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1624,
+                0
+              ]
+            },
+            "after_switch": {
+              "h": 1624,
+              "moved": 812,
+              "fraction": 0.05627165627165627,
+              "changed_cells": 1,
+              "per_cell_h": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1624,
+                0
+              ]
+            },
+            "translation_l1_px": 0,
+            "extra_halfturns": 1,
+            "altered_parameters": 1,
+            "ruler_pass": true,
+            "small_change": false,
+            "per_common": [
+              {
+                "common": 0,
+                "cost": 11530,
+                "lower_bound": 11530
+              },
+              null
+            ]
+          },
+          "y_gain": 0.0,
+          "meaningful": false,
+          "frontier": [
+            {
+              "t": 256,
+              "cost": 372,
+              "winner": "xy_area"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "idx": 31,
+      "index": 0,
+      "ordered_layout": "ed23c7c0d3fdb0963f214618f58cd94773daf049370c8e2f031f0943dade87d7",
+      "occupied": 13350,
+      "largest_squared": 324,
+      "baselines": [
+        {
+          "common": 0,
+          "witness": {
+            "gap_nm": 60.0,
+            "cell": 7,
+            "other": 7,
+            "offset": [
+              0,
+              1
+            ],
+            "corner_a": [
+              31,
+              74
+            ],
+            "corner_b": [
+              31,
+              86
+            ]
+          },
+          "layout_sha256": "ed23c7c0d3fdb0963f214618f58cd94773daf049370c8e2f031f0943dade87d7",
+          "periodic_nm": [
+            85,
+            60
+          ]
+        },
+        {
+          "common": 1,
+          "witness": {
+            "gap_nm": 74.33034373659252,
+            "cell": 6,
+            "other": 7,
+            "offset": [
+              1,
+              0
+            ],
+            "corner_a": [
+              72,
+              25
+            ],
+            "corner_b": [
+              86,
+              30
+            ]
+          },
+          "layout_sha256": "0b7c223c473f8cc993d3035f327c1c86425207a2915ad31bb1f2c19060ddf997",
+          "periodic_nm": [
+            85,
+            80
+          ]
+        }
+      ],
+      "tests": {
+        "supplied": {
+          "common_area": null,
+          "rot_area": {
+            "cost": 3102,
+            "plan": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ]
+            ],
+            "common": 1,
+            "lower_bound": {
+              "bound": 3102,
+              "base": 3102,
+              "extra": 0,
+              "edge_extra_original_order": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "exact_from_bound": true,
+            "witness": {
+              "gap_nm": 80.0,
+              "cell": 6,
+              "other": 7,
+              "offset": [
+                1,
+                0
+              ],
+              "corner_a": [
+                70,
+                35
+              ],
+              "corner_b": [
+                86,
+                35
+              ]
+            },
+            "layout_sha256": "cd8940d83bf5a5b3ddcd708fc7ff3a31a45669ef1fd4c91384ef0cdc5f0f4a2a",
+            "periodic_nm": [
+              85,
+              80
+            ],
+            "target_squared": 256,
+            "actual_squared": 256,
+            "motion": "rot",
+            "rule": "area",
+            "free": false,
+            "as_supplied": {
+              "h": 3102,
+              "moved": 1551,
+              "fraction": 0.11617977528089887,
+              "changed_cells": 8,
+              "per_cell_h": [
+                60,
+                96,
+                124,
+                212,
+                468,
+                554,
+                1020,
+                568
+              ]
+            },
+            "after_switch": {
+              "h": 1352,
+              "moved": 676,
+              "fraction": 0.05063670411985019,
+              "changed_cells": 1,
+              "per_cell_h": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1352,
+                0
+              ]
+            },
+            "translation_l1_px": 0,
+            "extra_halfturns": 1,
+            "altered_parameters": 1,
+            "ruler_pass": true,
+            "small_change": false,
+            "per_common": [
+              null,
+              {
+                "common": 1,
+                "cost": 3102,
+                "lower_bound": 3102
+              }
+            ]
+          },
+          "x_area": {
+            "cost": 3052,
+            "plan": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                -1,
+                0
+              ],
+              [
+                1,
+                -2,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ]
+            ],
+            "common": 1,
+            "lower_bound": {
+              "bound": 3052,
+              "base": 3052,
+              "extra": 0,
+              "edge_extra_original_order": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "exact_from_bound": true,
+            "witness": {
+              "gap_nm": 83.81527307120106,
+              "cell": 6,
+              "other": 7,
+              "offset": [
+                1,
+                0
+              ],
+              "corner_a": [
+                70,
+                25
+              ],
+              "corner_b": [
+                86,
+                30
+              ]
+            },
+            "layout_sha256": "4259e90106127419a2485f45bbd3ea46d9e0d39768d53987a58900a1bd105e6b",
+            "periodic_nm": [
+              85,
+              90
+            ],
+            "target_squared": 256,
+            "actual_squared": 281,
+            "motion": "x",
+            "rule": "area",
+            "free": false,
+            "as_supplied": {
+              "h": 3052,
+              "moved": 1526,
+              "fraction": 0.11430711610486892,
+              "changed_cells": 8,
+              "per_cell_h": [
+                60,
+                96,
+                124,
+                212,
+                468,
+                526,
+                998,
+                568
+              ]
+            },
+            "after_switch": {
+              "h": 364,
+              "moved": 182,
+              "fraction": 0.013632958801498127,
+              "changed_cells": 2,
+              "per_cell_h": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                132,
+                232,
+                0
+              ]
+            },
+            "translation_l1_px": 3,
+            "extra_halfturns": 0,
+            "altered_parameters": 2,
+            "ruler_pass": true,
+            "small_change": true,
+            "per_common": [
+              null,
+              {
+                "common": 1,
+                "cost": 3052,
+                "lower_bound": 3052
+              }
+            ]
+          },
+          "x_cheap": {
+            "cost": 92233,
+            "plan": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ]
+            ],
+            "common": 1,
+            "lower_bound": {
+              "bound": 92233,
+              "base": 92232,
+              "extra": 1,
+              "edge_extra_original_order": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            "exact_from_bound": true,
+            "witness": {
+              "gap_nm": 80.0,
+              "cell": 6,
+              "other": 7,
+              "offset": [
+                1,
+                0
+              ],
+              "corner_a": [
+                70,
+                35
+              ],
+              "corner_b": [
+                86,
+                35
+              ]
+            },
+            "layout_sha256": "cd8940d83bf5a5b3ddcd708fc7ff3a31a45669ef1fd4c91384ef0cdc5f0f4a2a",
+            "periodic_nm": [
+              85,
+              80
+            ],
+            "target_squared": 256,
+            "actual_squared": 256,
+            "motion": "x",
+            "rule": "cheap",
+            "free": false,
+            "as_supplied": {
+              "h": 3102,
+              "moved": 1551,
+              "fraction": 0.11617977528089887,
+              "changed_cells": 8,
+              "per_cell_h": [
+                60,
+                96,
+                124,
+                212,
+                468,
+                554,
+                1020,
+                568
+              ]
+            },
+            "after_switch": {
+              "h": 1352,
+              "moved": 676,
+              "fraction": 0.05063670411985019,
+              "changed_cells": 1,
+              "per_cell_h": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1352,
+                0
+              ]
+            },
+            "translation_l1_px": 0,
+            "extra_halfturns": 1,
+            "altered_parameters": 1,
+            "ruler_pass": true,
+            "small_change": false,
+            "per_common": [
+              null,
+              {
+                "common": 1,
+                "cost": 92233,
+                "lower_bound": 92233
+              }
+            ]
+          },
+          "xy_area": {
+            "cost": 2996,
+            "plan": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                -2,
+                2
+              ],
+              [
+                1,
+                -2,
+                -2
+              ],
+              [
+                1,
+                0,
+                0
+              ]
+            ],
+            "common": 1,
+            "lower_bound": {
+              "bound": 2996,
+              "base": 2996,
+              "extra": 0,
+              "edge_extra_original_order": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "exact_from_bound": true,
+            "witness": {
+              "gap_nm": 81.39410298049853,
+              "cell": 6,
+              "other": 7,
+              "offset": [
+                1,
+                0
+              ],
+              "corner_a": [
+                70,
+                53
+              ],
+              "corner_b": [
+                86,
+                50
+              ]
+            },
+            "layout_sha256": "8acf30aef159db3e8534d2dedbb1e2c4bebfa04af59ea7338613117da8ee14de",
+            "periodic_nm": [
+              85,
+              90
+            ],
+            "target_squared": 256,
+            "actual_squared": 265,
+            "motion": "xy",
+            "rule": "area",
+            "free": false,
+            "as_supplied": {
+              "h": 2996,
+              "moved": 1498,
+              "fraction": 0.11220973782771536,
+              "changed_cells": 8,
+              "per_cell_h": [
+                60,
+                96,
+                124,
+                212,
+                468,
+                486,
+                982,
+                568
+              ]
+            },
+            "after_switch": {
+              "h": 736,
+              "moved": 368,
+              "fraction": 0.027565543071161047,
+              "changed_cells": 2,
+              "per_cell_h": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                364,
+                372,
+                0
+              ]
+            },
+            "translation_l1_px": 8,
+            "extra_halfturns": 0,
+            "altered_parameters": 2,
+            "ruler_pass": true,
+            "small_change": true,
+            "per_common": [
+              null,
+              {
+                "common": 1,
+                "cost": 2996,
+                "lower_bound": 2996
+              }
+            ]
+          },
+          "xy_cheap": {
+            "cost": 92233,
+            "plan": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ]
+            ],
+            "common": 1,
+            "lower_bound": {
+              "bound": 92233,
+              "base": 92232,
+              "extra": 1,
+              "edge_extra_original_order": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            "exact_from_bound": true,
+            "witness": {
+              "gap_nm": 80.0,
+              "cell": 6,
+              "other": 7,
+              "offset": [
+                1,
+                0
+              ],
+              "corner_a": [
+                70,
+                35
+              ],
+              "corner_b": [
+                86,
+                35
+              ]
+            },
+            "layout_sha256": "cd8940d83bf5a5b3ddcd708fc7ff3a31a45669ef1fd4c91384ef0cdc5f0f4a2a",
+            "periodic_nm": [
+              85,
+              80
+            ],
+            "target_squared": 256,
+            "actual_squared": 256,
+            "motion": "xy",
+            "rule": "cheap",
+            "free": false,
+            "as_supplied": {
+              "h": 3102,
+              "moved": 1551,
+              "fraction": 0.11617977528089887,
+              "changed_cells": 8,
+              "per_cell_h": [
+                60,
+                96,
+                124,
+                212,
+                468,
+                554,
+                1020,
+                568
+              ]
+            },
+            "after_switch": {
+              "h": 1352,
+              "moved": 676,
+              "fraction": 0.05063670411985019,
+              "changed_cells": 1,
+              "per_cell_h": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1352,
+                0
+              ]
+            },
+            "translation_l1_px": 0,
+            "extra_halfturns": 1,
+            "altered_parameters": 1,
+            "ruler_pass": true,
+            "small_change": false,
+            "per_common": [
+              null,
+              {
+                "common": 1,
+                "cost": 92233,
+                "lower_bound": 92233
+              }
+            ]
+          },
+          "y_gain": 0.01834862385321101,
+          "meaningful": false,
+          "frontier": [
+            {
+              "t": 256,
+              "cost": 2996,
+              "winner": "xy_area"
+            },
+            {
+              "t": 289,
+              "cost": 3006,
+              "winner": {
+                "cost": 3006,
+                "plan": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    -2,
+                    2
+                  ],
+                  [
+                    1,
+                    -2,
+                    -1
+                  ],
+                  [
+                    3,
+                    0,
+                    -1
+                  ]
+                ],
+                "common": 1,
+                "lower_bound": {
+                  "bound": 3006,
+                  "base": 2996,
+                  "extra": 10,
+                  "edge_extra_original_order": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    10,
+                    0
+                  ]
+                },
+                "exact_from_bound": true,
+                "witness": {
+                  "gap_nm": 85.14693182963201,
+                  "cell": 6,
+                  "other": 7,
+                  "offset": [
+                    1,
+                    0
+                  ],
+                  "corner_a": [
+                    70,
+                    24
+                  ],
+                  "corner_b": [
+                    87,
+                    25
+                  ]
+                },
+                "layout_sha256": "1fc1642a0f702a1107b0ee21607fbe610d3570f034af55d92123a282bc675996",
+                "target_squared": 289,
+                "actual_squared": 290,
+                "motion": "xy",
+                "rule": "area",
+                "free": false,
+                "as_supplied": {
+                  "h": 3006,
+                  "moved": 1503,
+                  "fraction": 0.11258426966292134,
+                  "changed_cells": 8,
+                  "per_cell_h": [
+                    60,
+                    96,
+                    124,
+                    212,
+                    468,
+                    486,
+                    986,
+                    574
+                  ]
+                },
+                "after_switch": {
+                  "h": 770,
+                  "moved": 385,
+                  "fraction": 0.02883895131086142,
+                  "changed_cells": 3,
+                  "per_cell_h": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    364,
+                    270,
+                    136
+                  ]
+                },
+                "translation_l1_px": 8,
+                "extra_halfturns": 1,
+                "altered_parameters": 3,
+                "per_common": [
+                  null,
+                  {
+                    "common": 1,
+                    "cost": 3006,
+                    "lower_bound": 3006
+                  }
+                ]
+              }
+            },
+            {
+              "t": 324,
+              "cost": 3018,
+              "winner": {
+                "cost": 3018,
+                "plan": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    -2,
+                    2
+                  ],
+                  [
+                    1,
+                    -3,
+                    -1
+                  ],
+                  [
+                    3,
+                    0,
+                    -1
+                  ]
+                ],
+                "common": 1,
+                "lower_bound": {
+                  "bound": 3018,
+                  "base": 2996,
+                  "extra": 22,
+                  "edge_extra_original_order": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    22,
+                    0
+                  ]
+                },
+                "exact_from_bound": true,
+                "witness": {
+                  "gap_nm": 90.0,
+                  "cell": 7,
+                  "other": 7,
+                  "offset": [
+                    0,
+                    1
+                  ],
+                  "corner_a": [
+                    32,
+                    70
+                  ],
+                  "corner_b": [
+                    32,
+                    88
+                  ]
+                },
+                "layout_sha256": "26637dc9e4bcb514b691485b98bae2fade36f6d02fe07b0ed1d5b873450e8bde",
+                "target_squared": 324,
+                "actual_squared": 324,
+                "motion": "xy",
+                "rule": "area",
+                "free": false,
+                "as_supplied": {
+                  "h": 3018,
+                  "moved": 1509,
+                  "fraction": 0.11303370786516855,
+                  "changed_cells": 8,
+                  "per_cell_h": [
+                    60,
+                    96,
+                    124,
+                    212,
+                    468,
+                    486,
+                    998,
+                    574
+                  ]
+                },
+                "after_switch": {
+                  "h": 872,
+                  "moved": 436,
+                  "fraction": 0.032659176029962544,
+                  "changed_cells": 3,
+                  "per_cell_h": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    364,
+                    372,
+                    136
+                  ]
+                },
+                "translation_l1_px": 9,
+                "extra_halfturns": 1,
+                "altered_parameters": 3,
+                "per_common": [
+                  null,
+                  {
+                    "common": 1,
+                    "cost": 3018,
+                    "lower_bound": 3018
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "adjusted": {
+          "common_area": null,
+          "rot_area": {
+            "cost": 1352,
+            "plan": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ]
+            ],
+            "common": 1,
+            "lower_bound": {
+              "bound": 1352,
+              "base": 0,
+              "extra": 1352,
+              "edge_extra_original_order": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1352,
+                0
+              ]
+            },
+            "exact_from_bound": true,
+            "witness": {
+              "gap_nm": 80.0,
+              "cell": 6,
+              "other": 7,
+              "offset": [
+                1,
+                0
+              ],
+              "corner_a": [
+                70,
+                35
+              ],
+              "corner_b": [
+                86,
+                35
+              ]
+            },
+            "layout_sha256": "cd8940d83bf5a5b3ddcd708fc7ff3a31a45669ef1fd4c91384ef0cdc5f0f4a2a",
+            "periodic_nm": [
+              85,
+              80
+            ],
+            "target_squared": 256,
+            "actual_squared": 256,
+            "motion": "rot",
+            "rule": "area",
+            "free": true,
+            "as_supplied": {
+              "h": 3102,
+              "moved": 1551,
+              "fraction": 0.11617977528089887,
+              "changed_cells": 8,
+              "per_cell_h": [
+                60,
+                96,
+                124,
+                212,
+                468,
+                554,
+                1020,
+                568
+              ]
+            },
+            "after_switch": {
+              "h": 1352,
+              "moved": 676,
+              "fraction": 0.05063670411985019,
+              "changed_cells": 1,
+              "per_cell_h": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1352,
+                0
+              ]
+            },
+            "translation_l1_px": 0,
+            "extra_halfturns": 1,
+            "altered_parameters": 1,
+            "ruler_pass": true,
+            "small_change": false,
+            "per_common": [
+              null,
+              {
+                "common": 1,
+                "cost": 1352,
+                "lower_bound": 1352
+              }
+            ]
+          },
+          "x_area": {
+            "cost": 164,
+            "plan": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                -1,
+                0
+              ],
+              [
+                3,
+                0,
+                0
+              ]
+            ],
+            "common": 1,
+            "lower_bound": {
+              "bound": 164,
+              "base": 0,
+              "extra": 164,
+              "edge_extra_original_order": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                164,
+                0
+              ]
+            },
+            "exact_from_bound": true,
+            "witness": {
+              "gap_nm": 80.15609770940699,
+              "cell": 6,
+              "other": 7,
+              "offset": [
+                1,
+                0
+              ],
+              "corner_a": [
+                71,
+                25
+              ],
+              "corner_b": [
+                87,
+                26
+              ]
+            },
+            "layout_sha256": "c111c452cec30490f4d1bb48433d0c6b4f6f6bb481f93f315b06b68a11a36e9e",
+            "periodic_nm": [
+              85,
+              85
+            ],
+            "target_squared": 256,
+            "actual_squared": 257,
+            "motion": "x",
+            "rule": "area",
+            "free": true,
+            "as_supplied": {
+              "h": 3082,
+              "moved": 1541,
+              "fraction": 0.11543071161048689,
+              "changed_cells": 8,
+              "per_cell_h": [
+                60,
+                96,
+                124,
+                212,
+                468,
+                554,
+                1000,
+                568
+              ]
+            },
+            "after_switch": {
+              "h": 164,
+              "moved": 82,
+              "fraction": 0.006142322097378277,
+              "changed_cells": 2,
+              "per_cell_h": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                116,
+                48
+              ]
+            },
+            "translation_l1_px": 1,
+            "extra_halfturns": 1,
+            "altered_parameters": 2,
+            "ruler_pass": true,
+            "small_change": true,
+            "per_common": [
+              null,
+              {
+                "common": 1,
+                "cost": 164,
+                "lower_bound": 164
+              }
+            ]
+          },
+          "x_cheap": {
+            "cost": 11530,
+            "plan": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ]
+            ],
+            "common": 1,
+            "lower_bound": {
+              "bound": 11530,
+              "base": 0,
+              "extra": 11530,
+              "edge_extra_original_order": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                11530,
+                0
+              ]
+            },
+            "exact_from_bound": true,
+            "witness": {
+              "gap_nm": 80.0,
+              "cell": 6,
+              "other": 7,
+              "offset": [
+                1,
+                0
+              ],
+              "corner_a": [
+                70,
+                35
+              ],
+              "corner_b": [
+                86,
+                35
+              ]
+            },
+            "layout_sha256": "cd8940d83bf5a5b3ddcd708fc7ff3a31a45669ef1fd4c91384ef0cdc5f0f4a2a",
+            "periodic_nm": [
+              85,
+              80
+            ],
+            "target_squared": 256,
+            "actual_squared": 256,
+            "motion": "x",
+            "rule": "cheap",
+            "free": true,
+            "as_supplied": {
+              "h": 3102,
+              "moved": 1551,
+              "fraction": 0.11617977528089887,
+              "changed_cells": 8,
+              "per_cell_h": [
+                60,
+                96,
+                124,
+                212,
+                468,
+                554,
+                1020,
+                568
+              ]
+            },
+            "after_switch": {
+              "h": 1352,
+              "moved": 676,
+              "fraction": 0.05063670411985019,
+              "changed_cells": 1,
+              "per_cell_h": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1352,
+                0
+              ]
+            },
+            "translation_l1_px": 0,
+            "extra_halfturns": 1,
+            "altered_parameters": 1,
+            "ruler_pass": true,
+            "small_change": false,
+            "per_common": [
+              null,
+              {
+                "common": 1,
+                "cost": 11530,
+                "lower_bound": 11530
+              }
+            ]
+          },
+          "xy_area": {
+            "cost": 164,
+            "plan": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                -1,
+                0
+              ],
+              [
+                3,
+                0,
+                0
+              ]
+            ],
+            "common": 1,
+            "lower_bound": {
+              "bound": 164,
+              "base": 0,
+              "extra": 164,
+              "edge_extra_original_order": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                164,
+                0
+              ]
+            },
+            "exact_from_bound": true,
+            "witness": {
+              "gap_nm": 80.15609770940699,
+              "cell": 6,
+              "other": 7,
+              "offset": [
+                1,
+                0
+              ],
+              "corner_a": [
+                71,
+                25
+              ],
+              "corner_b": [
+                87,
+                26
+              ]
+            },
+            "layout_sha256": "c111c452cec30490f4d1bb48433d0c6b4f6f6bb481f93f315b06b68a11a36e9e",
+            "periodic_nm": [
+              85,
+              85
+            ],
+            "target_squared": 256,
+            "actual_squared": 257,
+            "motion": "xy",
+            "rule": "area",
+            "free": true,
+            "as_supplied": {
+              "h": 3082,
+              "moved": 1541,
+              "fraction": 0.11543071161048689,
+              "changed_cells": 8,
+              "per_cell_h": [
+                60,
+                96,
+                124,
+                212,
+                468,
+                554,
+                1000,
+                568
+              ]
+            },
+            "after_switch": {
+              "h": 164,
+              "moved": 82,
+              "fraction": 0.006142322097378277,
+              "changed_cells": 2,
+              "per_cell_h": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                116,
+                48
+              ]
+            },
+            "translation_l1_px": 1,
+            "extra_halfturns": 1,
+            "altered_parameters": 2,
+            "ruler_pass": true,
+            "small_change": true,
+            "per_common": [
+              null,
+              {
+                "common": 1,
+                "cost": 164,
+                "lower_bound": 164
+              }
+            ]
+          },
+          "xy_cheap": {
+            "cost": 11530,
+            "plan": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ]
+            ],
+            "common": 1,
+            "lower_bound": {
+              "bound": 11530,
+              "base": 0,
+              "extra": 11530,
+              "edge_extra_original_order": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                11530,
+                0
+              ]
+            },
+            "exact_from_bound": true,
+            "witness": {
+              "gap_nm": 80.0,
+              "cell": 6,
+              "other": 7,
+              "offset": [
+                1,
+                0
+              ],
+              "corner_a": [
+                70,
+                35
+              ],
+              "corner_b": [
+                86,
+                35
+              ]
+            },
+            "layout_sha256": "cd8940d83bf5a5b3ddcd708fc7ff3a31a45669ef1fd4c91384ef0cdc5f0f4a2a",
+            "periodic_nm": [
+              85,
+              80
+            ],
+            "target_squared": 256,
+            "actual_squared": 256,
+            "motion": "xy",
+            "rule": "cheap",
+            "free": true,
+            "as_supplied": {
+              "h": 3102,
+              "moved": 1551,
+              "fraction": 0.11617977528089887,
+              "changed_cells": 8,
+              "per_cell_h": [
+                60,
+                96,
+                124,
+                212,
+                468,
+                554,
+                1020,
+                568
+              ]
+            },
+            "after_switch": {
+              "h": 1352,
+              "moved": 676,
+              "fraction": 0.05063670411985019,
+              "changed_cells": 1,
+              "per_cell_h": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1352,
+                0
+              ]
+            },
+            "translation_l1_px": 0,
+            "extra_halfturns": 1,
+            "altered_parameters": 1,
+            "ruler_pass": true,
+            "small_change": false,
+            "per_common": [
+              null,
+              {
+                "common": 1,
+                "cost": 11530,
+                "lower_bound": 11530
+              }
+            ]
+          },
+          "y_gain": 0.0,
+          "meaningful": false,
+          "frontier": [
+            {
+              "t": 256,
+              "cost": 164,
+              "winner": "xy_area"
+            },
+            {
+              "t": 289,
+              "cost": 280,
+              "winner": {
+                "cost": 280,
+                "plan": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    -2,
+                    0
+                  ],
+                  [
+                    3,
+                    0,
+                    0
+                  ]
+                ],
+                "common": 1,
+                "lower_bound": {
+                  "bound": 280,
+                  "base": 0,
+                  "extra": 280,
+                  "edge_extra_original_order": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    280,
+                    0
+                  ]
+                },
+                "exact_from_bound": true,
+                "witness": {
+                  "gap_nm": 85.14693182963201,
+                  "cell": 6,
+                  "other": 7,
+                  "offset": [
+                    1,
+                    0
+                  ],
+                  "corner_a": [
+                    70,
+                    25
+                  ],
+                  "corner_b": [
+                    87,
+                    26
+                  ]
+                },
+                "layout_sha256": "e456ecdcdce1c488a99201eec2ee2960f186c8ab2843b02fe00ab7723d1859c8",
+                "target_squared": 289,
+                "actual_squared": 290,
+                "motion": "xy",
+                "rule": "area",
+                "free": true,
+                "as_supplied": {
+                  "h": 3080,
+                  "moved": 1540,
+                  "fraction": 0.11535580524344569,
+                  "changed_cells": 8,
+                  "per_cell_h": [
+                    60,
+                    96,
+                    124,
+                    212,
+                    468,
+                    554,
+                    998,
+                    568
+                  ]
+                },
+                "after_switch": {
+                  "h": 280,
+                  "moved": 140,
+                  "fraction": 0.010486891385767791,
+                  "changed_cells": 2,
+                  "per_cell_h": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    232,
+                    48
+                  ]
+                },
+                "translation_l1_px": 2,
+                "extra_halfturns": 1,
+                "altered_parameters": 2,
+                "per_common": [
+                  null,
+                  {
+                    "common": 1,
+                    "cost": 280,
+                    "lower_bound": 280
+                  }
+                ]
+              }
+            },
+            {
+              "t": 324,
+              "cost": 396,
+              "winner": {
+                "cost": 396,
+                "plan": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    -3,
+                    0
+                  ],
+                  [
+                    3,
+                    0,
+                    0
+                  ]
+                ],
+                "common": 1,
+                "lower_bound": {
+                  "bound": 396,
+                  "base": 0,
+                  "extra": 396,
+                  "edge_extra_original_order": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    396,
+                    0
+                  ]
+                },
+                "exact_from_bound": true,
+                "witness": {
+                  "gap_nm": 90.0,
+                  "cell": 7,
+                  "other": 7,
+                  "offset": [
+                    0,
+                    1
+                  ],
+                  "corner_a": [
+                    32,
+                    71
+                  ],
+                  "corner_b": [
+                    32,
+                    89
+                  ]
+                },
+                "layout_sha256": "95fba011e9e357520667f8d7971906d3a957bac8c59a670acca5323ca06640ac",
+                "target_squared": 324,
+                "actual_squared": 324,
+                "motion": "xy",
+                "rule": "area",
+                "free": true,
+                "as_supplied": {
+                  "h": 3092,
+                  "moved": 1546,
+                  "fraction": 0.11580524344569289,
+                  "changed_cells": 8,
+                  "per_cell_h": [
+                    60,
+                    96,
+                    124,
+                    212,
+                    468,
+                    554,
+                    1010,
+                    568
+                  ]
+                },
+                "after_switch": {
+                  "h": 396,
+                  "moved": 198,
+                  "fraction": 0.014831460674157304,
+                  "changed_cells": 2,
+                  "per_cell_h": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    348,
+                    48
+                  ]
+                },
+                "translation_l1_px": 3,
+                "extra_halfturns": 1,
+                "altered_parameters": 2,
+                "per_common": [
+                  null,
+                  {
+                    "common": 1,
+                    "cost": 396,
+                    "lower_bound": 396
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "idx": 36,
+      "index": 0,
+      "ordered_layout": "8935d44f2e04e76c811fa1f264e89fc7d694f7da3e7e187e611ca08c0f3fe184",
+      "occupied": 13594,
+      "largest_squared": 256,
+      "baselines": [
+        {
+          "common": 0,
+          "witness": {
+            "gap_nm": 60.0,
+            "cell": 6,
+            "other": 6,
+            "offset": [
+              0,
+              1
+            ],
+            "corner_a": [
+              51,
+              74
+            ],
+            "corner_b": [
+              51,
+              86
+            ]
+          },
+          "layout_sha256": "8935d44f2e04e76c811fa1f264e89fc7d694f7da3e7e187e611ca08c0f3fe184",
+          "periodic_nm": [
+            85,
+            60
+          ]
+        },
+        {
+          "common": 1,
+          "witness": {
+            "gap_nm": 70.178344238091,
+            "cell": 6,
+            "other": 7,
+            "offset": [
+              1,
+              0
+            ],
+            "corner_a": [
+              74,
+              51
+            ],
+            "corner_b": [
+              88,
+              50
+            ]
+          },
+          "layout_sha256": "9933aaf98830a8195f87a7dc2e875714704cff1a8411c8f58b625f7c3a0268ad",
+          "periodic_nm": [
+            85,
+            75
+          ]
+        }
+      ],
+      "tests": {
+        "supplied": {
+          "common_area": null,
+          "rot_area": null,
+          "x_area": {
+            "cost": 3444,
+            "plan": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                -2,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                2,
+                0
+              ]
+            ],
+            "common": 1,
+            "lower_bound": {
+              "bound": 3444,
+              "base": 3378,
+              "extra": 66,
+              "edge_extra_original_order": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                66,
+                0
+              ]
+            },
+            "exact_from_bound": true,
+            "witness": {
+              "gap_nm": 80.0,
+              "cell": 7,
+              "other": 7,
+              "offset": [
+                0,
+                1
+              ],
+              "corner_a": [
+                30,
+                72
+              ],
+              "corner_b": [
+                30,
+                88
+              ]
+            },
+            "layout_sha256": "17f57fe89fa18ba4cf8918bd55725a72372ac7840ae71f9db52aea41515037a6",
+            "periodic_nm": [
+              85,
+              80
+            ],
+            "target_squared": 256,
+            "actual_squared": 256,
+            "motion": "x",
+            "rule": "area",
+            "free": false,
+            "as_supplied": {
+              "h": 3444,
+              "moved": 1722,
+              "fraction": 0.1266735324407827,
+              "changed_cells": 8,
+              "per_cell_h": [
+                24,
+                88,
+                92,
+                196,
+                598,
+                710,
+                1470,
+                266
+              ]
+            },
+            "after_switch": {
+              "h": 460,
+              "moved": 230,
+              "fraction": 0.016919229071649257,
+              "changed_cells": 2,
+              "per_cell_h": [
+                0,
+                0,
+                0,
+                0,
+                204,
+                0,
+                0,
+                256
+              ]
+            },
+            "translation_l1_px": 4,
+            "extra_halfturns": 0,
+            "altered_parameters": 2,
+            "ruler_pass": true,
+            "small_change": true,
+            "per_common": [
+              null,
+              {
+                "common": 1,
+                "cost": 3444,
+                "lower_bound": 3444
+              }
+            ]
+          },
+          "x_cheap": {
+            "cost": 92250,
+            "plan": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                2,
+                0
+              ]
+            ],
+            "common": 1,
+            "lower_bound": {
+              "bound": 92250,
+              "base": 92232,
+              "extra": 18,
+              "edge_extra_original_order": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                18,
+                0
+              ]
+            },
+            "exact_from_bound": true,
+            "witness": {
+              "gap_nm": 80.0,
+              "cell": 7,
+              "other": 7,
+              "offset": [
+                0,
+                1
+              ],
+              "corner_a": [
+                30,
+                72
+              ],
+              "corner_b": [
+                30,
+                88
+              ]
+            },
+            "layout_sha256": "25d1adb9576032d90bb7c910c85a67d657c1c26ff2c133c24939f0e63df27121",
+            "periodic_nm": [
+              85,
+              80
+            ],
+            "target_squared": 256,
+            "actual_squared": 256,
+            "motion": "x",
+            "rule": "cheap",
+            "free": false,
+            "as_supplied": {
+              "h": 3466,
+              "moved": 1733,
+              "fraction": 0.1274827129616007,
+              "changed_cells": 8,
+              "per_cell_h": [
+                24,
+                88,
+                92,
+                196,
+                620,
+                710,
+                1470,
+                266
+              ]
+            },
+            "after_switch": {
+              "h": 256,
+              "moved": 128,
+              "fraction": 0.009415918787700456,
+              "changed_cells": 1,
+              "per_cell_h": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                256
+              ]
+            },
+            "translation_l1_px": 2,
+            "extra_halfturns": 0,
+            "altered_parameters": 1,
+            "ruler_pass": true,
+            "small_change": true,
+            "per_common": [
+              null,
+              {
+                "common": 1,
+                "cost": 92250,
+                "lower_bound": 92250
+              }
+            ]
+          },
+          "xy_area": {
+            "cost": 3372,
+            "plan": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                -4,
+                4
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                2,
+                0
+              ]
+            ],
+            "common": 1,
+            "lower_bound": {
+              "bound": 3372,
+              "base": 3306,
+              "extra": 66,
+              "edge_extra_original_order": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                66,
+                0
+              ]
+            },
+            "exact_from_bound": true,
+            "witness": {
+              "gap_nm": 80.0,
+              "cell": 7,
+              "other": 7,
+              "offset": [
+                0,
+                1
+              ],
+              "corner_a": [
+                30,
+                72
+              ],
+              "corner_b": [
+                30,
+                88
+              ]
+            },
+            "layout_sha256": "21952e6e5c7a20d958549dafc3f3f9898d06659baf9485c42e383d8231f10c61",
+            "periodic_nm": [
+              85,
+              80
+            ],
+            "target_squared": 256,
+            "actual_squared": 256,
+            "motion": "xy",
+            "rule": "area",
+            "free": false,
+            "as_supplied": {
+              "h": 3372,
+              "moved": 1686,
+              "fraction": 0.12402530528174195,
+              "changed_cells": 8,
+              "per_cell_h": [
+                24,
+                88,
+                92,
+                196,
+                526,
+                710,
+                1470,
+                266
+              ]
+            },
+            "after_switch": {
+              "h": 844,
+              "moved": 422,
+              "fraction": 0.03104310725319994,
+              "changed_cells": 2,
+              "per_cell_h": [
+                0,
+                0,
+                0,
+                0,
+                588,
+                0,
+                0,
+                256
+              ]
+            },
+            "translation_l1_px": 10,
+            "extra_halfturns": 0,
+            "altered_parameters": 2,
+            "ruler_pass": true,
+            "small_change": true,
+            "per_common": [
+              null,
+              {
+                "common": 1,
+                "cost": 3372,
+                "lower_bound": 3372
+              }
+            ]
+          },
+          "xy_cheap": {
+            "cost": 92250,
+            "plan": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                2,
+                0
+              ]
+            ],
+            "common": 1,
+            "lower_bound": {
+              "bound": 92250,
+              "base": 92232,
+              "extra": 18,
+              "edge_extra_original_order": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                18,
+                0
+              ]
+            },
+            "exact_from_bound": true,
+            "witness": {
+              "gap_nm": 80.0,
+              "cell": 7,
+              "other": 7,
+              "offset": [
+                0,
+                1
+              ],
+              "corner_a": [
+                30,
+                72
+              ],
+              "corner_b": [
+                30,
+                88
+              ]
+            },
+            "layout_sha256": "25d1adb9576032d90bb7c910c85a67d657c1c26ff2c133c24939f0e63df27121",
+            "periodic_nm": [
+              85,
+              80
+            ],
+            "target_squared": 256,
+            "actual_squared": 256,
+            "motion": "xy",
+            "rule": "cheap",
+            "free": false,
+            "as_supplied": {
+              "h": 3466,
+              "moved": 1733,
+              "fraction": 0.1274827129616007,
+              "changed_cells": 8,
+              "per_cell_h": [
+                24,
+                88,
+                92,
+                196,
+                620,
+                710,
+                1470,
+                266
+              ]
+            },
+            "after_switch": {
+              "h": 256,
+              "moved": 128,
+              "fraction": 0.009415918787700456,
+              "changed_cells": 1,
+              "per_cell_h": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                256
+              ]
+            },
+            "translation_l1_px": 2,
+            "extra_halfturns": 0,
+            "altered_parameters": 1,
+            "ruler_pass": true,
+            "small_change": true,
+            "per_common": [
+              null,
+              {
+                "common": 1,
+                "cost": 92250,
+                "lower_bound": 92250
+              }
+            ]
+          },
+          "y_gain": 0.020905923344947785,
+          "meaningful": false,
+          "frontier": [
+            {
+              "t": 256,
+              "cost": 3372,
+              "winner": "xy_area"
+            }
+          ]
+        },
+        "adjusted": {
+          "common_area": null,
+          "rot_area": null,
+          "x_area": {
+            "cost": 256,
+            "plan": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                2,
+                0
+              ]
+            ],
+            "common": 1,
+            "lower_bound": {
+              "bound": 256,
+              "base": 0,
+              "extra": 256,
+              "edge_extra_original_order": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                256,
+                0
+              ]
+            },
+            "exact_from_bound": true,
+            "witness": {
+              "gap_nm": 80.0,
+              "cell": 7,
+              "other": 7,
+              "offset": [
+                0,
+                1
+              ],
+              "corner_a": [
+                30,
+                72
+              ],
+              "corner_b": [
+                30,
+                88
+              ]
+            },
+            "layout_sha256": "25d1adb9576032d90bb7c910c85a67d657c1c26ff2c133c24939f0e63df27121",
+            "periodic_nm": [
+              85,
+              80
+            ],
+            "target_squared": 256,
+            "actual_squared": 256,
+            "motion": "x",
+            "rule": "area",
+            "free": true,
+            "as_supplied": {
+              "h": 3466,
+              "moved": 1733,
+              "fraction": 0.1274827129616007,
+              "changed_cells": 8,
+              "per_cell_h": [
+                24,
+                88,
+                92,
+                196,
+                620,
+                710,
+                1470,
+                266
+              ]
+            },
+            "after_switch": {
+              "h": 256,
+              "moved": 128,
+              "fraction": 0.009415918787700456,
+              "changed_cells": 1,
+              "per_cell_h": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                256
+              ]
+            },
+            "translation_l1_px": 2,
+            "extra_halfturns": 0,
+            "altered_parameters": 1,
+            "ruler_pass": true,
+            "small_change": true,
+            "per_common": [
+              null,
+              {
+                "common": 1,
+                "cost": 256,
+                "lower_bound": 256
+              }
+            ]
+          },
+          "x_cheap": {
+            "cost": 11547,
+            "plan": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                2,
+                0
+              ]
+            ],
+            "common": 1,
+            "lower_bound": {
+              "bound": 11547,
+              "base": 0,
+              "extra": 11547,
+              "edge_extra_original_order": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                11547,
+                0
+              ]
+            },
+            "exact_from_bound": true,
+            "witness": {
+              "gap_nm": 80.0,
+              "cell": 7,
+              "other": 7,
+              "offset": [
+                0,
+                1
+              ],
+              "corner_a": [
+                30,
+                72
+              ],
+              "corner_b": [
+                30,
+                88
+              ]
+            },
+            "layout_sha256": "25d1adb9576032d90bb7c910c85a67d657c1c26ff2c133c24939f0e63df27121",
+            "periodic_nm": [
+              85,
+              80
+            ],
+            "target_squared": 256,
+            "actual_squared": 256,
+            "motion": "x",
+            "rule": "cheap",
+            "free": true,
+            "as_supplied": {
+              "h": 3466,
+              "moved": 1733,
+              "fraction": 0.1274827129616007,
+              "changed_cells": 8,
+              "per_cell_h": [
+                24,
+                88,
+                92,
+                196,
+                620,
+                710,
+                1470,
+                266
+              ]
+            },
+            "after_switch": {
+              "h": 256,
+              "moved": 128,
+              "fraction": 0.009415918787700456,
+              "changed_cells": 1,
+              "per_cell_h": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                256
+              ]
+            },
+            "translation_l1_px": 2,
+            "extra_halfturns": 0,
+            "altered_parameters": 1,
+            "ruler_pass": true,
+            "small_change": true,
+            "per_common": [
+              null,
+              {
+                "common": 1,
+                "cost": 11547,
+                "lower_bound": 11547
+              }
+            ]
+          },
+          "xy_area": {
+            "cost": 256,
+            "plan": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                2,
+                0
+              ]
+            ],
+            "common": 1,
+            "lower_bound": {
+              "bound": 256,
+              "base": 0,
+              "extra": 256,
+              "edge_extra_original_order": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                256,
+                0
+              ]
+            },
+            "exact_from_bound": true,
+            "witness": {
+              "gap_nm": 80.0,
+              "cell": 7,
+              "other": 7,
+              "offset": [
+                0,
+                1
+              ],
+              "corner_a": [
+                30,
+                72
+              ],
+              "corner_b": [
+                30,
+                88
+              ]
+            },
+            "layout_sha256": "25d1adb9576032d90bb7c910c85a67d657c1c26ff2c133c24939f0e63df27121",
+            "periodic_nm": [
+              85,
+              80
+            ],
+            "target_squared": 256,
+            "actual_squared": 256,
+            "motion": "xy",
+            "rule": "area",
+            "free": true,
+            "as_supplied": {
+              "h": 3466,
+              "moved": 1733,
+              "fraction": 0.1274827129616007,
+              "changed_cells": 8,
+              "per_cell_h": [
+                24,
+                88,
+                92,
+                196,
+                620,
+                710,
+                1470,
+                266
+              ]
+            },
+            "after_switch": {
+              "h": 256,
+              "moved": 128,
+              "fraction": 0.009415918787700456,
+              "changed_cells": 1,
+              "per_cell_h": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                256
+              ]
+            },
+            "translation_l1_px": 2,
+            "extra_halfturns": 0,
+            "altered_parameters": 1,
+            "ruler_pass": true,
+            "small_change": true,
+            "per_common": [
+              null,
+              {
+                "common": 1,
+                "cost": 256,
+                "lower_bound": 256
+              }
+            ]
+          },
+          "xy_cheap": {
+            "cost": 11547,
+            "plan": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                2,
+                0
+              ]
+            ],
+            "common": 1,
+            "lower_bound": {
+              "bound": 11547,
+              "base": 0,
+              "extra": 11547,
+              "edge_extra_original_order": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                11547,
+                0
+              ]
+            },
+            "exact_from_bound": true,
+            "witness": {
+              "gap_nm": 80.0,
+              "cell": 7,
+              "other": 7,
+              "offset": [
+                0,
+                1
+              ],
+              "corner_a": [
+                30,
+                72
+              ],
+              "corner_b": [
+                30,
+                88
+              ]
+            },
+            "layout_sha256": "25d1adb9576032d90bb7c910c85a67d657c1c26ff2c133c24939f0e63df27121",
+            "periodic_nm": [
+              85,
+              80
+            ],
+            "target_squared": 256,
+            "actual_squared": 256,
+            "motion": "xy",
+            "rule": "cheap",
+            "free": true,
+            "as_supplied": {
+              "h": 3466,
+              "moved": 1733,
+              "fraction": 0.1274827129616007,
+              "changed_cells": 8,
+              "per_cell_h": [
+                24,
+                88,
+                92,
+                196,
+                620,
+                710,
+                1470,
+                266
+              ]
+            },
+            "after_switch": {
+              "h": 256,
+              "moved": 128,
+              "fraction": 0.009415918787700456,
+              "changed_cells": 1,
+              "per_cell_h": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                256
+              ]
+            },
+            "translation_l1_px": 2,
+            "extra_halfturns": 0,
+            "altered_parameters": 1,
+            "ruler_pass": true,
+            "small_change": true,
+            "per_common": [
+              null,
+              {
+                "common": 1,
+                "cost": 11547,
+                "lower_bound": 11547
+              }
+            ]
+          },
+          "y_gain": 0.0,
+          "meaningful": false,
+          "frontier": [
+            {
+              "t": 256,
+              "cost": 256,
+              "winner": "xy_area"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "cpu": 16.234375,
+  "peak": 133459968
+}

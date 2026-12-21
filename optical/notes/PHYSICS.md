@@ -25,3 +25,15 @@ An actual mirror symmetry remains. Reflecting the full grating across \(y\to-y\)
 5. The selected case is a demonstration. Transfer to further layouts, response to realistic process errors and a gain over direct orientation switching are distinct questions. They require separate evidence.
 
 Neither energy conservation alone nor agreement between two discretizations establishes fabrication performance. Convergence, numerical controls, geometry constraints and the intended optical objective must all be inspected.
+## O5b process stress
+
+Four deterministic perturbations of the row 24 contrast were assessed at 450, 550 and 650 nm, with two circular inputs at both 615 and 885 modes. Positive changes favor the quarter-turned layout. Values below are percentage points at 885 modes. The red column uses unpolarized power sent into order +1 divided by incident power. The relative column is the difference of the two minima over six input channels, each normalized to all transmitted power.
+
+| Change from nominal | Red change | Worst relative change | Direct gap in nm, supplied / turned |
+| --- | ---: | ---: | ---: |
+| Height −10 nm | −9.92 | +3.41 | 65 / 60 |
+| Height +10 nm | −3.70 | +5.98 | 65 / 60 |
+| One-pixel erosion | −1.41 | −2.11 | 75 / 70 |
+| One-pixel dilation | −1.04 | +5.19 | 55 / 50 |
+
+The registered stress rule failed. In particular, a one-pixel erosion reverses the relative advantage at both Fourier resolutions. These are digital cross-shaped one-pixel morphology tests at 5 nm per pixel. They do not measure fabrication yield or a calibrated isotropic etch. The nominal 60 nm guarantee relies on two 30 nm guards. Dilation reduces each to 25 nm and falls outside that nominal rule. See the [power responses](../runs/Optics/O5b_score.json) and [geometric checks](../runs/Optics/O5b_geometry.json).

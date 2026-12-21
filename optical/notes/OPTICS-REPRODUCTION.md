@@ -112,3 +112,19 @@ O9 tests all cyclic orders and their relative orientation classes for a single g
     node exhibit/check.cjs
 
 The exhibit generator matches source mask hashes to every displayed physical pair. It regenerates simplified paths from the public cell contours. The reference arrays inside the optional calibration script contain numerical red-light measurements. The file exhibit/INVRS-LICENSE.txt carries the MIT notice for the derived public geometry. See SOURCES.md for model provenance, acknowledgments and limitations.
+
+## Matched edit comparison
+
+The full 293-mode local selector must be recomputed before applying the optical-index check. In a separate fresh output directory with precomputed geometry and all locks retained, use the following order.
+
+    python -m optics.selector O3g
+    python -m optics.o3g
+    python -m optics.o11 zero
+    python -m optics.o11 selected
+    python -m optics.o12 screen
+    python -m optics.o12b run
+
+The released lock reproduces the field calculation against the original derived geometry receipts. Regenerating upstream files with different timestamps changes their byte digests. In that case first keep a separate record of the original digests, verify the numerical and geometry contents, and use the matching `freeze` commands in a new study directory with no prior downstream results. Each stage checks upstream input hashes. Record any new lock separately. The O12b selection and decision require both distinct pairs to pass the screen. A file named `tmp/hold-optics.flag` pauses this last calculation before a new solve. Completed checkpoints are verified on restart. The detailed stage files under `runs/Optics/O12` and any completed `O12b` run are single-wavelength results.
+
+Use the O12b protocol for the time, memory and numerical guards. Check the stage status and the resources available on your machine before trying the expensive steps. The absence of a full score record means that the associated fine-resolution test is incomplete.
+

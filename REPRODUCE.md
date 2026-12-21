@@ -2,7 +2,7 @@
 
 ## No accounts, data or network
 
-Open [GratingAudit.html](GratingAudit.html) directly. Row 11 starts at 440 nm. Switch the motion rule to see which placements fail. Under Optical cost, inspect either simulated repair, check all four tolerances, choose a wavelength or jump back to the exact layout. The [clearance calculator](optical/demo/Clearance.html) also accepts compatible files locally. The [orientation viewer](optical/demo/Grating.html) explores a different example.
+Open [GratingAudit.html](GratingAudit.html) directly. Row 11 starts at 440 nm. Switch the motion rule to see which placements fail. Under Optical cost, inspect either simulated repair, check all four tolerances, choose a wavelength or jump back to the exact layout. Under Repairs, change the target row, compare the two resolutions and switch between repeated and additional wavelengths. [How to interpret these results](optical/notes/REPAIR.md). The [clearance calculator](optical/demo/Clearance.html) also accepts compatible files locally. The [orientation viewer](optical/demo/Grating.html) explores a different example.
 
 For the saved field and placement results use Python 3.12 from the repository root. Omit the second command if Node.js is unavailable. The Node tests require no package installation.
 
@@ -11,7 +11,7 @@ python -B -S verify.py
 python -B -S verify.py --node
 ~~~
 
-The first command verifies the two frozen plans, archived optical file digests, energy and channel counts, independent consistency of the optical comparisons, the numerical geometry summaries and the exact offline HTML build. This is a replay of calculations from archived evidence. It does not rerun Maxwell solvers or rederive the geometry from the original masks. The second runs JavaScript checks, including all 1,800 placements, eight invalid choices, three spectral comparisons and nine altered exports. Both require unmodified input bytes. Keep assertions enabled.
+The first command verifies the two frozen plans, archived optical file digests, energy and channel counts, independent consistency of the optical comparisons, the numerical geometry summaries and the exact offline HTML build. This is a replay of calculations from archived evidence. It does not rerun Maxwell solvers or rederive the geometry from the original masks. The second runs JavaScript checks, including all 1,800 placements, eight invalid choices, three spectral comparisons, 176 plots of the two repair strategies and nine altered exports. Both require unmodified input bytes. Keep assertions enabled.
 
 ## Check the proofs against all 42 inputs
 

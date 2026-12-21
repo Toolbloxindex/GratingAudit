@@ -105,8 +105,24 @@ def trace():
     assert sum(d[-1] for d in high)==load('O3c_score.json')['high']['no_rotation_repair']==9
     yee=None
     if (REPORT/'O2b_score.json').exists():yee=load('O2b_score.json')
+    extra=None
+    if band and (REPORT/'O10_high.json').exists():
+        check=load('O10_high.json')
+        waves=[600.,522.25522409,639.5,640.5]
+        rows=[]
+        for j,r in enumerate([5,6,7]):
+            prec='f32' if r==7 else 'f64'
+            comparison=[]
+            for q in (0,1):
+                values=[load(f'O10/{r}_{prec}_{w:.8f}_{q}.json') for w in waves]
+                assert all(v['layout']==pairs[j][q]['layout_sha256'] for v in values)
+                comparison.append({key:[v[key] for v in values] for key in ('absolute','relative')})
+            rows.append(comparison)
+        stress=load('O5b_score.json')
+        cases=[stress['effects'][k][-1] for k in ('short','tall','thin','wide')]
+        extra=dict(waves=waves,pairs=rows,miss=check['deficits']['midpoint'],stress=[[d['red'],d['relative']] for d in cases])
     src='https://github.com/invrs-io/leaderboard/blob/'+SOURCE.split('/')[-2]+'/'+source['rec']['path']
-    return dict(pair=pairs,band=band,diagram=diagram,anchor=anchor,official=official,yee=yee,high=high,targets=target_rows,
+    return dict(pair=pairs,band=band,extra=extra,diagram=diagram,anchor=anchor,official=official,yee=yee,high=high,targets=target_rows,
         summary=manifest['summary'],source=src,source_blob=source['sha'],height=1000*source['thickness'])
 def build():
     values=trace()

@@ -1,0 +1,165 @@
+{
+  "when": "2026-12-20T23:32:32.645869+00:00",
+  "files": {
+    "optics/o9b.py": "cf2fd3d4038913ab744d4e57f8f7f1a5f1c85c6ede471cab0b7e978e54966faf",
+    "optics/o1.py": "5599735a3560d892a505350cb67ec0b2b520e1d7271f597679774c803cdb1d54",
+    "optics/data.py": "cb5304be0a83af249d3a86ee1a353f4c1180a08936016bf081d71a4fa070dbc7",
+    "optics/o0.py": "09c0fecc7bc6b570be980e1ae229d8f0e606d07dfc5a373c5ad48a1310d467e8",
+    "optics/benchmark.py": "5577805f4ac24652f171a7560a5b570f4da7d17177ad0d47fe9b1ee363385e28",
+    "optics/modal.py": "012b6174d792f5ec959e9e13a6e47fce5966477a863b0daf8b2425bb6632f599",
+    "optics/o3.py": "119dc3317c4aca17c7e608c97dce21fbc90b1f7bd740cb1a9e2e92df55f185d0",
+    "runs/Optics/O9b.md": "c60716fb2c2e6b90fac49f67f84c94b5a1c623a1f6c99666b8b9e4c0aa8ae7d6",
+    "runs/Optics/O9.md": "e0d7faeddc32b2c68a7a5aff51d661eb3c2263b93e02e2c6d5696b5685c4d503",
+    "runs/Optics/O9_geometry.md": "48ae4e519a98332d6c71bb6a18c967a173e7f9009e6614701c0c670639878ad0",
+    "runs/Optics/O9_lock.json": "d7d9f8e8c8ebebdf4995b9677613f805abba95ebedd94f4eecca1ef2c49da21f",
+    "runs/Optics/O9a_lock.json": "f6f38640557ad0fe32746dc35ae4b4f444819ce5e44e886c9c4e35f639eb9d85"
+  },
+  "source_report_sha256": "09b62c4cceb00596b4b1977103bed391409ac74443af325e54a9fd4e1fb3c36b",
+  "waves": [
+    450,
+    470,
+    490,
+    510,
+    530,
+    550,
+    570,
+    590,
+    610,
+    630,
+    650
+  ],
+  "geometry": [
+    {
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "label": "original",
+      "q": 0,
+      "mask": "28cb260b44538caf94fbea600483c9c052cb4d328ebbdee4ebc373d4cf909f4a",
+      "height": 0.5503846367728993,
+      "gap": {
+        "gap_nm": 70.0,
+        "cell": 6,
+        "other": 7,
+        "offset": [
+          1,
+          0
+        ],
+        "corner_a": [
+          74,
+          51
+        ],
+        "corner_b": [
+          88,
+          51
+        ]
+      }
+    },
+    {
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "label": "original",
+      "q": 1,
+      "mask": "9672a86bdf24bd0ad713b1feaf7ab14e6271b7e9d72ab37b18e2719724c0c30e",
+      "height": 0.5503846367728993,
+      "gap": {
+        "gap_nm": 60.0,
+        "cell": 6,
+        "other": 6,
+        "offset": [
+          0,
+          1
+        ],
+        "corner_a": [
+          24,
+          74
+        ],
+        "corner_b": [
+          24,
+          86
+        ]
+      }
+    },
+    {
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        5,
+        7
+      ],
+      "label": "feasible",
+      "q": 0,
+      "mask": "d3dd8ad9b61c4b8b09f40a34ae4620f6c7e299af9573b9390a9d08b8d78313bb",
+      "height": 0.5503846367728993,
+      "gap": {
+        "gap_nm": 95.0,
+        "cell": 5,
+        "other": 6,
+        "offset": [
+          1,
+          0
+        ],
+        "corner_a": [
+          74,
+          52
+        ],
+        "corner_b": [
+          93,
+          52
+        ]
+      }
+    },
+    {
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        5,
+        7
+      ],
+      "label": "feasible",
+      "q": 1,
+      "mask": "6a8679db69b9ff20613637e57ec2b5df7b857bec2bfd2bcc6b13d80123998d9f",
+      "height": 0.5503846367728993,
+      "gap": {
+        "gap_nm": 60.0,
+        "cell": 5,
+        "other": 5,
+        "offset": [
+          0,
+          1
+        ],
+        "corner_a": [
+          24,
+          74
+        ],
+        "corner_b": [
+          24,
+          86
+        ]
+      }
+    }
+  ]
+}

@@ -180,6 +180,47 @@ def power():
     return result
 
 
+def repairs():
+    """Package actual two-input efficiencies. The reader recomputes all summaries."""
+    score = raw(BASE / "optical/runs/Optics/O12b_score.json")
+    assert score["complete_success"] and score["cost"]["n"] == 156
+    output = {}
+    for case in score["cases"]:
+        key = str(case["idx"])
+        row = score["results"][key]
+        assert score["decision"][key]["passes"]
+        entry = dict(
+            template=case["starting_template"],
+            waves=WAVES,
+            fresh=row["7"]["new"]["colors"],
+            methods=[],
+        )
+        for name in ("template", "x_area", "x_cheap"):
+            item = case["masks"][name]
+            assert name == "template" or item["gap_nm"] >= 80
+            curves = {}
+            for level, n in [("6", 885), ("7", 1207)]:
+                assert row[level]["all"]["colors"] == WAVES
+                data = row[level]["all"]["measurements"][name]
+                curve = data["absolute"]
+                assert len(curve) == 11 and all(
+                    len(x) == 2 and 0 <= min(x) <= max(x) <= 1 for x in curve
+                )
+                assert abs(mean(map(mean, curve)) - data["mean_abs"]) < 1e-12
+                curves[str(n)] = curve
+            entry["methods"].append(
+                dict(
+                    displaced=item["changed_template"] // 2,
+                    pixels=item["occupied"],
+                    gap=item["gap_nm"],
+                    curves=curves,
+                )
+            )
+        output[key] = entry
+    assert sorted(output) == ["15", "31"]
+    return output
+
+
 def build():
     if not __debug__:
         raise SystemExit("Run without -O")
@@ -187,9 +228,14 @@ def build():
     d = raw(HERE / "records.json")
     validate(d)
     d["power"] = power()
+    d["repairs"] = repairs()
     js = txt(HERE / "viewer.js")
     assert js.count("/*POWER*/") == 1
-    js = js.replace("/*POWER*/", txt(HERE / "power.js"))
+    js = (
+        txt(HERE / "repairs.js")
+        + "\n"
+        + js.replace("/*POWER*/", txt(HERE / "power.js"))
+    )
     for tag, value in [
         ("CSS", txt(HERE / "style.css")),
         ("LICENSE", html.escape(txt(BASE / "optical/exhibit/INVRS-LICENSE.txt"))),

@@ -28,6 +28,10 @@ The prespecified subgroup used a different criterion. Fourteen held masks had a 
 
 The latter two rows concern direct distances between closed pixels. They are a different measurement from imageruler. The first proposed one-axis placement algorithm failed to raise the periodic imageruler minimum by at least 10 nm beyond the stronger of switching and centering in any of the 33 masks. A later exact two-axis solver answers the intercell distance question. It does not repair every design. [Proof and assumptions](notes/CLEARANCE.md) · [Measured and optimized gaps](runs/Optics/O3c_rows.csv) · [Source digests](runs/Optics/Public-artifacts.csv).
 
+The [least-change repairs](notes/REPAIR.md) examine the three cases newly meeting the additional 80 nm clearance. With a free choice of common template at index zero, the smallest occupied area displaced is 1.29%, 0.61% and 0.94%. Horizontal shifts and half turns suffice. The minimum-cell and translation control exceeds 5% in two cases. A separate [four-color screen](runs/Optics/O12_score.json) measures the change in coupled absolute power against each chosen template. The two distinct area repairs perturb it less in that screen. The [eleven-color comparison](runs/Optics/O12b.md) requires the difference to persist at finer numerical resolutions.
+
+At 885 and 1,207 modes, the eleven-color RMSE of the power change with minimum movement minus that with least changed area is +0.65 and +0.64 percentage points on row 15, and +1.45 and +1.43 points on row 31. Four colors overlap the initial screen. Seven were checked separately. Both cases pass the stated broadband test. Preserving a particular response is a distinct goal from increasing efficiency. [Full test and numerical controls](runs/Optics/O12b_score.json).
+
 ## What it costs to restore clearance on row 26
 
 The only obstruction involving two neighboring shapes can be removed by swapping elements 5 and 6, numbered from zero. The direct gap grows from 70 to 95 nm, clearing the extra 80 nm requirement. The local optical cost is substantial. Worst relative steering falls from 87.24% to 73.00%. No order on this fixed library does better while meeting that direct gap.
@@ -54,7 +58,15 @@ A separate 10 nm time-domain grid gave a red-light change of -6.64 points. The 2
 
 Across the eleven sampled colors at 1,207 modes, the turn changes the worst relative efficiency by +5.50 points and the mean absolute efficiency by +0.76 points. The worst single-channel absolute change is -6.89 points. For unpolarized input the change at 630 nm is +14.43 points, against -6.86 points at 650 nm. The prespecified broadband gain criterion failed. [All eleven colors](runs/Optics/O5_score.json).
 
+[Intermediate wavelengths](notes/SAMPLING.md) reveal a missed feature on the turned mask. At 600 nm the finest-grid unpolarized power is 62.19%, 8.30 points below the straight-line estimate from 590 and 610 nm. A simple midpoint catches it. The threshold-centered strategy fails to improve on that control.
+
+The process-stress test failed. A one-pixel erosion reverses the relative advantage at both checked resolutions. Dilation reduces each guard to 25 nm and takes the nominal 60 nm spacing guarantee out of scope. [Stress results](runs/Optics/O5b_score.json) · [Changed masks and distances](runs/Optics/O5b_geometry.json).
+
 [Physical derivation](notes/PHYSICS.md) · [Convergence results](runs/Optics/O1_score.json) · [Reproduction steps](notes/OPTICS-REPRODUCTION.md) · [Source acknowledgments](notes/SOURCES.md).
+
+## Separate spectral sampling control
+
+A [finite-grid test on D-Flat](notes/DFLAT.md) checks two different repeated-cell libraries. Of 159 ellipse size pairs passing an illustrative eleven-color cutoff, 13 fell below the safety margin at intervening wavelengths. The learned extra probes tied simple bisection. The result concerns an isolated periodic cell and cannot predict coupled behavior here.
 
 ## Reproducibility
 

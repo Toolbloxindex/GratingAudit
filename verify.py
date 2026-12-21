@@ -97,6 +97,7 @@ def main():
     py = [sys.executable, "-B", "-S"]
     run(*py, "power/score.py", "--check")
     run(*py, "viewer/build.py", "--check")
+    run(*py, "viewer/overview.py", "--check")
     run(*py, "-m", "optics.validate", folder=BASE / "optical")
     raw = []
     if opt.raw is not None:
@@ -122,7 +123,7 @@ def main():
     print(
         "Verified",
         len(idx),
-        "hashed optical files and the two frozen director studies.",
+        "hashed optical files and both locked pitch and power studies.",
     )
     if opt.raw is None:
         print(

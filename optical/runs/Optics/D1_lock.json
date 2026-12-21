@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-20T23:43:37.358383+00:00",
+  "files": {
+    "runs/Optics/D0.md": "fe3522a9fd9e8b786430f601b99cfdeddfe4d02b76d0d4d0c49c6b085c2514b8",
+    "runs/Optics/D1.md": "f9562b1c8170cda2cedb552ae8048c5b1118cd62658607925a8e6f3263544db8",
+    "runs/Optics/D0_fin.json": "d0eeb590f2fe658db4ee12f1aeee407258928899244c6485649b3108655081c3",
+    "runs/Optics/D1_fin.json": "af32204b8ee662dfcc0599a4099b1c306babc58af42b25d3e809b7e1f50bdb0e",
+    "optics/dflat_source.py": "3f379cb196740136f4a96ecfc670a60579999522e888e89fd7470fc8c49dad80",
+    "optics/dflat_sampling.py": "240309d67b32313b3c9a3170b5e1ccc7f5d4216ed222a2dc60ee73044365dc77",
+    "optics/dflat_score.py": "27cea6856286c4a54bd70d9296d7222c67ebf4bcda8cfad26b9b22e12cf0839d"
+  }
+}

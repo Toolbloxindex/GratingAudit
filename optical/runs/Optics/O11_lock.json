@@ -1,0 +1,13 @@
+{
+  "utc": "2026-12-20T23:48:47.737765+00:00",
+  "files": {
+    "optics/data.py": "cb5304be0a83af249d3a86ee1a353f4c1180a08936016bf081d71a4fa070dbc7",
+    "optics/o3.py": "119dc3317c4aca17c7e608c97dce21fbc90b1f7bd740cb1a9e2e92df55f185d0",
+    "optics/o3g.py": "2edc43bb701b6bc2f700b204c16e0fe3bfb7ecf77ad80bf089eb7bc647373bcb",
+    "optics/placement2d.py": "0c26f3311787ee1741a49172f5ec5dfe26c0fb42bab5b60f5b56e27e92ddefdc",
+    "optics/minimum_edit.py": "934f9f6c87ee7dfc439f9c1662cc0216607352e1fd0f8e517873cab6d18d9644",
+    "optics/check_minimum_edit.py": "a5f08e367a14c62070513fb7bce05c359b25c9a080e9d2ca057f1a3209d9df95",
+    "optics/o11.py": "22b2005aa4d6ea38e6e4a0b45495d956c28ec5794272a47e407804bdf10a7728",
+    "runs/Optics/O11.md": "a67c35287b163226257ca1eec3912fa9cc971f12ed11da5b3d66ff70351cd415"
+  }
+}
