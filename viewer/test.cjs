@@ -51,6 +51,30 @@ for(const d of data.power){
    assert(y.every(x=>Number.isFinite(x)&&x>=0&&x<=1));
  }
 }
+assert.equal(data.power.length,3);
+const lockedScore=JSON.parse(fs.readFileSync(path.resolve(__dirname,"..","power","score.json"),"utf8"));
+for(const p of data.power.slice(1)){
+ const {row,pitch,result,values,passed,control,moves,sha,drift,cut}=p.audit;
+ const proof=core.choose(data,row,pitch,3);
+ assert(proof.possible);assert.deepEqual(proof.placement.moves,moves);
+ assert.equal(sha.length,64);
+ const [x,y]=p.curves;
+ const delta=x.absolute.map((v,k)=>(y.absolute[k]-v)*100);
+ const diffs={mean_abs:delta.reduce((x,y)=>x+y)/11,min_abs:100*(Math.min(...y.absolute)-Math.min(...x.absolute)),
+   min_relative:100*(Math.min(...y.relative)-Math.min(...x.relative)),worst_drop:Math.min(...delta)};
+ for(const [k,lim] of [["mean_abs",2],["min_abs",5],["min_relative",5],["worst_drop",8]]){
+   assert(Math.abs(diffs[k]-values[k])<1e-8);
+   assert.equal(diffs[k]>=-lim,passed[k]);
+ }
+ assert.equal(result,lockedScore.rows[String(row)].decision);
+ assert.equal(cut>1||drift>1||lockedScore.rows[String(row)].unstable.length>0,result==="INCONCLUSIVE");
+ assert.equal(control.length,4);
+ for(const q of control){
+   const f=lockedScore.rows[String(row)].check7.find(r=>r.nm===q.nm);
+   assert.equal(q.delta,f.delta_pp);
+ }
+}
+assert.deepEqual(data.power.slice(1).map(z=>z.audit.row),[11,32]);
 const [a,b]=data.power[0].curves;
 const gains=a.absolute.map((v,k)=>(b.absolute[k]-v)*100);
 assert.equal(gains.filter(x=>x<0).length,7);

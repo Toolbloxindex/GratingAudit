@@ -1,0 +1,76 @@
+{
+  "absolute": [
+    0.7149468198913372,
+    0.7143207913719063
+  ],
+  "array_sha256": "146169268061defeba81cb3e4eba4aca49ee64a362a0ecf8af8eee91d2601287",
+  "basis_error": 4.56768367573801e-09,
+  "cpu_s": 24.546875,
+  "cutoffs": {
+    "air": {
+      "n2_minus_kt2": -0.0634765625,
+      "order": [
+        -6,
+        0
+      ]
+    },
+    "silica": {
+      "n2_minus_kt2": -0.025154344195091216,
+      "order": [
+        -3,
+        -1
+      ]
+    }
+  },
+  "design": "original1",
+  "efficiency_error": null,
+  "energy_error": 3.7935960204293906e-06,
+  "epsilon_design": 5.716778893274999,
+  "extra_y": false,
+  "height_um": 0.529676533469812,
+  "id": 32,
+  "linear_absolute": [
+    0.6706587197082745,
+    0.7586089006903363
+  ],
+  "n_substrate": 1.4599108864687285,
+  "nm": 550,
+  "orders": [
+    48,
+    6
+  ],
+  "peak": 725962752,
+  "period_um": [
+    3.2,
+    0.4
+  ],
+  "precision": "f32",
+  "propagating": {
+    "air": 11,
+    "silica": 27
+  },
+  "python": "3.12.14",
+  "rad": 6,
+  "reflected": [
+    0.2046623811747768,
+    0.20523267339237292
+  ],
+  "reflected_transverse": [
+    0.08348851887514139,
+    0.0838014206984839
+  ],
+  "relative": [
+    0.8989212090571355,
+    0.898780730826929
+  ],
+  "spectra": "1.7.4",
+  "started": "2026-12-21T00:14:56.287143+00:00",
+  "subdivision": 1,
+  "terms": 885,
+  "torch": "2.10.0+cpu",
+  "transmitted": [
+    0.7953386934114436,
+    0.7947664729245929
+  ],
+  "wall_s": 25.96017079986632
+}

@@ -120,7 +120,36 @@ def power():
         for key, d in raw(path)["rows"].items():
             study = raw(BASE / f"power/selection/select-{key}.json")["decision"]
             a, b = d["winner6"]["pair"]
-            p = study["targets"][b]["period_px"] * 5
+            repair = study["targets"][b]
+            p = repair["period_px"] * 5
+            assert a == "original0" and b == "repair0"
+            assert study["targets"][a]["moves"] == [[0, 0, 0]] * 8
+            item = next(
+                row
+                for row in raw(HERE / "records.json")["items"]
+                if row["id"] == int(key)
+            )
+            h = item["timeline"][(p - 400) // 5][3]
+            witness = item["views"][h]
+            assert (
+                witness["sq"] == repair["clearance_sq"]
+                and witness["moves"] == repair["moves"]
+            )
+            checks = d["winner6"]
+            maximum = max(abs(rec["drift_pp"]) for rec in d["check7"])
+            cut = max(abs(rec["extra_cutoff_change_pp"] or 0.0) for rec in d["check7"])
+            gate = dict(
+                row=int(key),
+                pitch=p,
+                values=checks["delta_pp"],
+                result=d["decision"],
+                passed=checks["passes"],
+                drift=maximum,
+                cut=cut,
+                control=[dict(nm=r["nm"], delta=r["delta_pp"]) for r in d["check7"]],
+                moves=repair["moves"],
+                sha=repair["array_sha256"],
+            )
             note = "Before simulation, the geometries were fixed by layout feasibility and the isolated-cell score. The comparison uses the best 11-color mean absolute power on each side. "
             note += {
                 "STOP": "The repair missed the optical tolerances.",
@@ -136,13 +165,14 @@ def power():
             ]
 
             def label(k):
-                return "turned" if k[-1] == "1" else "original parity"
+                return "turned" if k[-1] == "1" else "selected layout"
 
             result.append(
                 {
                     "title": f"Row {key} · Repair to {p} nm",
                     "labels": [f"400 nm · {label(a)}", f"{p} nm · {label(b)}"],
                     "resolution": "885 modes",
+                    "audit": gate,
                     "curves": curves,
                     "note": note,
                 }

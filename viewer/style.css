@@ -93,6 +93,14 @@ th{font:550 12px "Segoe UI",sans-serif;color:var(--muted)}
 .colorline output{font-size:15px}
 #readout{font-size:14px;font-weight:550}
 #powerCaption{margin-top:17px}
+.gates{margin-top:20px;border-top:1px solid var(--line);padding-top:20px}
+.gates .row{flex-wrap:wrap;margin-bottom:10px;gap:12px}
+.gates .ok{color:#08685d;font-weight:650}
+.gates .warn{color:var(--warning);font-weight:650}
+.gates table{margin-top:14px;width:100%}.gates td:first-child,.gates th:first-child{text-align:left}
+.gates th,.gates td{white-space:normal;overflow-wrap:anywhere}
+.gates td:not(:first-child){white-space:nowrap}.gates details{background:var(--bg)}
+@media(max-width:470px){.gates td:not(:first-child){white-space:normal}.gates th{letter-spacing:0;text-transform:none}}
 .notes{display:grid;grid-template-columns:repeat(3,1fr);gap:35px;margin:24px 0}
 details:not(.moves){margin-top:10px;border-radius:10px;padding:10px 17px}
 details:not(.moves) p{font-size:14px;color:var(--muted);margin:10px 0}

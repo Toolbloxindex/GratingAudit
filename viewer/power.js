@@ -26,7 +26,37 @@
  const colorline=node("div",null,"colorline");colorline.append(label,readout);
  const explanation=node("p",null,"caption");explanation.id="powerCaption";
  const follow=node("p",null,"caption");follow.style.marginTop="10px";
- panel.append(legend,chart,colorline,explanation,follow);
+ const gates=node("div",null,"gates");
+ panel.append(legend,chart,colorline,explanation,follow,gates);
+ function gateTable(pair) {
+   gates.replaceChildren();gates.hidden=!pair.audit;
+   if(!pair.audit)return;
+   const a=pair.audit;
+   const verdict=a.result==="PASS"?"Meets all four limits":a.result==="STOP"?"Outside the optical limits":"Numerical result unresolved";
+   const row=node("div",null,"row"), jump=node("button","Inspect the simulated layout ↑","outline");
+   jump.onclick=()=>{
+     select.value=a.row;mode.value=3;pitch.value=a.pitch;show();
+     select.focus({preventScroll:true});byId("geometry").scrollIntoView();
+   };
+   row.append(node("h3",verdict),jump);
+   const desc=node("p","Pilot limits apply to the two layouts over the entire 11-color grid, independent of the selected wavelength or chart measure.","caption");
+   const tbl=node("table"), body=node("tbody"), head=node("tr");
+   ["Compared with 400 nm","Change","Limit","Check"].forEach(t=>head.append(node("th",t)));
+   const hd=node("thead");hd.append(head);tbl.append(hd,body);
+   for(const [name,title,limit] of [
+      ["mean_abs","Mean absolute power",2],["min_abs","Minimum absolute power",5],
+      ["min_relative","Worst relative efficiency",5],["worst_drop","Largest single-color loss",8]]){
+     const tr=node("tr"),ok=a.passed[name];
+     tr.append(node("td",title),node("td",delta(a.values[name]/100)),node("td","−"+limit+" pp"),node("td",ok?"Pass":"Miss",ok?"ok":"warn"));
+     body.append(tr);
+   }
+   const detail=a.control.map(q=>q.nm+" nm  "+delta(q.delta/100)).join("    ");
+   const fine=node("details"),box=node("pre",detail+"\nRepaired density SHA-256\n"+a.sha);
+   fine.append(node("summary","Check at 1,207 modes"),
+     node("p","At these wavelengths the absolute-power changes differed from the 885-mode results by at most "+a.drift.toFixed(2)+" pp."+
+       (a.cut>0?" Expanding the transverse cutoff moved the repaired power by at most "+a.cut.toFixed(2)+" pp.":"")),box);
+   gates.append(row,desc,tbl,fine);
+ }
  function delta(v){return (v>0?"+":v<0?"−":"")+Math.abs(100*v).toFixed(2)+" pp";}
  const min=a=>Math.min(...a),avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
  const pct=v=>(v*100).toFixed(2)+"%";
@@ -82,10 +112,16 @@
       target.addEventListener("click",()=>{color.value=i;showPower();});
       chart.append(target);
     }
+    gateTable(pair);
     explanation.textContent=pair.note;
     follow.textContent="¹ Difference between the two curves’ separate minima, in percentage points (pp). "+(scale.value==="absolute"?
       "Absolute measures the share of incoming power reaching order (+1, 0), averaged over the two incident polarizations. ":
       "Relative divides useful power by all transmitted power for each circular input and reports the lower of the two ratios at each color. This average differs from averaging both polarizations. ")+
-      "Lines connect simulated samples. Behavior between them remains unmeasured.";
+      "Lines connect simulated samples. Use the separate sampling study for off-grid behavior.";
  }
- scale.onchange=showPower;comparison.onchange=showPower;color.oninput=showPower;showPower();
+ comparison.value=data.power.length>1?"1":"0";
+ function focusChange(){
+   color.value=data.power[+comparison.value].audit?8:9;
+   showPower();
+ }
+ scale.onchange=showPower;comparison.onchange=focusChange;color.oninput=showPower;focusChange();

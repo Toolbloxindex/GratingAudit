@@ -75,7 +75,7 @@
  <section id="power" aria-labelledby="powerTitle">
   <p class="cap">02 &nbsp; / &nbsp; Optical cost</p>
   <h2 class="head2" id="powerTitle">How much light reaches the intended angle?</h2>
-  <p class="intro">These are separate, precomputed comparisons. Rotating cells or increasing the row spacing can change the useful light even when the target angle stays the same.</p>
+  <p class="intro">The 410 nm repair met the pilot limits on the grid. The 440 nm repair lost too much useful light. Compare these two fixed layouts separately from the geometry controls above.</p>
   <div id="powerPanel"></div>
  </section>
  <section id="methods">
@@ -84,7 +84,7 @@
   <div class="notes">
    <div><h3>One public collection</h3><p>Of 42 designs credited to M. F. Schubert, 36 have binary pixels. Three were used during development. Of the 33 others, 13 request local gaps of 80 to 120 nm. The between-cell requirement here is an extra design assumption. One already meets that distance between cells as supplied. Four can meet it at 400 nm pitch after repositioning. The nine failures form the table above. This is a finite collection from one source.</p></div>
    <div><h3>Physical clearance</h3><p>Each cell is repeated with 30 nm blank margins. Distance includes adjacent cells, diagonal copies, the end-to-start edge and each cell’s own vertical repeat. A feasible placement gives a lower bound. Independently checked upper bounds rule out every better fixed-pitch gap and every smaller tested transverse pitch in the full motion classes, even with real shifts.</p></div>
-   <div><h3>What still needs testing</h3><p>Neither local widths nor an image-based morphology measurement is the physical distance between different cells. A designer must supply the actual fabrication rules. The 5 nm pitch increments apply only to this study. Changes in period can open substrate diffraction orders. Simulations assume lossless materials, normal incidence and perfect repeated geometry.</p></div>
+   <div><h3>What still needs testing</h3><p>Local widths, image-based morphology and direct distances between cells answer different design questions. A designer must supply the actual fabrication rules. The 5 nm pitch increments apply only to this study. Changes in period can open substrate diffraction orders. Simulations assume lossless materials, normal incidence and perfect repeated geometry.</p></div>
   </div>
   <details><summary>Inspect the source and verify the result</summary>
    <p>Rows are numbered from zero in the pinned invrs-io list. Select a row above to show its immutable URL and digests. Diagrams are simplified. Distances use the full masks. This page makes no network requests.</p>
